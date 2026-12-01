@@ -368,8 +368,10 @@
   max-width: none;
   max-height: none;
   object-fit: cover;
-  animation: phone-tap 15s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  animation: phone-tap 15s cubic-bezier(0.65, 0, 0.35, 1) infinite paused;
 }
+.specimen:hover .cover-phone-strip img,
+.specimen:focus-within .cover-phone-strip img { animation-play-state: running; }
 .specimen:hover .cover-phone-strip img { transform: none; }
 /* 6 frames (last repeats the first), hold ~2.4s then slide */
 @keyframes phone-tap {
