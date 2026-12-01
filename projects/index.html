@@ -231,13 +231,17 @@
       );
       addEventListener("pageshow", (e) => e.persisted && toAbyss.classList.remove("is-on")); // Back: undo the fade
 
-      // cover videos play only while on screen, and never under reduced motion
-      const coverVideos = document.querySelectorAll(".cover-video");
+      // cover videos play only while their card is hovered or focused, and never under reduced motion
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const io = new IntersectionObserver((entries) =>
-          entries.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()))
-        );
-        coverVideos.forEach((v) => io.observe(v));
+        document.querySelectorAll(".cover-video").forEach((v) => {
+          const card = v.closest(".specimen");
+          const play = () => v.play().catch(() => {});
+          const pause = () => v.pause();
+          card.addEventListener("mouseenter", play);
+          card.addEventListener("mouseleave", pause);
+          card.addEventListener("focusin", play);
+          card.addEventListener("focusout", pause);
+        });
       }
 
       // filter chips: show the specimens of one kind (the undiscovered card only under "All")
