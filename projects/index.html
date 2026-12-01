@@ -66,7 +66,16 @@
           <li data-category="ux">
             <article class="specimen">
               <div class="specimen-cover">
-                <img class="cover-fill" src="../assets/HabitU%20Assets/habitu-mockup.avif" alt="HabitU app screens" width="580" height="580" loading="lazy" />
+                <div class="cover-phone" role="img" aria-label="HabitU prototype moving through its home, goal, history and shop screens">
+                  <div class="cover-phone-strip">
+                    <img src="../assets/HabitU%20Assets/preview-homepage.svg" alt="" width="393" height="853" loading="lazy" />
+                    <img src="../assets/HabitU%20Assets/preview-goal1.svg" alt="" width="393" height="853" loading="lazy" />
+                    <img src="../assets/HabitU%20Assets/preview-goal2.svg" alt="" width="393" height="853" loading="lazy" />
+                    <img src="../assets/HabitU%20Assets/preview-history.svg" alt="" width="393" height="853" loading="lazy" />
+                    <img src="../assets/HabitU%20Assets/preview-shop.svg" alt="" width="393" height="853" loading="lazy" />
+                    <img src="../assets/HabitU%20Assets/preview-homepage.svg" alt="" width="393" height="853" loading="lazy" />
+                  </div>
+                </div>
                 <span class="specimen-type">UX case study</span>
               </div>
               <div class="specimen-body">
@@ -90,7 +99,7 @@
           <li data-category="frontend">
             <article class="specimen">
               <div class="specimen-cover">
-                <img src="../assets/dnd/origin-mockup.webp" alt="Origin character builder on a desktop and phone" width="871" height="825" loading="lazy" />
+                <video class="cover-fill cover-video" src="../assets/reef/origin-demo.mp4" poster="../assets/reef/origin-demo-poster.webp" width="800" height="500" muted loop playsinline preload="metadata" aria-label="Origin character builder: browsing species, picking a draconic ancestry, then comparing classes"></video>
                 <span class="specimen-type">Front-end</span>
               </div>
               <div class="specimen-body">
@@ -221,6 +230,15 @@
         })
       );
       addEventListener("pageshow", (e) => e.persisted && toAbyss.classList.remove("is-on")); // Back: undo the fade
+
+      // cover videos play only while on screen, and never under reduced motion
+      const coverVideos = document.querySelectorAll(".cover-video");
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const io = new IntersectionObserver((entries) =>
+          entries.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()))
+        );
+        coverVideos.forEach((v) => io.observe(v));
+      }
 
       // filter chips: show the specimens of one kind (the undiscovered card only under "All")
       const chips = document.querySelectorAll(".reef-filters button");

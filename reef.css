@@ -335,12 +335,53 @@
 .specimen:hover .specimen-cover img {
   transform: scale(1.04);
 }
-.specimen-cover img.cover-fill {
+.specimen-cover .cover-fill {
+  display: block;
   width: 100%;
   height: 100%;
   max-width: none;
   max-height: none;
   object-fit: cover;
+}
+/* HabitU cover: the app's real screens sliding by in a phone, like tapping through the prototype */
+.cover-phone {
+  height: 86%;
+  aspect-ratio: 393 / 853;
+  padding: 1.5%;
+  border-radius: 9% / 4.2%;
+  background: #0b1a24;
+  box-shadow: 0 0 0 1px #ffffff26, 0 18px 40px #00000080;
+  overflow: hidden;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.specimen:hover .cover-phone { transform: scale(1.04); }
+.cover-phone-strip {
+  display: flex;
+  height: 100%;
+  border-radius: 8% / 3.7%;
+  overflow: hidden;
+}
+.cover-phone-strip img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  animation: phone-tap 15s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.specimen:hover .cover-phone-strip img { transform: none; }
+/* 6 frames (last repeats the first), hold ~2.4s then slide */
+@keyframes phone-tap {
+  0%, 16% { translate: 0 0; }
+  20%, 36% { translate: -100% 0; }
+  40%, 56% { translate: -200% 0; }
+  60%, 76% { translate: -300% 0; }
+  80%, 96% { translate: -400% 0; }
+  100% { translate: -500% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover-phone-strip img { animation: none; }
 }
 .specimen-posters {
   display: flex;
