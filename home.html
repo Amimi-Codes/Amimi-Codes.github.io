@@ -12,9 +12,10 @@
     <link rel="stylesheet" href="styles.css?v=53" />
     <script src="script.js?v=49" defer></script>
     <script src="bubbles.js" defer></script>
+    <script src="wet-lens.js" defer></script>
     <script>
       // arriving from the crossroads: play the second half of its transition
-      try { if (sessionStorage.getItem("arrive") === "surface") { sessionStorage.removeItem("arrive"); document.documentElement.classList.add("arrive-surface"); } } catch (e) {}
+      try { if (sessionStorage.getItem("arrive") === "surface") { sessionStorage.removeItem("arrive"); document.documentElement.classList.add("arrive-surface"); addEventListener("DOMContentLoaded", () => window.wetLens && window.wetLens()); } } catch (e) {}
     </script>
     <style>
       /* the water from the crossroads clears to show the page */
