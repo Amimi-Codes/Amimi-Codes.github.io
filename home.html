@@ -6,11 +6,11 @@
     <meta name="theme-color" content="#061b27" />
     <meta
       name="description"
-      content="Amy Cui — designer, researcher, and frontend developer."
+      content="Amy Cui, UX/UI designer and front-end developer. Experience, featured case studies, skills and contact details in a three minute read."
     />
-    <title>Amy Cui — Design in motion</title>
-    <link rel="stylesheet" href="styles.css?v=48" />
-    <script src="script.js?v=47" defer></script>
+    <title>Amy Cui, UX/UI Designer</title>
+    <link rel="stylesheet" href="styles.css?v=51" />
+    <script src="script.js?v=48" defer></script>
     <script src="bubbles.js" defer></script>
     <script>
       // arriving from the crossroads: play the second half of its transition
@@ -31,7 +31,7 @@
     </style>
   </head>
   <body class="home-page">
-    <a class="skip-link" href="#featured">Skip to featured projects</a>
+    <a class="skip-link" href="#about">Skip to summary</a>
     <header class="site-nav">
       <div class="wrap nav-inner">
         <a class="logo" href="./#crossroads" aria-label="Designs By Amy, back to the crossroads">Designs By Amy</a>
@@ -101,19 +101,46 @@
                 d="M33 28C33.4 31 34 31.6 36.5 32 34 32.4 33.4 33 33 36 32.6 33 32 32.4 29.5 32 32 31.6 32.6 31 33 28Z"
               />
             </svg>
-            DESIGNER · RESEARCHER · FRONTEND DEVELOPER
+            UX/UI DESIGNER AND FRONT-END DEVELOPER
           </p>
+          <p class="read-time">≈3 min read</p>
           <h1 id="hero-title">
             <span>Amy</span><span><em>Cui</em></span>
           </h1>
           <div class="hero-bottom">
+            <p>Designing and developing innovative digital products</p>
+            <div class="hero-ctas">
+              <a class="primary-cta" href="#featured">View case studies <span aria-hidden="true">↓</span></a>
+              <a class="primary-cta ghost-cta" href="assets/resume.pdf" download>Download resume (PDF) <span aria-hidden="true">↓</span></a>
+              <a class="primary-cta ghost-cta" href="contact">Contact me <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="sf-section" id="about" aria-labelledby="about-title">
+        <div class="sf-wrap sf-about">
+          <h2 id="about-title">About</h2>
+          <div>
             <p>
-              Designing and creating creative solutions and products to improve
-              user experience.
+              I’m a UX/UI designer and front-end developer finishing my Master of
+              Information in UX Design at the University of Toronto.
             </p>
-            <a class="explore-link" href="projects/"
-              >View all projects <span>↗</span></a
-            >
+            <p>
+              With a computer science degree from Queen’s behind me, I know the
+              technical side of digital products as well as the design side.
+              Think of it as a two for one deal: I can shape the experience and
+              build it too.
+            </p>
+            <p>
+              I care about why a product exists and whether it actually ships.
+              That’s what pulls me toward product work, and it makes me
+              <strong>a better designer right now</strong>.
+            </p>
+            <h3 class="sf-mini">Education</h3>
+            <ul class="sf-edu">
+              <li><strong>Master of Information, User Experience Design</strong>, University of Toronto, April 2027</li>
+              <li><strong>Bachelor of Computer Science, Dean’s Honour List</strong>, Queen’s University, 2020 to 2025</li>
+            </ul>
           </div>
         </div>
       </section>
@@ -123,11 +150,8 @@
         aria-labelledby="work-title"
       >
         <div class="story-heading reveal">
-          <h2 id="work-title">Stories I’ve <em>told</em></h2>
-          <p>
-            A selection of case studies and interactive experiences that
-            showcase my work as a designer, researcher, and frontend developer.
-          </p>
+          <h2 id="work-title">Featured <em>work</em></h2>
+          <p>Three projects, one per spread. Use the arrows to turn the page.</p>
         </div>
         <div class="storybook reveal" data-storybook>
           <div class="pixel-book">
@@ -150,14 +174,16 @@
                   </div>
                   <div class="book-right">
                     <h3>Origin</h3>
-                    <p>
-                      An interactive web experience that allows users to easily create
-                      their own Dungeons & Dragons character, with a focus on
-                      accessibility and usability.
-                    </p>
+                    <dl class="book-meta">
+                      <div><dt>Role</dt><dd>Designer and front-end developer</dd></div>
+                      <!-- [confirm timeline] -->
+                      <div><dt>Timeline</dt><dd>2023 to present</dd></div>
+                    </dl>
+                    <p><b>Problem:</b> New D&amp;D players stall at character creation. In my survey, 2 of 4 gave up or put it off.</p>
+                    <p><b>Outcome:</b> A live builder that turns a rulebook into <strong>9 plain-language questions</strong>. Test players <strong>finished a character in under 10 minutes</strong>.</p>
                     <span class="book-tags"
-                      ><b>#Frontend</b><b>#Interaction Design</b><b>#Passion Project</b></span
-                    ><a class="book-cta" href="projects/Origin">View Story <span>↗</span></a>
+                      ><b>Front-end</b><b>Interaction design</b><b>Accessibility</b></span
+                    ><a class="book-cta" href="projects/Origin">View Story <span aria-hidden="true">↗</span><span class="sr-only"> about Origin</span></a>
                   </div>
         </div>
               </section>
@@ -166,36 +192,28 @@
                   <div class="book-left"></div>
                   <div class="book-right">
                     <h3>HabitU</h3>
-                    <p>
-                      A conceptual mobile app that helps users build healthy habits through
-                      research-backed habit formation techniques and a
-                      personalized experience.
-                    </p>
+                    <dl class="book-meta">
+                      <div><dt>Role</dt><dd>Designer, researcher and project lead</dd></div>
+                      <!-- [confirm timeline] -->
+                      <div><dt>Timeline</dt><dd>Fall 2025, 12 weeks</dd></div>
+                    </dl>
+                    <p><b>Problem:</b> Students quit habit trackers when one busy week turns a missed day into failure.</p>
+                    <p><b>Outcome:</b> <strong>5 of 5 students completed the core tasks</strong> in moderated usability testing, which shaped the final Figma prototype.</p>
                     <span class="book-tags"
-                      ><b>#UX Research</b><b>#Product Design</b
-                      ><b>#Student Project</b></span
-                    ><a class="book-cta" href="projects/HabitU">View Story <span>↗</span></a>
+                      ><b>UX research</b><b>Product design</b><b>Prototyping</b></span
+                    ><a class="book-cta" href="projects/HabitU">View Story <span aria-hidden="true">↗</span><span class="sr-only"> about HabitU</span></a>
                   </div>
                 </div>
               </section>
               <section class="book-scene" data-story="2">
                 <div class="page-container">
                   <div class="book-left">
-                    <div class="book-posters">
-                      <img src="assets/Graphic%20Design%20Work/tea-party.webp" alt="Tea party event poster" loading="lazy" />
-                      <img src="assets/Graphic%20Design%20Work/galentines.webp" alt="Galentine's event invitation" loading="lazy" />
-                      <img src="assets/Graphic%20Design%20Work/picnic-in-the-park.webp" alt="Picnic in the park event poster" loading="lazy" />
-                    </div>
+                    <span class="book-tbd" aria-hidden="true">?</span>
                   </div>
                   <div class="book-right">
-                    <h3>Event Posters</h3>
-                    <p>
-                      Invitations and posters made for the community events I host,
-                      from potlucks and picnics to tea parties, each one setting the
-                      mood before guests arrive.
-                    </p>
-                    <span class="book-tags"><b>#Graphic Design</b><b>#Event Branding</b><b>#Print</b></span
-                    ><a class="book-cta" href="projects/Graphic-Design">View Story <span>↗</span></a>
+                    <h3>Project in progress</h3>
+                    <p>My next case study is still taking shape. Check back soon, or explore everything else in The Reef.</p>
+                    <a class="book-cta" href="projects/">View all projects <span aria-hidden="true">↗</span></a>
                   </div>
                 </div>
               </section>
@@ -222,30 +240,77 @@
           </div>
           <nav class="book-nav" aria-label="Highlighted stories">
             <button class="book-arrow book-arrow-prev" type="button" aria-label="Previous story"><svg viewBox="0 0 13 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#5a3a17" d="M5 0h2v1h-2zM4 1h1v1h-1zM6 1h1v1h-1zM3 2h1v1h-1zM6 2h1v1h-1zM2 3h1v1h-1zM6 3h7v1h-7zM1 4h1v1h-1zM12 4h1v1h-1zM0 5h1v1h-1zM12 5h1v1h-1zM1 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM6 7h7v1h-7zM3 8h1v1h-1zM6 8h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM5 10h2v1h-2z"/><path fill="#b88742" d="M5 2h1v1h-1zM4 3h2v1h-2zM3 4h4v1h-4zM11 4h1v1h-1zM1 5h11v1h-11zM3 6h4v1h-4zM4 7h2v1h-2zM5 8h1v1h-1z"/><path fill="#f2d189" d="M5 1h1v1h-1zM4 2h1v1h-1zM3 3h1v1h-1zM2 4h1v1h-1zM7 4h4v1h-4z"/><path fill="#8a6230" d="M2 6h1v1h-1zM7 6h5v1h-5zM3 7h1v1h-1zM4 8h1v1h-1zM5 9h1v1h-1z"/></svg></button>
-            <span class="book-dots" aria-hidden="true"></span>
             <button class="book-arrow book-arrow-next" type="button" aria-label="Next story"><svg viewBox="0 0 13 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#5a3a17" d="M5 0h2v1h-2zM4 1h1v1h-1zM6 1h1v1h-1zM3 2h1v1h-1zM6 2h1v1h-1zM2 3h1v1h-1zM6 3h7v1h-7zM1 4h1v1h-1zM12 4h1v1h-1zM0 5h1v1h-1zM12 5h1v1h-1zM1 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM6 7h7v1h-7zM3 8h1v1h-1zM6 8h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM5 10h2v1h-2z"/><path fill="#b88742" d="M5 2h1v1h-1zM4 3h2v1h-2zM3 4h4v1h-4zM11 4h1v1h-1zM1 5h11v1h-11zM3 6h4v1h-4zM4 7h2v1h-2zM5 8h1v1h-1z"/><path fill="#f2d189" d="M5 1h1v1h-1zM4 2h1v1h-1zM3 3h1v1h-1zM2 4h1v1h-1zM7 4h4v1h-4z"/><path fill="#8a6230" d="M2 6h1v1h-1zM7 6h5v1h-5zM3 7h1v1h-1zM4 8h1v1h-1zM5 9h1v1h-1z"/></svg></button>
           </nav>
+          <p class="sf-reef-link"><a href="projects/">View all projects in The Reef <span aria-hidden="true">→</span></a></p>
         </div>
       </section>
-      <section class="about-section" id="about" aria-labelledby="about-title">
-        <div class="wrap about-grid">
-          <div>
-            <h2 id="about-title">
-              <span class="word-article" aria-hidden="true">A</span> <span class="word-cycle" aria-hidden="true"><span><em>creator</em><em data-article="An">artist</em><em>developer</em></span></span><span class="sr-only">A creator, artist and developer</span> with<br />an eye for <em>possibility.</em>
-            </h2>
-            <p>
-              I’m Amy, a designer and developer with a background in full-stack
-              development, UX research, and event logistics. I bring systems
-              thinking, visual curiosity, and a creative lens to my work
-            </p>
-            <div class="about-ctas">
-              <a class="primary-cta" href="about"
-                >More about me <span>↗</span></a
-              ><a class="primary-cta ghost-cta" href="assets/resume.pdf" target="_blank" rel="noopener"
-                >View my resume <span>↗</span></a
-              >
-            </div>
+      <section class="sf-section" id="experience" aria-labelledby="experience-title">
+        <div class="sf-wrap">
+          <h2 id="experience-title">Experience</h2>
+          <ol class="sf-timeline">
+            <li>
+              <h3>Marketing Coordinator and Web Developer</h3>
+              <p class="sf-where">Canada Super Collectibles, Feb 2026 to present</p>
+              <ul>
+                <li><strong>Raised email click-through 188%</strong> across 8,000+ subscribers by redesigning layouts around clear hierarchy and calls to action.</li>
+                <li><strong>Designed 16 interactive floor plans</strong> for events with 1,000+ attendees, improving vendor placement and wayfinding.</li>
+                <li><strong>Turned data from 5 social accounts (20K+ followers)</strong> into recommendations on who to reach.</li>
+              </ul>
+            </li>
+            <li>
+              <h3>UX and Front-End Intern</h3>
+              <p class="sf-where">NB Power Nuclear, Sep 2023 to Dec 2024</p>
+              <ul>
+                <li><strong>Led front-end modernization of 14 legacy applications</strong>, rebuilding them as responsive tools.</li>
+                <li><strong>Delivered UX improvements across 22 products</strong> used across the company.</li>
+                <li><strong>Redesigned a controlled document system holding 10,000+ nuclear procedures</strong>, cutting the time to find a procedure by 40%.</li>
+                <li><strong>Co-authored the Technical Design Standard Guide V2</strong>, the shared reference for building consistent internal tools.</li>
+              </ul>
+            </li>
+            <li>
+              <h3>Teaching Assistant, Master of Digital Product Management</h3>
+              <p class="sf-where">Queen’s University, Summers 2023 and 2024</p>
+              <ul>
+                <li><strong>Coached 100+ graduate students</strong> through workshops on user research and design thinking.</li>
+                <li><strong>Gave feedback to cross-functional teams</strong> as they framed problems, prioritized features and pitched products.</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section class="sf-section sf-tint" id="skills" aria-labelledby="skills-title">
+        <div class="sf-wrap">
+          <h2 id="skills-title">Skills</h2>
+          <div class="sf-skills">
+            <div><h3>Design</h3><ul class="sf-chips"><li>UI design</li><li>Interaction design</li><li>Prototyping</li><li>Design systems</li><li>Accessibility</li><li>Responsive design</li></ul></div>
+            <div><h3>Research</h3><ul class="sf-chips"><li>Interviews</li><li>Usability testing</li><li>Surveys</li><li>Heuristic evaluation</li><li>Synthesis</li></ul></div>
+            <div><h3>Product</h3><ul class="sf-chips"><li>Problem framing</li><li>Prioritization</li><li>Stakeholder communication</li></ul></div>
+            <div><h3>Tools</h3><ul class="sf-chips"><li>Figma</li><li>Adobe XD</li><li>Qualtrics</li><li>Canva</li><li>Inkscape</li></ul></div>
+            <div><h3>Code</h3><ul class="sf-chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>PHP</li><li>SQL</li></ul></div>
           </div>
+        </div>
+      </section>
+      <section class="sf-section" id="how-i-work" aria-labelledby="how-title">
+        <div class="sf-wrap">
+          <h2 id="how-title">How I work</h2>
+          <ul class="sf-principles">
+            <li><h3>Find the signal in messy data</h3><p>I separate what people say from what they do, and design for the pattern, not the loudest quote.</p></li>
+            <li><h3>Design within real constraints</h3><p>Legacy code, regulations and deadlines are part of the brief, not obstacles to it.</p></li>
+            <li><h3>Show the reasoning, not just the result</h3><p>Every decision should trace back to a user, a goal or a test.</p></li>
+          </ul>
+        </div>
+      </section>
+      <section class="sf-cta" id="contact" aria-labelledby="cta-title">
+        <div class="sf-wrap">
+          <h2 id="cta-title">Let’s talk</h2>
+          <p>Hiring for a UI/UX or junior product design role starting in 2027? I’d love to hear about it.</p>
+          <ul class="sf-contact">
+            <li><a href="mailto:amy.cui4197@gmail.com">amy.cui4197@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/amy-cui-linked/" target="_blank" rel="noopener">LinkedIn profile <span class="sr-only">(opens in a new tab)</span></a></li>
+            <li><a href="assets/resume.pdf" download>Resume (PDF)</a></li>
+          </ul>
+          <a class="primary-cta" href="contact">Contact me <span aria-hidden="true">↗</span></a>
         </div>
       </section>
     </main>
