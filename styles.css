@@ -1277,3 +1277,50 @@ button {
   .tarot-stage::after{content:"";position:absolute;left:12%;right:12%;bottom:46px;height:2px;background:#8a6230;opacity:.6}
 }
 @media(prefers-reduced-motion:reduce){.tarot-card,.tc-inner,.tc-back::before,.tc-back::after{transition:none!important}.tc-spark{display:none}}
+
+/* Surface: recruiter summary sections. Light and quiet so the page reads fast. */
+.read-time{align-self:flex-start;margin:1rem 0 0;padding:.35rem .7rem;color:#c7e9e1;font-weight:700;border:1px solid #c7e9e166;border-radius:99px;letter-spacing:.08em;text-transform:none;font-size:.78rem}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.hero-ctas .primary-cta{gap:1rem;padding:.9rem 1.2rem}
+.home-page .hero-bottom{display:block}
+.home-page .hero-bottom p{max-width:none}
+.sf-section{padding:5rem 0;background:var(--paper)}
+.sf-tint{background:#e6f3ee}
+.sf-wrap{width:min(100% - 2rem,960px);margin-inline:auto}
+.sf-section h2,.sf-cta h2{font:600 clamp(2rem,4.5vw,3rem)/1.05 Manrope,sans-serif;letter-spacing:-.05em;margin:0 0 2rem;color:#113f4c}
+.sf-section h3{font:600 1.15rem/1.3 Manrope,sans-serif;margin:0;color:#113f4c}
+.sf-section p,.sf-section li{font-size:1.05rem;line-height:1.65;color:#33494d}
+.sf-about{display:grid;gap:1rem}
+.sf-about p{margin:0 0 1rem;max-width:62ch}
+.sf-mini{margin-top:2rem!important;font-size:.8rem!important;letter-spacing:.14em;text-transform:uppercase;color:#3d6f70!important}
+.sf-edu{margin:.6rem 0 0;padding-left:1.1rem}
+.sf-reef-link{text-align:center;margin:1rem 0 0}
+.sf-reef-link a{font-weight:700;color:#113f4c;border-bottom:1px solid currentColor;padding-bottom:.2rem}
+.sf-timeline{list-style:none;margin:0;padding:0;display:grid;gap:2.5rem}
+.sf-timeline>li{position:relative;padding-left:1.6rem;border-left:2px solid #9fcfc5}
+.sf-timeline>li::before{content:"";position:absolute;left:-7px;top:.35rem;width:12px;height:12px;border-radius:50%;background:#2c7375}
+.sf-where{margin:.2rem 0 .6rem;font-size:.95rem!important;color:#4f6669!important}
+.sf-timeline ul{margin:0;padding-left:1.1rem}
+.sf-timeline ul li{margin-bottom:.35rem}
+.sf-skills{display:grid;gap:1.6rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.sf-chips{list-style:none;margin:.7rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+.sf-chips li{font-size:.9rem;line-height:1;padding:.5rem .75rem;border-radius:99px;background:#fff;border:1px solid #b9dcd3;color:#113f4c}
+.sf-principles{list-style:none;margin:0;padding:0;display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.sf-principles li{padding:1.4rem;border-radius:14px;background:#fff;border:1px solid #d5e7e1}
+.sf-principles p{margin:.5rem 0 0}
+.sf-cta{padding:5rem 0;background:#0a303b;color:#eaf9f3}
+.sf-cta h2{color:#eaf9f3}
+.sf-cta p{font-size:1.15rem;line-height:1.6;color:#cfe6e2;margin:0 0 1.4rem;max-width:60ch}
+.sf-contact{list-style:none;margin:0 0 2rem;padding:0;display:flex;flex-wrap:wrap;gap:.6rem 1.6rem}
+.sf-contact a{font-weight:700;color:var(--aqua);border-bottom:1px solid #9aefe280;padding-bottom:.15rem}
+.sf-contact a:hover,.sf-reef-link a:hover{border-bottom-width:2px}
+.book-meta{margin:0 0 .7em;display:grid;gap:.15em;font-size:.92em}
+.book-meta div{display:flex;gap:.5em}
+.book-meta dt{font-weight:700;color:#184a55}
+.book-meta dd{margin:0}
+.book-right p+p{margin-top:.5em}
+.book-tbd{margin:auto;font:600 12em/1 Manrope,sans-serif;color:#d9c49d}
+@media(max-width:700px){
+  .sf-section,.sf-cta{padding:3.5rem 0}
+  .hero-ctas .primary-cta{flex:1 1 100%;justify-content:space-between}
+}
