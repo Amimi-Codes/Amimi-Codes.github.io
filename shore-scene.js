@@ -266,25 +266,50 @@ scene.add(cork);
 
 /* ---------- rocks, pebbles, kelp ---------- */
 {
-  const rockMat = new THREE.MeshStandardMaterial({ color: 0x16343d, roughness: 0.86, metalness: 0.06 });
+  // smooth, rounded rocks: an indexed sphere (shared vertices, so the shading is smooth) shaped by
+  // 3D noise, with a flat base sunk into the sand, dark undersides and a faint algae tint on top
+  const hash3 = (x, y, z) => {
+    let h = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(z | 0, 1442695041);
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967295;
+  };
+  const noise3 = (x, y, z) => {
+    const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), s = (t) => t * t * (3 - 2 * t);
+    const u = s(x - xi), v = s(y - yi), w = s(z - zi), L = (a, b, t) => a + (b - a) * t, c = (a, b, d) => hash3(xi + a, yi + b, zi + d);
+    return L(L(L(c(0, 0, 0), c(1, 0, 0), u), L(c(0, 1, 0), c(1, 1, 0), u), v), L(L(c(0, 0, 1), c(1, 0, 1), u), L(c(0, 1, 1), c(1, 1, 1), u), v), w);
+  };
+  const fbm3 = (x, y, z) => noise3(x, y, z) * 0.55 + noise3(x * 2.1, y * 2.1, z * 2.1) * 0.28 + noise3(x * 4.3, y * 4.3, z * 4.3) * 0.17;
+  const ROCK = new THREE.Color(0x24474f), UNDER = new THREE.Color(0x0a1c22), ALGAE = new THREE.Color(0x2c5a45);
+  const rockMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, metalness: 0.04 });
   [[-2.6, -1.8, [1.1, 0.62, 0.9], [0.2, 0.7, 0.1]], [2.5, -1.4, [1.35, 0.72, 1.05], [-0.1, 1.3, 0.2]], [1.4, -3.2, [0.75, 0.45, 0.68], [0.3, 2.1, -0.1]],
     [-1.7, 2.1, [0.65, 0.34, 0.58], [0, 0.4, 0.15]], [3.8, 1.2, [1.5, 0.85, 1.2], [-0.2, 2.7, 0.1]], [-4.2, -0.6, [1.65, 0.9, 1.3], [0.15, 0.9, -0.15]]]
-    .forEach(([x, z, s, r]) => {
-      const geo = new THREE.IcosahedronGeometry(0.85, 2), p = geo.attributes.position;
+    .forEach(([x, z, s, r], k) => {
+      const geo = new THREE.SphereGeometry(0.85, 72, 48), p = geo.attributes.position, seed = k * 7.3;
       for (let i = 0; i < p.count; i++) {
         const vx = p.getX(i), vy = p.getY(i), vz = p.getZ(i);
-        const n = 0.82 + 0.24 * Math.sin(vx * 3.1 + vy * 2.4) * Math.cos(vz * 2.9);
-        p.setXYZ(i, vx * n, vy * n * 0.78, vz * n);
+        const n = 0.72 + fbm3(vx * 1.4 + seed, vy * 1.4, vz * 1.4 - seed) * 0.65 + Math.abs(noise3(vx * 7 + seed, vy * 7, vz * 7) - 0.5) * 0.14;
+        let y = vy * n * 0.78;
+        if (y < -0.2) y = -0.2 + (y + 0.2) * 0.25; // flat base
+        p.setXYZ(i, vx * n, y, vz * n);
       }
       geo.computeVertexNormals();
+      const nrm = geo.attributes.normal, col = new Float32Array(p.count * 3), c = new THREE.Color();
+      for (let i = 0; i < p.count; i++) {
+        const ny = nrm.getY(i), vx = p.getX(i), vy = p.getY(i), vz = p.getZ(i);
+        c.copy(ROCK).multiplyScalar(0.8 + noise3(vx * 5 + seed, vy * 5, vz * 5) * 0.4);
+        c.lerp(UNDER, THREE.MathUtils.smoothstep(-ny, 0.05, 0.8) * 0.85);
+        c.lerp(ALGAE, THREE.MathUtils.smoothstep(ny, 0.5, 0.9) * (0.3 + 0.5 * noise3(vx * 2, vy * 2 + seed, vz * 2)));
+        col.set([c.r, c.g, c.b], i * 3);
+      }
+      geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
       const rock = new THREE.Mesh(geo, rockMat);
-      rock.position.set(x, seabed(x, z) + s[1] * 0.22, z);
+      rock.position.set(x, seabed(x, z) + s[1] * 0.08, z); // base sunk into the sand
       rock.scale.set(...s); rock.rotation.set(...r);
       rock.castShadow = rock.receiveShadow = true;
       scene.add(rock);
     });
   const N = 65, rand = seeded(7711), d = new THREE.Object3D();
-  const pebbles = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(0.08, 1), new THREE.MeshStandardMaterial({ color: 0x20424a, roughness: 0.82, metalness: 0.05 }), N);
+  const pebbles = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 14, 10), new THREE.MeshStandardMaterial({ color: 0x20424a, roughness: 0.82, metalness: 0.05 }), N);
   for (let i = 0; i < N; i++) {
     const a = rand() * Math.PI * 2, r = 0.65 + rand() * 4.8, x = Math.cos(a) * r, z = Math.sin(a) * r;
     const sx = 0.55 + rand() * 1.15, sy = 0.35 + rand() * 0.55, sz = 0.55 + rand() * 1.15;
@@ -296,22 +321,94 @@ scene.add(cork);
   pebbles.castShadow = pebbles.receiveShadow = true;
   scene.add(pebbles);
 }
-const kelpMat = new THREE.MeshStandardMaterial({ color: 0x154b4a, roughness: 0.65, metalness: 0.04, side: THREE.DoubleSide });
-const kelp = [[-1.55, -0.55, 1.35, 0.14, 0.2], [-1.35, -0.75, 0.95, 0.11, 1.1], [-1.75, -0.35, 1.65, 0.15, 2.0], [1.45, -0.65, 1.45, 0.13, 0.7],
-  [1.68, -0.45, 1.1, 0.12, 1.8], [-2.9, 1.3, 1.85, 0.16, 2.5], [2.8, 0.9, 1.75, 0.15, 3.3], [0.95, 1.65, 0.75, 0.1, 4.1],
-  [-3.6, -2.3, 2.1, 0.17, 1.4], [3.4, -2.5, 1.95, 0.16, 2.8]].map(([x, z, height, width, phase]) => {
-  const geo = new THREE.PlaneGeometry(width, height, 2, 10);
-  geo.translate(0, height / 2, 0);
-  const p = geo.attributes.position;
-  for (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) * (1 - (p.getY(i) / height) * 0.72));
-  const base = Float32Array.from(p.array);
-  const mesh = new THREE.Mesh(geo, kelpMat);
-  mesh.position.set(x, seabed(x, z) - 0.04, z);
-  mesh.rotation.y = phase * 1.7;
-  mesh.castShadow = true;
+/* ---------- kelp & seagrass ---------- */
+// Instanced, finely divided blades. No shared wave: each blade wanders on its own noise track at
+// its own slow pace (it never repeats), and soft gusts of current drift across the seabed.
+const uTime = { value: 0 };
+const SWAY_GLSL = `
+uniform float uTime;
+float sHash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float sNoise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(sHash(i), sHash(i + vec2(1, 0)), u.x), mix(sHash(i + vec2(0, 1)), sHash(i + vec2(1, 1)), u.x), u.y); }
+`;
+function swayMat(amount) {
+  const m = new THREE.MeshStandardMaterial({ roughness: 0.6, metalness: 0.04, side: THREE.DoubleSide });
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uTime = uTime;
+    sh.vertexShader = SWAY_GLSL + sh.vertexShader.replace('#include <project_vertex>', `
+      vec4 mvPosition = instanceMatrix * vec4(transformed, 1.0);
+      float kh = uv.y;
+      vec3 ip = instanceMatrix[3].xyz;
+      float id = float(gl_InstanceID);
+      float h1 = sHash(vec2(id, 1.7)), h2 = sHash(vec2(id, 9.3));
+      float tt = uTime * (0.1 + h1 * 0.18) - kh * (0.35 + h2 * 0.4);   // own pace; the tip lags the base
+      vec2 wander = vec2(sNoise(vec2(tt, h1 * 97.0)), sNoise(vec2(tt * 1.13, h2 * 61.0 + 13.0))) - 0.5;
+      float flutter = sNoise(vec2(uTime * (0.5 + h2 * 0.4), id * 3.1)) - 0.5;
+      float gust = sNoise(ip.xz * 0.6 - vec2(uTime * 0.12, uTime * 0.05));
+      float bend = kh * kh * ${amount.toFixed(3)};
+      mvPosition.x += (wander.x * 1.6 + flutter * 0.35 + gust * 0.9 - 0.25) * bend;
+      mvPosition.z += (wander.y * 1.2 + flutter * 0.25) * bend;
+      mvPosition = modelViewMatrix * mvPosition;
+      gl_Position = projectionMatrix * mvPosition;`);
+  };
+  return m;
+}
+function plantBlades(geo, mat, spots, palette, rand) {
+  const mesh = new THREE.InstancedMesh(geo, mat, spots.length), d = new THREE.Object3D(), c = new THREE.Color();
+  spots.forEach(([x, z, h, w], i) => {
+    d.position.set(x, seabed(x, z) - 0.03, z);
+    d.rotation.set((rand() - 0.5) * 0.2, rand() * Math.PI * 2, (rand() - 0.5) * 0.2);
+    d.scale.set(w, h, w);
+    d.updateMatrix();
+    mesh.setMatrixAt(i, d.matrix);
+    mesh.setColorAt(i, c.set(palette[(rand() * palette.length) | 0]).multiplyScalar(0.8 + rand() * 0.4));
+  });
+  mesh.frustumCulled = false; // the sway can push tips outside the bounds
+  mesh.receiveShadow = true;
   scene.add(mesh);
-  return { mesh, base, height, phase, amp: 0.08 + (phase % 0.07) };
-});
+}
+{
+  const rand = seeded(2024);
+  // kelp fronds: ruffled edges, a cupped middle, 48 rows so the bend stays smooth
+  const frond = new THREE.PlaneGeometry(1, 1, 4, 48).translate(0, 0.5, 0);
+  let p = frond.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), edge = Math.abs(x) * 2;
+    p.setX(i, x * (1 - y * 0.7) * (1 + Math.sin(y * 26) * 0.1 * edge));
+    p.setZ(i, x * x * 0.9 + Math.sin(y * 31 + x * 8) * 0.05 * edge + Math.sin(y * 3) * 0.04);
+  }
+  frond.computeVertexNormals();
+  const fronds = [];
+  // the original kelp spots, each now a small cluster
+  [[-1.55, -0.55, 1.35, 0.14], [-1.35, -0.75, 0.95, 0.11], [-1.75, -0.35, 1.65, 0.15], [1.45, -0.65, 1.45, 0.13],
+    [1.68, -0.45, 1.1, 0.12], [-2.9, 1.3, 1.85, 0.16], [2.8, 0.9, 1.75, 0.15], [0.95, 1.65, 0.75, 0.1],
+    [-3.6, -2.3, 2.1, 0.17], [3.4, -2.5, 1.95, 0.16]].forEach(([x, z, h, w]) => {
+    for (let k = 0; k < 4; k++) fronds.push([x + (rand() - 0.5) * 0.35, z + (rand() - 0.5) * 0.35, h * (0.65 + rand() * 0.5), w * (1.6 + rand() * 0.8)]);
+  });
+  plantBlades(frond, swayMat(0.3), fronds, ['#1a5a52', '#1f6650', '#164c4a', '#2a6a4c', '#215646'], rand);
+
+  // seagrass: ribbon-thin blades tapering to a point, in clumps around the rocks and edges
+  const blade = new THREE.PlaneGeometry(1, 1, 1, 12).translate(0, 0.5, 0);
+  p = blade.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const y = p.getY(i);
+    p.setX(i, p.getX(i) * Math.pow(1 - y, 0.7));
+    p.setZ(i, y * y * 0.25); // arches over
+  }
+  blade.computeVertexNormals();
+  const grass = [];
+  for (let n = 0, tries = 0; n < 34 && tries < 400; tries++) {
+    const a = rand() * Math.PI * 2, r = 0.9 + rand() * 4.6, cx = Math.cos(a) * r, cz = Math.sin(a) * r;
+    if (Math.hypot(cx + 0.34, cz - 0.1) < 1.1 || Math.hypot(cx - 1.08, cz - 0.42) < 0.5) continue; // keep the bottle and cork clear
+    const hMax = 0.18 + rand() * 0.3;
+    for (let k = 0; k < 16; k++) {
+      const aa = rand() * Math.PI * 2, rr = Math.sqrt(rand()) * (0.12 + rand() * 0.18);
+      grass.push([cx + Math.cos(aa) * rr, cz + Math.sin(aa) * rr, hMax * (0.45 + rand() * 0.55), 0.014 + rand() * 0.01]);
+    }
+    n++;
+  }
+  plantBlades(blade, swayMat(0.08), grass, ['#2b6a55', '#336f4f', '#1f5c50', '#3c7552', '#28604a'], rand);
+}
 
 /* ---------- marine snow and bubbles from the bottle's mouth ---------- */
 const SNOW = 420;
@@ -502,14 +599,7 @@ function frame(t, dt) {
   }
   mouth.getWorldPosition(mouthAt);
 
-  kelp.forEach((k) => {
-    const p = k.mesh.geometry.attributes.position;
-    for (let i = 0; i < p.count; i++) {
-      const bx = k.base[i * 3], by = k.base[i * 3 + 1], bz = k.base[i * 3 + 2], hf = Math.pow(Math.max(0, by / k.height), 1.5); // base rounding can dip below 0: pow would give NaN
-      p.setXYZ(i, bx + Math.sin(t * 1.15 + k.phase + by * 1.4) * k.amp * hf * 3.2, by, bz + Math.cos(t * 0.9 + k.phase * 1.3 + by * 1.1) * k.amp * hf * 2.2);
-    }
-    p.needsUpdate = true;
-  });
+  uTime.value = t;
 
   // movement per second (the original moved a fixed step per frame, so it ran twice as fast at 120Hz)
   const sp = snowGeo.attributes.position;
