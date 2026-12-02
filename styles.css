@@ -90,11 +90,6 @@ button {
 .site-nav nav a:hover {
   color: var(--aqua);
 }
-.site-nav nav a:last-child {
-  border: 1px solid #fff7;
-  border-radius: 100px;
-  padding: 0.65rem 0.9rem;
-}
 .hero {
   /* sized by both width and height so the whole hero fits short, wide screens */
   --hero-size: clamp(4.5rem, min(20vw, 27svh), 21rem);
@@ -800,9 +795,6 @@ button {
   .site-nav nav {
     gap: 0.8rem;
     font-size: 0.7rem;
-  }
-  .site-nav nav a:last-child {
-    padding: 0.55rem 0.6rem;
   }
   .hero {
     --hero-size: clamp(4.5rem, min(24vw, 20svh), 9rem);
