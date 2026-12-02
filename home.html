@@ -9,8 +9,8 @@
       content="Amy Cui, UX/UI designer and front-end developer. Experience, featured case studies, skills and contact details in a three minute read."
     />
     <title>Amy Cui, UX/UI Designer</title>
-    <link rel="stylesheet" href="styles.css?v=51" />
-    <script src="script.js?v=48" defer></script>
+    <link rel="stylesheet" href="styles.css?v=52" />
+    <script src="script.js?v=49" defer></script>
     <script src="bubbles.js" defer></script>
     <script>
       // arriving from the crossroads: play the second half of its transition
@@ -36,7 +36,7 @@
       <div class="wrap nav-inner">
         <a class="logo" href="./#crossroads" aria-label="Designs By Amy, back to the crossroads">Designs By Amy</a>
         <nav aria-label="Main navigation">
-          <a href="projects/">Projects</a><a href="about">About Me</a><a href="contact">Contact <span aria-hidden="true">↗</span></a>
+          <a href="projects/">Projects</a><a href="about">About Me</a><a href="contact">Contact</a>
         </nav>
       </div>
     </header>
@@ -62,57 +62,17 @@
         </div>
         <div class="hero-inner wrap">
           <p class="eyebrow">
-            <svg class="sparkle" viewBox="0 0 40 40" aria-hidden="true">
-              <defs>
-                <linearGradient
-                  id="sparkle-metal"
-                  x1="0"
-                  y1="0"
-                  x2=".6"
-                  y2=".6"
-                  spreadMethod="reflect"
-                >
-                  <stop offset="0" stop-color="#c4822f" />
-                  <stop offset=".4" stop-color="#ffd77f" />
-                  <stop offset=".55" stop-color="#fffdf0" />
-                  <stop offset=".7" stop-color="#ffc659" />
-                  <stop offset="1" stop-color="#d08c33" />
-                  <animateTransform
-                    attributeName="gradientTransform"
-                    type="translate"
-                    values="0 0;1.2 1.2"
-                    dur="2.4s"
-                    repeatCount="indefinite"
-                  />
-                </linearGradient>
-              </defs>
-              <path
-                fill="url(#sparkle-metal)"
-                d="M17 4C18 14 20 17 30 19 20 21 18 24 17 36 16 24 14 21 4 19 14 17 16 14 17 4Z"
-              />
-              <path
-                class="s-small"
-                fill="url(#sparkle-metal)"
-                d="M32 1C32.5 5 33.5 6 37 6.5 33.5 7 32.5 8 32 12 31.5 8 30.5 7 27 6.5 30.5 6 31.5 5 32 1Z"
-              />
-              <path
-                class="s-small"
-                fill="url(#sparkle-metal)"
-                d="M33 28C33.4 31 34 31.6 36.5 32 34 32.4 33.4 33 33 36 32.6 33 32 32.4 29.5 32 32 31.6 32.6 31 33 28Z"
-              />
-            </svg>
             UX/UI DESIGNER AND FRONT-END DEVELOPER
           </p>
-          <p class="read-time">≈3 min read</p>
           <h1 id="hero-title">
             <span>Amy</span><span><em>Cui</em></span>
           </h1>
           <div class="hero-bottom">
             <p>Designing and developing innovative digital products</p>
             <div class="hero-ctas">
-              <a class="primary-cta" href="#featured">View case studies <span aria-hidden="true">↓</span></a>
-              <a class="primary-cta ghost-cta" href="assets/resume.pdf" download>Download resume (PDF) <span aria-hidden="true">↓</span></a>
-              <a class="primary-cta ghost-cta" href="contact">Contact me <span aria-hidden="true">↗</span></a>
+              <a class="primary-cta" href="#featured">View case studies</a>
+              <a class="primary-cta ghost-cta" href="assets/resume.pdf" download>Download resume (PDF)</a>
+              <a class="primary-cta ghost-cta" href="contact">Contact me</a>
             </div>
           </div>
         </div>
@@ -131,15 +91,10 @@
               Think of it as a two for one deal: I can shape the experience and
               build it too.
             </p>
-            <p>
-              I care about why a product exists and whether it actually ships.
-              That’s what pulls me toward product work, and it makes me
-              <strong>a better designer right now</strong>.
-            </p>
             <h3 class="sf-mini">Education</h3>
             <ul class="sf-edu">
-              <li><strong>Master of Information, User Experience Design</strong>, University of Toronto, April 2027</li>
-              <li><strong>Bachelor of Computer Science, Dean’s Honour List</strong>, Queen’s University, 2020 to 2025</li>
+              <li>Master of Information, User Experience Design, University of Toronto, April 2027</li>
+              <li>Bachelor of Computer Science, Dean’s Honour List, Queen’s University, 2020 to 2025</li>
             </ul>
           </div>
         </div>
@@ -164,13 +119,7 @@
               <section class="book-scene" data-story="0">
                 <div class="page-container">
                   <div class="book-left">
-                    <img
-                      class="book-page-mockup"
-                      src="assets/dnd/origin-mockup.webp"
-                      alt="Origin character creator shown on a desktop monitor and a phone"
-                      width="871"
-                      height="825"
-                    />
+                    <video class="book-video" src="assets/reef/origin-demo.mp4" poster="assets/reef/origin-demo-poster.webp" width="800" height="500" muted loop playsinline preload="metadata" aria-label="Origin: picking the Bardic Inspiration portal, answering its nine questions, and getting a level 3 High Elf Ranger"></video>
                   </div>
                   <div class="book-right">
                     <h3>Origin</h3>
@@ -180,16 +129,27 @@
                       <div><dt>Timeline</dt><dd>2023 to present</dd></div>
                     </dl>
                     <p><b>Problem:</b> New D&amp;D players stall at character creation. In my survey, 2 of 4 gave up or put it off.</p>
-                    <p><b>Outcome:</b> A live builder that turns a rulebook into <strong>9 plain-language questions</strong>. Test players <strong>finished a character in under 10 minutes</strong>.</p>
+                    <p><b>Outcome:</b> A builder that turns a complex series of rulebooks into a beginner friendly process that can be completed in under 10 minutes.</p>
                     <span class="book-tags"
                       ><b>Front-end</b><b>Interaction design</b><b>Accessibility</b></span
-                    ><a class="book-cta" href="projects/Origin">View Story <span aria-hidden="true">↗</span><span class="sr-only"> about Origin</span></a>
+                    ><a class="book-cta" href="projects/Origin">View Story<span class="sr-only"> about Origin</span></a>
                   </div>
         </div>
               </section>
               <section class="book-scene" data-story="1">
                 <div class="page-container">
-                  <div class="book-left"></div>
+                  <div class="book-left">
+                    <div class="cover-phone book-phone" role="img" aria-label="HabitU prototype moving through its home, goal, history and shop screens">
+                      <div class="cover-phone-strip">
+                        <img src="assets/HabitU%20Assets/preview-homepage.svg" alt="" width="393" height="853" />
+                        <img src="assets/HabitU%20Assets/preview-goal1.svg" alt="" width="393" height="853" />
+                        <img src="assets/HabitU%20Assets/preview-goal2.svg" alt="" width="393" height="853" />
+                        <img src="assets/HabitU%20Assets/preview-history.svg" alt="" width="393" height="853" />
+                        <img src="assets/HabitU%20Assets/preview-shop.svg" alt="" width="393" height="853" />
+                        <img src="assets/HabitU%20Assets/preview-homepage.svg" alt="" width="393" height="853" />
+                      </div>
+                    </div>
+                  </div>
                   <div class="book-right">
                     <h3>HabitU</h3>
                     <dl class="book-meta">
@@ -198,10 +158,10 @@
                       <div><dt>Timeline</dt><dd>Fall 2025, 12 weeks</dd></div>
                     </dl>
                     <p><b>Problem:</b> Students quit habit trackers when one busy week turns a missed day into failure.</p>
-                    <p><b>Outcome:</b> <strong>5 of 5 students completed the core tasks</strong> in moderated usability testing, which shaped the final Figma prototype.</p>
+                    <p><b>Outcome:</b> 5 of 5 students completed the core tasks in moderated usability testing, which shaped the final Figma prototype.</p>
                     <span class="book-tags"
                       ><b>UX research</b><b>Product design</b><b>Prototyping</b></span
-                    ><a class="book-cta" href="projects/HabitU">View Story <span aria-hidden="true">↗</span><span class="sr-only"> about HabitU</span></a>
+                    ><a class="book-cta" href="projects/HabitU">View Story<span class="sr-only"> about HabitU</span></a>
                   </div>
                 </div>
               </section>
@@ -213,36 +173,17 @@
                   <div class="book-right">
                     <h3>Project in progress</h3>
                     <p>My next case study is still taking shape. Check back soon, or explore everything else in The Reef.</p>
-                    <a class="book-cta" href="projects/">View all projects <span aria-hidden="true">↗</span></a>
+                    <a class="book-cta" href="projects/">View all projects</a>
                   </div>
                 </div>
               </section>
-            </div>
-            <div
-              class="book-popup is-hidden"
-              role="img"
-              aria-label="HabitU app screens popping out of the page"
-            >
-              <img
-                class="popup-phone-1"
-                src="assets/HabitU%20Assets/habitu-phone-1.svg"
-                alt=""
-              /><img
-                class="popup-phone-2"
-                src="assets/HabitU%20Assets/habitu-phone-2.svg"
-                alt=""
-              /><img
-                class="popup-phone-3"
-                src="assets/HabitU%20Assets/habitu-phone-3.svg"
-                alt=""
-              />
             </div>
           </div>
           <nav class="book-nav" aria-label="Highlighted stories">
             <button class="book-arrow book-arrow-prev" type="button" aria-label="Previous story"><svg viewBox="0 0 13 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#5a3a17" d="M5 0h2v1h-2zM4 1h1v1h-1zM6 1h1v1h-1zM3 2h1v1h-1zM6 2h1v1h-1zM2 3h1v1h-1zM6 3h7v1h-7zM1 4h1v1h-1zM12 4h1v1h-1zM0 5h1v1h-1zM12 5h1v1h-1zM1 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM6 7h7v1h-7zM3 8h1v1h-1zM6 8h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM5 10h2v1h-2z"/><path fill="#b88742" d="M5 2h1v1h-1zM4 3h2v1h-2zM3 4h4v1h-4zM11 4h1v1h-1zM1 5h11v1h-11zM3 6h4v1h-4zM4 7h2v1h-2zM5 8h1v1h-1z"/><path fill="#f2d189" d="M5 1h1v1h-1zM4 2h1v1h-1zM3 3h1v1h-1zM2 4h1v1h-1zM7 4h4v1h-4z"/><path fill="#8a6230" d="M2 6h1v1h-1zM7 6h5v1h-5zM3 7h1v1h-1zM4 8h1v1h-1zM5 9h1v1h-1z"/></svg></button>
             <button class="book-arrow book-arrow-next" type="button" aria-label="Next story"><svg viewBox="0 0 13 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#5a3a17" d="M5 0h2v1h-2zM4 1h1v1h-1zM6 1h1v1h-1zM3 2h1v1h-1zM6 2h1v1h-1zM2 3h1v1h-1zM6 3h7v1h-7zM1 4h1v1h-1zM12 4h1v1h-1zM0 5h1v1h-1zM12 5h1v1h-1zM1 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM6 7h7v1h-7zM3 8h1v1h-1zM6 8h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM5 10h2v1h-2z"/><path fill="#b88742" d="M5 2h1v1h-1zM4 3h2v1h-2zM3 4h4v1h-4zM11 4h1v1h-1zM1 5h11v1h-11zM3 6h4v1h-4zM4 7h2v1h-2zM5 8h1v1h-1z"/><path fill="#f2d189" d="M5 1h1v1h-1zM4 2h1v1h-1zM3 3h1v1h-1zM2 4h1v1h-1zM7 4h4v1h-4z"/><path fill="#8a6230" d="M2 6h1v1h-1zM7 6h5v1h-5zM3 7h1v1h-1zM4 8h1v1h-1zM5 9h1v1h-1z"/></svg></button>
           </nav>
-          <p class="sf-reef-link"><a href="projects/">View all projects in The Reef <span aria-hidden="true">→</span></a></p>
+          <p class="sf-reef-link"><a href="projects/">View all projects in The Reef</a></p>
         </div>
       </section>
       <section class="sf-section" id="experience" aria-labelledby="experience-title">
@@ -253,27 +194,27 @@
               <h3>Marketing Coordinator and Web Developer</h3>
               <p class="sf-where">Canada Super Collectibles, Feb 2026 to present</p>
               <ul>
-                <li><strong>Raised email click-through 188%</strong> across 8,000+ subscribers by redesigning layouts around clear hierarchy and calls to action.</li>
-                <li><strong>Designed 16 interactive floor plans</strong> for events with 1,000+ attendees, improving vendor placement and wayfinding.</li>
-                <li><strong>Turned data from 5 social accounts (20K+ followers)</strong> into recommendations on who to reach.</li>
+                <li>Raised email click-through 188% across 8,000+ subscribers by redesigning layouts around clear hierarchy and calls to action.</li>
+                <li>Designed 16 interactive floor plans for events with 1,000+ attendees, improving vendor placement and wayfinding.</li>
+                <li>Turned data from 5 social accounts (20K+ followers) into recommendations on who to reach.</li>
               </ul>
             </li>
             <li>
               <h3>UX and Front-End Intern</h3>
               <p class="sf-where">NB Power Nuclear, Sep 2023 to Dec 2024</p>
               <ul>
-                <li><strong>Led front-end modernization of 14 legacy applications</strong>, rebuilding them as responsive tools.</li>
-                <li><strong>Delivered UX improvements across 22 products</strong> used across the company.</li>
-                <li><strong>Redesigned a controlled document system holding 10,000+ nuclear procedures</strong>, cutting the time to find a procedure by 40%.</li>
-                <li><strong>Co-authored the Technical Design Standard Guide V2</strong>, the shared reference for building consistent internal tools.</li>
+                <li>Led front-end modernization of 14 legacy applications, rebuilding them as responsive tools.</li>
+                <li>Delivered UX improvements across 22 products used across the company.</li>
+                <li>Redesigned a controlled document system holding 10,000+ nuclear procedures, cutting the time to find a procedure by 40%.</li>
+                <li>Co-authored the Technical Design Standard Guide V2, the shared reference for building consistent internal tools.</li>
               </ul>
             </li>
             <li>
               <h3>Teaching Assistant, Master of Digital Product Management</h3>
               <p class="sf-where">Queen’s University, Summers 2023 and 2024</p>
               <ul>
-                <li><strong>Coached 100+ graduate students</strong> through workshops on user research and design thinking.</li>
-                <li><strong>Gave feedback to cross-functional teams</strong> as they framed problems, prioritized features and pitched products.</li>
+                <li>Coached 100+ graduate students through workshops on user research and design thinking.</li>
+                <li>Gave feedback to cross-functional teams as they framed problems, prioritized features and pitched products.</li>
               </ul>
             </li>
           </ol>
@@ -310,7 +251,7 @@
             <li><a href="https://www.linkedin.com/in/amy-cui-linked/" target="_blank" rel="noopener">LinkedIn profile <span class="sr-only">(opens in a new tab)</span></a></li>
             <li><a href="assets/resume.pdf" download>Resume (PDF)</a></li>
           </ul>
-          <a class="primary-cta" href="contact">Contact me <span aria-hidden="true">↗</span></a>
+          <a class="primary-cta" href="contact">Contact me</a>
         </div>
       </section>
     </main>

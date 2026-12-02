@@ -228,8 +228,8 @@ if(scrollBook){
 const storybook = document.querySelector("[data-storybook]");
 if (storybook) {
   const book = storybook.querySelector(".pixel-book"),
-    carousel = storybook.querySelector(".book-carousel"),
-    popup = storybook.querySelector(".book-popup");
+    carousel = storybook.querySelector(".book-carousel");
+  if (!reducedMotion) storybook.querySelectorAll(".book-video").forEach((v) => v.play().catch(() => {}));
   // book size: up to 560px / 50vw tall, the whole 1440x825 art inside the viewport height
   // and inside the width left over by the pixel arrows at its sides
   const fit = () => {
@@ -239,24 +239,6 @@ if (storybook) {
   };
   fit();
   addEventListener("resize", fit, { passive: true });
-  let current = 0;
-  carousel.addEventListener(
-    "scroll",
-    () => {
-      // the HabitU phones belong to page 2
-      popup.classList.toggle("is-hidden", Math.abs(carousel.scrollLeft - carousel.clientWidth) > 8);
-      const next = Math.round(carousel.scrollLeft / carousel.clientWidth);
-      if (next === current) return;
-      current = next;
-      // the phones pop out of the HabitU page again each time it comes back
-      if (current === 1 && !reducedMotion) {
-        popup.classList.remove("is-revealing");
-        void popup.offsetWidth;
-        popup.classList.add("is-revealing");
-      }
-    },
-    { passive: true },
-  );
   // Page turn: Amy's frames of the right page lifting over (book-turn-1..4), then the same frames
   // mirrored as it lands on the left. Previous plays the mirror image. The deck loops both ways.
   const art = book.querySelector(".book-art"), rest = "assets/book-home.svg",
@@ -291,7 +273,6 @@ if (storybook) {
     const m = dir < 0; // previous turns the other way
     const seq = [[1, m], [2, m], [3, m], [4, m], [3, !m], [2, !m], [1, !m], [0, false]];
     storybook.classList.add("is-turning");
-    popup.classList.add("is-hidden");
     for (const [i, [f, mir]] of seq.entries()) {
       show(f, mir);
       if (i === 4) jump(); // swap spreads while the page is upright

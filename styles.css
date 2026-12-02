@@ -1057,7 +1057,7 @@ button {
 }
 .book-art{position:absolute;z-index:0;left:-8.252%;top:-13.15%;width:116.5%;height:126.15%;max-width:none;pointer-events:none}
 .book-carousel{
-  position:absolute;z-index:1;inset:1.2% 2.4% 7.8% 2.4%;display:grid;grid:1fr / auto-flow 100%;
+  position:absolute;z-index:1;inset:1.2% 2.4% 7.8% 2.4%;display:grid;grid:minmax(0,1fr) / auto-flow 100%;
   overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
   scroll-behavior:smooth;scrollbar-width:none;outline:none
 }
@@ -1103,23 +1103,6 @@ button {
 .storybook:not(.is-ready) :is(.book-carousel,.book-nav){opacity:0}
 .storybook.is-ready :is(.book-carousel,.book-nav){animation:book-fade-in .5s both}
 
-/* Popup phones: sit over the first spread's left page and pop out of it after the book has opened.
-   Phone offsets come from habitu-popup.svg, cropped to the phones' bounding box (819x555). */
-.book-popup{position:absolute;z-index:3;left:26.1%;top:50%;width:52%;aspect-ratio:819/555;translate:-50% -50%;pointer-events:none;transition:opacity .2s}
-.book-popup.is-hidden{opacity:0}
-.book-popup img{position:absolute;height:auto;max-width:none;opacity:0;transform-origin:50% 100%;filter:drop-shadow(0 30px 24px #173e4855) drop-shadow(0 8px 6px #173e4830)}
-.book-popup .popup-phone-1{left:0;top:24.14%;width:57.8%;--d:0s}
-.book-popup .popup-phone-2{left:25.37%;top:0;width:51.16%;--d:.15s}
-.book-popup .popup-phone-3{left:46.52%;top:13.35%;width:53.52%;--d:.3s}
-/* short pause after the book finishes opening (~2.6s) before the phones rise */
-.storybook.is-ready .book-popup img{animation:book-phone-pop .9s cubic-bezier(.3,1.35,.5,1) calc(.8s + var(--d)) both}
-.storybook .book-popup.is-revealing img{animation:book-phone-pop .8s cubic-bezier(.3,1.35,.5,1) calc(.15s + var(--d)) both}
-@keyframes book-phone-pop{
-  0%{opacity:0;transform:translateY(35%) scale(.45)}
-  40%{opacity:1}
-  100%{opacity:1;transform:none}
-}
-
 /* Phones: one page per card instead of the open-book spread */
 @media(max-width:700px){
   .storybook{padding:0 0 5rem}
@@ -1133,13 +1116,12 @@ button {
   [data-story="0"] .book-left{aspect-ratio:1}
   .book-page-mockup{margin:auto;width:100%}
   .book-right{padding:0 1rem 2.6rem}
-  .book-popup{left:-2%;top:6px;width:104%;translate:none}
   .book-carousel{position:relative;inset:auto}
-  .storybook :is(.book-art,.book-carousel,.book-nav),.storybook .book-popup img{opacity:1!important;animation:none!important;transition:none}
+  .storybook :is(.book-art,.book-carousel,.book-nav){opacity:1!important;animation:none!important;transition:none}
 }
 @media(prefers-reduced-motion:reduce){
-  .storybook :is(.book-art,.book-carousel,.book-nav),.book-popup img{opacity:1!important;transition:none}
-  .storybook :is(.book-carousel,.book-nav),.book-popup img{animation:none!important}
+  .storybook :is(.book-art,.book-carousel,.book-nav){opacity:1!important;transition:none}
+  .storybook :is(.book-carousel,.book-nav){animation:none!important}
 }
 
 /* Resume popup on the contact page */
@@ -1279,7 +1261,6 @@ button {
 @media(prefers-reduced-motion:reduce){.tarot-card,.tc-inner,.tc-back::before,.tc-back::after{transition:none!important}.tc-spark{display:none}}
 
 /* Surface: recruiter summary sections. Light and quiet so the page reads fast. */
-.read-time{align-self:flex-start;margin:1rem 0 0;padding:.35rem .7rem;color:#c7e9e1;font-weight:700;border:1px solid #c7e9e166;border-radius:99px;letter-spacing:.08em;text-transform:none;font-size:.78rem}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
 .hero-ctas .primary-cta{gap:1rem;padding:.9rem 1.2rem}
 .home-page .hero-bottom{display:block}
@@ -1323,4 +1304,50 @@ button {
 @media(max-width:700px){
   .sf-section,.sf-cta{padding:3.5rem 0}
   .hero-ctas .primary-cta{flex:1 1 100%;justify-content:space-between}
+}
+
+/* HabitU phone mockup (Reef cover and Surface book): the app's real screens sliding by in a phone, like tapping through the prototype */
+.cover-phone {
+  height: 86%;
+  aspect-ratio: 393 / 853;
+  padding: 1.5%;
+  border-radius: 9% / 4.2%;
+  background: #0b1a24;
+  box-shadow: 0 0 0 1px #ffffff26, 0 18px 40px #00000080;
+  overflow: hidden;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cover-phone-strip {
+  display: flex;
+  height: 100%;
+  border-radius: 8% / 3.7%;
+  overflow: hidden;
+}
+.cover-phone-strip img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  animation: phone-tap 15s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+/* 6 frames (last repeats the first), hold ~2.4s then slide */
+@keyframes phone-tap {
+  0%, 16% { translate: 0 0; }
+  20%, 36% { translate: -100% 0; }
+  40%, 56% { translate: -200% 0; }
+  60%, 76% { translate: -300% 0; }
+  80%, 96% { translate: -400% 0; }
+  100% { translate: -500% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover-phone-strip img { animation: none; }
+}
+.book-video{margin:auto;width:100%;height:auto;border-radius:.6em;box-shadow:0 1em 1.6em #173e4840}
+.book-phone{margin:auto;height:30em}
+@media(max-width:700px){
+  [data-story="0"] .book-left{aspect-ratio:auto}
+  .book-phone{height:100%}
+  .book-carousel{grid:auto / auto-flow 100%}
 }
