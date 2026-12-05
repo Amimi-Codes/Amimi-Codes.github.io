@@ -1339,7 +1339,7 @@ button {
 .book-video{margin:auto;width:100%;height:auto;border-radius:.6em;box-shadow:0 1em 1.6em #173e4840}
 .book-phone{margin:auto;height:30em}
 @media(max-width:700px){
-  [data-story="0"] .book-left{aspect-ratio:auto}
+  [data-story="0"] .book-left,[data-story="2"] .book-left{aspect-ratio:auto}
   .book-phone{height:100%}
   .book-carousel{grid:auto / auto-flow 100%}
 }

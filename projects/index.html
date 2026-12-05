@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#04121c" />
     <meta name="description" content="The Reef: Amy Cui's finished projects, from UX case studies to front-end builds and graphic design." />
     <title>Projects — Amy Cui</title>
-    <link rel="stylesheet" href="../styles.css?v=53" />
+    <link rel="stylesheet" href="../styles.css?v=54" />
     <link rel="stylesheet" href="../reef.css?v=8" />
     <script src="../script.js?v=47" defer></script>
     <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -63,6 +63,29 @@
         </header>
 
         <ul class="specimens" id="specimens">
+          <li data-category="ux frontend">
+            <article class="specimen">
+              <div class="specimen-cover">
+                <video class="cover-fill cover-video" src="../assets/sidequest/demo.mp4" width="800" height="450" muted loop playsinline preload="metadata" aria-label="SideQuest prototype demo"></video>
+                <span class="specimen-type">UX case study · Front-end</span>
+              </div>
+              <div class="specimen-body">
+                <h2>SideQuest</h2>
+                <p>
+                  A Toronto app where Sidekick, an AI planner, does the legwork of
+                  a night out with friends, and the crew makes the calls.
+                </p>
+                <dl>
+                  <div><dt>Habitat</dt><dd>Team project · Social planning</dd></div>
+                  <div><dt>Role</dt><dd>Researcher · Designer · Front-end</dd></div>
+                </dl>
+                <ul class="specimen-tags">
+                  <li>UX research</li><li>Front-end</li><li>AI product</li>
+                </ul>
+                <a class="specimen-link" href="SideQuest">Read the field notes <span aria-hidden="true">→</span><span class="sr-only"> about SideQuest</span></a>
+              </div>
+            </article>
+          </li>
           <li data-category="ux">
             <article class="specimen">
               <div class="specimen-cover">
@@ -254,7 +277,7 @@
           chips.forEach((c) => c.setAttribute("aria-pressed", c === chip));
           let shown = 0;
           items.forEach((li) => {
-            li.hidden = f !== "all" && li.dataset.category !== f;
+            li.hidden = f !== "all" && !li.dataset.category.split(" ").includes(f);
             if (!li.hidden && li.dataset.category !== "all") shown++;
           });
           status.textContent = `Showing ${shown} ${shown === 1 ? "project" : "projects"}`;
