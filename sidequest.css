@@ -47,6 +47,15 @@
 .sq-lede strong { color: var(--ink); font-weight: 500; }
 .sq-film { margin-top: 2.5rem; border-radius: 22px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--line); }
 .sq-film video { display: block; width: 100%; height: 100%; }
+.sq-film { position: relative; }
+.sq-play { position: absolute; inset: 0; width: 100%; display: flex; align-items: flex-end; justify-content: flex-start; gap: 0.9rem; padding: clamp(1rem, 3vw, 2rem); border: 0; cursor: pointer; color: var(--ink); font: 500 1rem Geist, system-ui, sans-serif; background: linear-gradient(to top, rgba(14, 11, 22, 0.55), rgba(14, 11, 22, 0) 45%); }
+.sq-play[hidden] { display: none; }
+.sq-play-icon { width: clamp(52px, 6vw, 72px); aspect-ratio: 1; border-radius: 50%; background: linear-gradient(135deg, #b893f5, #f19ccf); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), 0 0 0 8px rgba(196, 166, 248, 0.18); display: grid; place-items: center; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.sq-play-icon::before { content: ""; width: 34%; height: 38%; margin-left: 8%; background: #1a0f2b; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.sq-play-text { padding: 0.35rem 0.9rem; border-radius: 999px; background: rgba(14, 11, 22, 0.6); font-size: 0.9rem; }
+.sq-play:hover .sq-play-icon, .sq-play:focus-visible .sq-play-icon { transform: scale(1.08); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), 0 0 0 12px rgba(245, 168, 214, 0.22); }
+.sq-play:focus-visible { outline-offset: -6px; }
+@media (prefers-reduced-motion: reduce) { .sq-play-icon { transition: none; } }
 
 /* ---------- sections ---------- */
 .sq-sec { padding: clamp(3.5rem, 8vw, 6.5rem) 0; border-top: 1px solid var(--line); }
