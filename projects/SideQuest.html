@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0e0b16" />
+    <meta
+      name="description"
+      content="SideQuest, a team UX and front-end case study by Amy Cui: an app where Sidekick, an AI planner, does the legwork of a night out and the crew makes the calls."
+    />
+    <title>SideQuest — Case study by Amy Cui</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" />
+    <link rel="stylesheet" href="../styles.css?v=54" />
+    <link rel="stylesheet" href="../sidequest.css?v=2" />
+    <script src="../script.js?v=49" defer></script>
+  </head>
+  <body class="sq-page">
+    <a class="skip-link" href="#problem">Skip to the story</a>
+    <header class="site-nav">
+      <div class="wrap nav-inner">
+        <a class="logo" href="../#crossroads" aria-label="Designs By Amy, back to the crossroads">Designs By Amy</a>
+        <nav aria-label="Main navigation">
+          <a href="./">Projects</a><a href="../about">About Me</a><a href="../contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ---------- hero ---------- -->
+      <section class="sq-hero sq-wrap" id="top" aria-labelledby="sq-title">
+        <h1 id="sq-title">SideQuest</h1>
+        <p class="sq-lede">
+          Plan the night, not the group chat. A Toronto app where <strong>Sidekick</strong>,
+          an AI planner, does the legwork of a night out, and the crew makes the calls.
+        </p>
+        <div class="sq-film">
+          <video controls playsinline preload="none" poster="../assets/sidequest/trailer-poster.webp" aria-label="SideQuest trailer, 1 minute 28 seconds">
+            <source src="../assets/sidequest/trailer.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </section>
+
+      <!-- ---------- problem ---------- -->
+      <section class="sq-sec" id="problem" aria-labelledby="problem-title">
+        <div class="sq-wrap">
+          <div class="sq-intro">
+            <p class="sq-label">The problem</p>
+            <h2 id="problem-title">People want to go out. <em>The plan dies in the group chat.</em></h2>
+          </div>
+          <div class="sq-cards reveal">
+            <div class="sq-card">
+              <span class="sq-big">88%</span>
+              <p>of Gen Z have at least one plan stalled in a group chat.</p>
+              <span class="sq-source">Thorpe Park survey, 1,000 UK Gen Z</span>
+            </div>
+            <div class="sq-card">
+              <span class="sq-big">79%</span>
+              <p>of 18 to 35-year-olds plan to attend more events in 2026.</p>
+              <span class="sq-source">Eventbrite Social Study, 4,051 US and UK adults</span>
+            </div>
+            <div class="sq-card is-hi">
+              <p class="sq-label">Our study</p>
+              <h3>What stalls a plan: timing (7), then cost (5). It’s a coordination problem.</h3>
+              <span class="sq-source">Sidekick study, 18 testers</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- how it changed ---------- -->
+      <section class="sq-sec" aria-labelledby="pivots-title">
+        <div class="sq-wrap">
+          <div class="sq-intro">
+            <p class="sq-label">How we got here</p>
+            <h2 id="pivots-title">Every pivot came from something we learned.</h2>
+            <p>
+              SideQuest started as a way to find events. Interviews, a midterm demo and
+              platform limits kept pointing us somewhere else: the hard part of a night out
+              isn’t finding something to do, it’s getting your friends to agree on it.
+            </p>
+          </div>
+          <div class="sq-cards reveal" style="--cols: 4">
+            <div class="sq-card">
+              <p class="sq-label">Week 1</p>
+              <h3>A Spotify for local events</h3>
+              <p>Tell it what you’re into, it finds you a show.</p>
+              <p class="sq-learned"><b>Learned:</b> finding events wasn’t the hard part.</p>
+            </div>
+            <div class="sq-card">
+              <p class="sq-label">Interviews</p>
+              <h3>The crew, not the event</h3>
+              <p>People wanted to get together, but one friend always ended up doing the planning.</p>
+              <p class="sq-learned"><b>Learned:</b> design for the group.</p>
+            </div>
+            <div class="sq-card">
+              <p class="sq-label">Killed</p>
+              <h3>Bots inside iMessage</h3>
+              <p>iMessage and Instagram don’t let outside bots join group chats.</p>
+              <p class="sq-learned"><b>Learned:</b> a no-login link works in any chat.</p>
+            </div>
+            <div class="sq-card is-hi">
+              <p class="sq-label">Now</p>
+              <h3>Sidekick decides with you</h3>
+              <p>Work around different budgets and suggest one plan that fits everyone.</p>
+              <p class="sq-learned"><b>Learned:</b> crews first, hosts later.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- my part ---------- -->
+      <section class="sq-sec" id="my-work" aria-labelledby="role-title">
+        <div class="sq-wrap">
+          <div class="sq-intro">
+            <p class="sq-label">My part · timeline</p>
+            <h2 id="role-title">What I built and found, <em>week by week.</em></h2>
+            <p>
+              I joined the team a week late, so I started by catching up on what was already
+              there and finding where I could help. The work below is mine; the testing
+              results and the rest of the build were shared across the team.
+            </p>
+          </div>
+          <div class="sq-timeline reveal" data-timeline>
+            <div class="sq-tl-track" role="tablist" aria-label="My work on SideQuest, week by week">
+              <span class="sq-tl-line" aria-hidden="true"><span class="sq-tl-fill"></span></span>
+              <button class="sq-tl-stop" role="tab" id="tl-tab-1" aria-controls="tl-1" aria-selected="true" type="button"><span class="sq-tl-dot" aria-hidden="true"></span><span class="sq-when">Week 3</span><span class="sq-tl-name">Research</span></button>
+              <button class="sq-tl-stop" role="tab" id="tl-tab-2" aria-controls="tl-2" aria-selected="false" tabindex="-1" type="button"><span class="sq-tl-dot" aria-hidden="true"></span><span class="sq-when">Weeks 5–6</span><span class="sq-tl-name">Add event &amp; wallet</span></button>
+              <button class="sq-tl-stop" role="tab" id="tl-tab-3" aria-controls="tl-3" aria-selected="false" tabindex="-1" type="button"><span class="sq-tl-dot" aria-hidden="true"></span><span class="sq-when">Week 7</span><span class="sq-tl-name">Midterm demo</span></button>
+              <button class="sq-tl-stop" role="tab" id="tl-tab-4" aria-controls="tl-4" aria-selected="false" tabindex="-1" type="button"><span class="sq-tl-dot" aria-hidden="true"></span><span class="sq-when">Week 10</span><span class="sq-tl-name">Synthetic personas</span></button>
+              <button class="sq-tl-stop" role="tab" id="tl-tab-5" aria-controls="tl-5" aria-selected="false" tabindex="-1" type="button"><span class="sq-tl-dot" aria-hidden="true"></span><span class="sq-when">Demo day</span><span class="sq-tl-name">The pitch</span></button>
+            </div>
+
+            <div class="sq-tl-panel" role="tabpanel" id="tl-1" aria-labelledby="tl-tab-1" tabindex="0">
+              <div class="sq-tl-copy">
+                <p class="sq-when">Week 3</p>
+                <h3>Competitor teardown and interview synthesis</h3>
+                <p>
+                  I compared the event and planning apps people already use: what each does
+                  well, where it falls short, and what none of them offer. After our user
+                  interviews I mapped the responses into opportunities and presented them to
+                  the team.
+                </p>
+                <p>My honest worry at that point: we had a good idea, but not much that set us apart.</p>
+              </div>
+              <div class="sq-tl-side">
+                <div class="sq-card is-hi"><p class="sq-label">What it led to</p><p>The alternatives table further down, and the push to find what only SideQuest could do: get the crew to decide.</p></div>
+              </div>
+            </div>
+
+            <div class="sq-tl-panel" role="tabpanel" id="tl-2" aria-labelledby="tl-tab-2" tabindex="0">
+              <div class="sq-tl-copy">
+                <p class="sq-when">Weeks 5–6</p>
+                <h3>Add an event, and a ticket wallet</h3>
+                <p>
+                  Anyone can add an event from a link, a screenshot or a form. The app checks
+                  it against what we already have; if nothing matches, it goes in as
+                  <em>unverified</em> until another attendee confirms it. Small events that can
+                  only afford to promote on Instagram get lost on the big ticketing platforms,
+                  so this lets the community put them on the map.
+                </p>
+                <p>
+                  I also built the wallet: scan a QR code, upload a screenshot or connect DICE
+                  and Ticketmaster, and the ticket sits next to the night’s plan.
+                </p>
+              </div>
+              <div class="sq-phones">
+                <figure class="sq-phone"><img src="../assets/sidequest/import-ticket.webp" alt="Import ticket screen with options to scan a QR code, upload a screenshot, or connect DICE or Ticketmaster, and a note that Eventbrite doesn't allow imports" width="390" height="844" loading="lazy" /><figcaption>Import a ticket</figcaption></figure>
+                <figure class="sq-phone"><img src="../assets/sidequest/wallet.webp" alt="Ticket wallet with tonight's Lo-fi Listening Session ticket and QR code, and an upcoming Sunday Vinyl Brunch ticket to import" width="390" height="844" loading="lazy" /><figcaption>Ticket wallet</figcaption></figure>
+              </div>
+            </div>
+
+            <div class="sq-tl-panel" role="tabpanel" id="tl-3" aria-labelledby="tl-tab-3" tabindex="0">
+              <div class="sq-tl-copy">
+                <p class="sq-when">Week 7</p>
+                <h3>The midterm demo</h3>
+                <p>
+                  I rebuilt the app for the demo: a demo account that runs in its own sandbox so
+                  testers skip sign-up, Crew Blend vibe matching on the Community page, ticket
+                  and event-day info on event pages, a full-width tablet and desktop layout,
+                  “Happening today” tags and wallet fixes.
+                </p>
+                <p>It taught me how much of an app a live demo hides, and how much you choose to leave out.</p>
+              </div>
+              <div class="sq-tl-side">
+                <ul class="sq-chips">
+                  <li>Demo sandbox</li><li>Crew Blend</li><li>Event-day info</li><li>Tablet &amp; desktop</li><li>Happening today</li><li>Wallet fixes</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sq-tl-panel" role="tabpanel" id="tl-4" aria-labelledby="tl-tab-4" tabindex="0">
+              <div class="sq-tl-copy">
+                <p class="sq-when">Week 10</p>
+                <h3>Synthetic personas to test Sidekick</h3>
+                <p>
+                  I wrote 16 personas and 7 planning crews from our interview research,
+                  including a $0 budget, an 18-year-old and someone who uses a mobility aid.
+                  Then I built a test that runs every crew through Sidekick and checks each pick
+                  against every person’s budget, travel time, accessibility needs and age.
+                </p>
+                <p>I used them to check how the app plans, never to replace real testers.</p>
+              </div>
+              <div class="sq-tl-side sq-tl-stats">
+                <div class="sq-card"><span class="sq-big">16</span><p>personas</p></div>
+                <div class="sq-card"><span class="sq-big">7</span><p>planning crews</p></div>
+                <div class="sq-card"><span class="sq-big">84</span><p>picks checked</p></div>
+              </div>
+            </div>
+
+            <div class="sq-tl-panel" role="tabpanel" id="tl-5" aria-labelledby="tl-tab-5" tabindex="0">
+              <div class="sq-tl-copy">
+                <p class="sq-when">Demo day</p>
+                <h3>The pitch</h3>
+                <p>
+                  In the final presentation I covered how SideQuest compares to what people
+                  already use, where Sidekick stops and the crew decides, our North Star, the
+                  launch plan and who pays.
+                </p>
+              </div>
+              <div class="sq-tl-side">
+                <ol class="sq-slides">
+                  <li>The alternatives</li><li>Where the AI stops</li><li>Our North Star</li><li>How we launch</li><li>Who pays</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="sq-tl-nav" hidden>
+              <button class="sq-btn" type="button" data-tl-step="-1">← Previous</button>
+              <button class="sq-btn" type="button" data-tl-step="1">Next →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- the alternatives ---------- -->
+      <section class="sq-sec" aria-labelledby="alt-title">
+        <div class="sq-wrap">
+          <div class="sq-intro">
+            <p class="sq-label">The alternatives</p>
+            <h2 id="alt-title">Anyone can suggest. <em>We get the crew to decide.</em></h2>
+          </div>
+          <div class="sq-scroll reveal">
+            <table class="sq-table">
+              <thead><tr><th scope="col">Tool</th><th scope="col">What it does well</th><th scope="col">Where the plan breaks</th></tr></thead>
+              <tbody>
+                <tr><td>The group chat</td><td>Everyone is already there</td><td>“We should hang soon,” then nothing</td></tr>
+                <tr><td>Snapchat Plans</td><td>Invites, RSVPs and reminders in Snapchat</td><td>Someone still has to pick the plan</td></tr>
+                <tr><td>AI chatbots</td><td>Suggest ideas when asked</td><td>Don’t hold each person’s budget, or local hosts</td></tr>
+                <tr><td>Partiful</td><td>Invites and RSVPs</td><td>Starts after someone already planned</td></tr>
+                <tr><td>Eventbrite, Luma</td><td>Listings and tickets</td><td>The crew still has to agree first</td></tr>
+                <tr class="is-us"><td>SideQuest</td><td>Private budgets in, one group plan out, proof the night happened</td><td>Still to prove at scale</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- sidekick ---------- -->
+      <section class="sq-sec" id="sidekick" aria-labelledby="sk-title">
+        <div class="sq-wrap">
+          <div class="sq-split">
+            <div>
+              <div class="sq-intro">
+                <p class="sq-label">Where the AI stops</p>
+                <h2 id="sk-title">Sidekick does the legwork. <em>The crew makes the calls.</em></h2>
+              </div>
+              <div class="sq-two reveal">
+                <div class="sq-card">
+                  <p class="sq-label">Sidekick does</p>
+                  <ul class="sq-list">
+                    <li>Collects availability and budgets</li>
+                    <li>Finds where they overlap</li>
+                    <li>Suggests picks and says why</li>
+                    <li>Nudges people who haven’t answered</li>
+                    <li>Drafts the plan and reminders</li>
+                  </ul>
+                </div>
+                <div class="sq-card is-hi">
+                  <p class="sq-label">The crew decides</p>
+                  <ul class="sq-list">
+                    <li>Picks the plan</li>
+                    <li>Books and pays</li>
+                    <li>Overrides any suggestion</li>
+                    <li>Sees what Sidekick heard, and corrects it</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="sq-fine sq-fine-gap">Each person’s budget stays private, and voice recordings are deleted once they’re transcribed, so only the final plan is kept.</p>
+            </div>
+            <div class="sq-phones">
+              <figure class="sq-phone"><img src="../assets/sidequest/crew-blend.webp" alt="Friday Crew party screen: four friends, their shared themes, and group picks ranked with a reason, such as Kensington After Dark being a strong match for all four and free" width="390" height="844" loading="lazy" /><figcaption>Crew Blend</figcaption></figure>
+              <figure class="sq-phone"><img src="../assets/sidequest/group-plan.webp" alt="Group plan for Kensington After Dark: three of four friends are in, one pending, and the plan locks when everyone replies" width="390" height="844" loading="lazy" /><figcaption>The group plan</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- testing ---------- -->
+      <section class="sq-sec" id="testing" aria-labelledby="test-title">
+        <div class="sq-wrap">
+          <div class="sq-intro">
+            <p class="sq-label">How we tested it · team</p>
+            <h2 id="test-title">We put Sidekick in front of <em>18 testers (17 completed).</em></h2>
+          </div>
+          <div class="sq-cards reveal">
+            <div class="sq-card"><span class="sq-big">13 of 17</span><p>felt comfortable sharing their budget and dealbreakers (4 or 5 out of 5).</p></div>
+            <div class="sq-card"><span class="sq-big">11 of 17</span><p>leaned toward a form over a call, so the form link is the default.</p></div>
+            <div class="sq-card"><span class="sq-big">7 of 17</span><p>picked Plan with Sidekick as the part they’d use most; nothing else got more than 4.</p></div>
+          </div>
+          <div class="sq-banner reveal">
+            <p class="sq-label">Voice test</p>
+            <p>Friend voice vs concierge, first call: 78% vs 63% of picks accepted. But only 10 of 17 kept the friend voice (p = 0.63): promising, not proven.</p>
+          </div>
+
+          <div class="sq-cards sq-sub reveal">
+            <div class="sq-card"><p class="sq-quote">“Sidekick helps speed up the process more and help alleviate the planning that we have to do”</p><span class="sq-source">Plans now with group chats and polls</span></div>
+            <div class="sq-card"><p class="sq-quote">“…there’s less time in gathering options for places to go, it does it for us.”</p><span class="sq-source">Plans now in a group chat</span></div>
+            <div class="sq-card is-push"><p class="sq-quote">“…I would just use ChatGPT or Claude directly…”</p><span class="sq-source" style="color: var(--pink)">Pushback, and fair</span></div>
+          </div>
+
+          <div class="sq-intro sq-sub">
+            <p class="sq-label">Synthetic personas · my test</p>
+            <h3>16 personas, both voices, 3 runs each.</h3>
+          </div>
+          <div class="sq-cards reveal">
+            <div class="sq-card"><span class="sq-big">62 of 84</span><p>picks broke someone’s limit: trip time, a $0 budget, step-free entry, or a 19+ event. The same problems real testers raised.</p></div>
+            <div class="sq-card"><span class="sq-big">31 vs 31</span><p>bad picks each for the friend and concierge voices. The voice didn’t change the planning (p = 1.0).</p></div>
+            <div class="sq-card is-hi">
+              <p class="sq-label">Why personas</p>
+              <p>Cheap, repeatable tests that reach edge cases real testers rarely bring, and rule out the planning engine as the reason a voice won. Feelings still need people.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- north star ---------- -->
+      <section class="sq-sec" id="north-star" aria-labelledby="ns-title">
+        <div class="sq-wrap sq-split">
+          <div>
+            <div class="sq-intro">
+              <p class="sq-label">Our North Star</p>
+              <h2 id="ns-title">We count <em>Good Nights,</em> not app opens.</h2>
+              <p>
+                A Good Night is a night out the crew rated 4 or 5 in the next morning’s check-in.
+                Downloads and saves can double without anyone going anywhere, so we measure the
+                night itself.
+              </p>
+            </div>
+            <div class="sq-cards reveal" style="--cols: 2">
+              <div class="sq-card"><h3>Link response</h3><p>Friends who answer</p></div>
+              <div class="sq-card"><h3>Plan lock rate</h3><p>Plans locked in</p></div>
+              <div class="sq-card"><h3>Time to plan</h3><p>Link to locked plan</p></div>
+              <div class="sq-card"><h3>30-day repeat</h3><p>Crews meeting again</p></div>
+            </div>
+          </div>
+          <div class="sq-phones">
+            <figure class="sq-phone"><img src="../assets/sidequest/rate.webp" alt="Rate your sidequest check-in for Harbour Lights DJ Set, with an overall star rating, optional detail ratings, who you were with and photos" width="390" height="844" loading="lazy" /><figcaption>The morning check-in</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- launch + money ---------- -->
+      <section class="sq-sec" id="launch" aria-labelledby="launch-title">
+        <div class="sq-wrap">
+          <div class="sq-intro">
+            <p class="sq-label">How we launch</p>
+            <h2 id="launch-title">Crews first. Then hosts. <em>Then we charge.</em></h2>
+            <p>Hosts pay for proof that crews show up, and that proof only exists once crews do.</p>
+          </div>
+          <div class="sq-phases reveal">
+            <div class="sq-card is-hi">
+              <p class="sq-label">Phase 1 · now</p>
+              <h3>Win crews, free</h3>
+              <p>Nightlife hubs (Ossington, Queen West, Kensington) and campus clubs. Every plan sends a link to 3 to 5 friends.</p>
+            </div>
+            <p class="sq-gate"><b>Gate 1</b><br />60 nights out a month</p>
+            <div class="sq-card">
+              <p class="sq-label">Phase 2</p>
+              <h3>Bring in hosts, free</h3>
+              <p>A pilot with 5 activity venues, who see grouped demand from real crews.</p>
+            </div>
+            <p class="sq-gate"><b>Gate 2</b><br />200 a month, and 3 of 5 hosts would pay</p>
+            <div class="sq-card">
+              <p class="sq-label">Phase 3</p>
+              <h3>Start charging</h3>
+              <p>Billing for hosts, paid Sidekick plans after 3 free, then city two on the same gates.</p>
+            </div>
+          </div>
+
+          <div class="sq-intro sq-sub">
+            <p class="sq-label">Who pays</p>
+            <h3>Crews plan almost free. Hosts pay for proof.</h3>
+          </div>
+          <div class="sq-split" style="align-items: start">
+            <div class="sq-scroll reveal">
+              <table class="sq-table">
+                <thead><tr><th scope="col">Host tier</th><th scope="col">Price</th><th scope="col">What it adds</th></tr></thead>
+                <tbody>
+                  <tr><td>Listed</td><td>C$0</td><td>Discoverable, plus a monthly demand teaser</td></tr>
+                  <tr><td>Partner</td><td>C$79/month + C$1.25 per attendee</td><td>Demand dashboard, requests, post-night feedback</td></tr>
+                  <tr><td>Growth</td><td>C$199/month</td><td>Plus a labelled promoted card, capped</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="sq-card is-hi reveal" style="max-width: 22rem">
+              <p class="sq-label">Sidekick plans</p>
+              <span class="sq-big" style="color: #e4d4ff">C$4.99</span>
+              <p>per locked plan, after 3 free. The organizer pays once: about C$1 a head for a crew of five.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- reflection ---------- -->
+      <section class="sq-sec" id="reflection" aria-labelledby="ref-title">
+        <div class="sq-wrap">
+          <div class="sq-intro">
+            <p class="sq-label">Reflection</p>
+            <h2 id="ref-title">What I’m still <em>unsure about.</em></h2>
+          </div>
+          <div class="sq-cards reveal" style="--cols: 2">
+            <div class="sq-card">
+              <h3>Personas carry my assumptions</h3>
+              <p>Only 5 of my 16 personas came from real interview quotes; the rest are our assumptions, and limits like how far each will travel were my guesses. They could make Sidekick look better or worse than it is. Synthetic personas are cheap enough that companies may use them to replace real testers, which would flatten the experiences of marginalized users.</p>
+            </div>
+            <div class="sq-card">
+              <h3>Will people trust an AI planner?</h3>
+              <p>Some testers loved handing off the legwork; others would rather ask a chatbot directly. Sidekick also has to stay neutral, because biased suggestions would quietly decide where people go and which hosts get seen.</p>
+            </div>
+            <div class="sq-card">
+              <h3>A wallet holds people’s tickets</h3>
+              <p>Putting tickets from every platform in one place is convenient, and a real security responsibility. Before launch, it would need a proper security review.</p>
+            </div>
+            <div class="sq-card">
+              <h3>What AI changes about learning</h3>
+              <p>I come from computer science, and a lot of what I learned can now be done with a prompt. Systems thinking still mattered: deciding what to build, what to test and where the AI should stop.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- links ---------- -->
+      <section class="sq-end sq-wrap" aria-label="More about SideQuest">
+        <h2>See more of SideQuest</h2>
+        <div class="sq-links">
+          <a class="sq-btn is-main" href="https://www.figma.com/design/7EVuAdMhiXva0GgXMH7897/Sidequest-%E2%80%94-App-Screens?node-id=885-2" target="_blank" rel="noopener">Pitch deck in Figma <span aria-hidden="true">↗</span></a>
+          <a class="sq-btn" href="https://github.com/SideQuest-Event-App/SideQuest" target="_blank" rel="noopener">Code on GitHub <span aria-hidden="true">↗</span></a>
+          <a class="sq-btn" href="./">Back to the Reef <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </main>
+    <script>
+      // My part: a timeline of tabs; click a stop or use the arrow keys, Home and End
+      (() => {
+        const tl = document.querySelector("[data-timeline]");
+        if (!tl) return;
+        const tabs = [...tl.querySelectorAll('[role="tab"]')];
+        const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
+        const fill = tl.querySelector(".sq-tl-fill");
+        const nav = tl.querySelector(".sq-tl-nav");
+        const [prev, next] = nav.querySelectorAll("button");
+        let at = 0;
+        const show = (i, focus) => {
+          at = (i + tabs.length) % tabs.length;
+          tabs.forEach((t, k) => {
+            t.setAttribute("aria-selected", k === at);
+            t.tabIndex = k === at ? 0 : -1;
+            t.classList.toggle("is-past", k < at);
+            panels[k].hidden = k !== at;
+          });
+          fill.style.width = (at / (tabs.length - 1)) * 100 + "%";
+          prev.disabled = at === 0;
+          next.disabled = at === tabs.length - 1;
+          if (focus) tabs[at].focus();
+        };
+        tl.classList.add("is-live"); // without this script every step stays visible, one after another
+        nav.hidden = false;
+        tabs.forEach((t, k) => {
+          t.addEventListener("click", () => show(k));
+          t.addEventListener("keydown", (e) => {
+            const go = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: tabs.length - 1 }[e.key];
+            if (go === undefined) return;
+            e.preventDefault();
+            show(go, true);
+          });
+        });
+        nav.addEventListener("click", (e) => {
+          const step = e.target.closest("[data-tl-step]");
+          if (step) show(at + Number(step.dataset.tlStep));
+        });
+        show(0);
+      })();
+    </script>
+  </body>
+</html>
