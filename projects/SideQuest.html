@@ -12,8 +12,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" />
-    <link rel="stylesheet" href="../styles.css?v=54" />
-    <link rel="stylesheet" href="../sidequest.css?v=2" />
+    <link rel="stylesheet" href="../styles.css?v=55" />
+    <link rel="stylesheet" href="../sidequest.css?v=4" />
     <script src="../script.js?v=49" defer></script>
   </head>
   <body class="sq-page">
@@ -39,6 +39,11 @@
           <video controls playsinline preload="none" poster="../assets/sidequest/trailer-poster.webp" aria-label="SideQuest trailer, 1 minute 28 seconds">
             <source src="../assets/sidequest/trailer.mp4" type="video/mp4" />
           </video>
+          <!-- the whole picture is the play button; shown by the script below -->
+          <button class="sq-play" type="button" hidden aria-label="Play the SideQuest trailer from the start">
+            <span class="sq-play-icon" aria-hidden="true"></span>
+            <span class="sq-play-text" aria-hidden="true">Play trailer · 1:28</span>
+          </button>
         </div>
       </section>
 
@@ -451,6 +456,23 @@
         </div>
       </section>
     </main>
+    <script>
+      // trailer: one click anywhere on the picture plays it from the start; then the normal controls take over
+      (() => {
+        const film = document.querySelector(".sq-film");
+        const v = film.querySelector("video"), btn = film.querySelector(".sq-play");
+        v.controls = false;
+        btn.hidden = false;
+        btn.addEventListener("click", () => {
+          v.currentTime = 0;
+          v.controls = true;
+          btn.hidden = true;
+          v.play().catch(() => {});
+          v.focus();
+        });
+        v.addEventListener("ended", () => { v.controls = false; btn.hidden = false; }); // back to the big button, ready to replay
+      })();
+    </script>
     <script>
       // My part: a timeline of tabs; click a stop or use the arrow keys, Home and End
       (() => {
