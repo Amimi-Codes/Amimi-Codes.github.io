@@ -1348,7 +1348,7 @@ button {
    One width for every section (.wrap), each read like a printed page: a numbered page tab, a
    big title, a handwritten margin note, then the content in a second column. */
 .home-page { --pf-ink: #113f4c; --pf-teal: #2c7375; --pf-note: #b4532a; }
-.pf-hero { z-index: auto; /* no layer of its own, so the note below can sit above the jellyfish */ display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.pf-hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
 .pf-hero-main h1 { margin: 1.6rem 0 1.8rem; }
 .pf-value { margin: 0; max-width: 30ch; font: 500 clamp(1.35rem, 2.3vw, 1.9rem)/1.35 Manrope, sans-serif; letter-spacing: -0.02em; color: #d4eae5; }
 .pf-value em { font-style: normal; color: var(--aqua); }
@@ -1361,7 +1361,6 @@ button {
   color: #2b3f44;
   box-shadow: 0 1px 0 #fff inset, 0 24px 50px rgba(0, 0, 0, 0.35), 0 4px 10px rgba(0, 0, 0, 0.2);
   rotate: 1.6deg;
-  z-index: 4; /* above the roaming jellyfish */
 }
 .pf-tape { position: absolute; top: -14px; left: 50%; width: 120px; height: 30px; translate: -50% 0; rotate: -4deg; background: rgba(168, 232, 214, 0.75); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15); }
 .pf-card-title { margin: 0 0 0.7rem; font: 600 2.1rem/1 Caveat, cursive; color: var(--pf-ink); }
@@ -1379,8 +1378,8 @@ button {
 .pf-folio { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0 0 1rem; font: 800 0.72rem/1 Manrope, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pf-teal); }
 .pf-folio span { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--pf-ink); color: #eaf9f3; letter-spacing: 0; }
 .story-heading .pf-folio { margin: 0; }
-.pf-note { margin: 0.9rem 0 0; font: 600 1.5rem/1.1 Caveat, cursive; color: var(--pf-note); rotate: -3deg; transform-origin: left; }
-.pf-note::before { content: "↳ "; }
+/* handwritten margin notes: start on the title's left edge, tilted about that edge */
+.pf-note { margin: 0.8rem 0 0; font: 600 clamp(1.9rem, 2.6vw, 2.3rem)/1.1 Caveat, cursive; color: var(--pf-note); rotate: -2.5deg; transform-origin: 0 50%; }
 
 /* the shared section layout */
 .pf-section { position: relative; padding: clamp(4rem, 8vw, 6rem) 0; background: var(--paper); }
@@ -1393,17 +1392,18 @@ button {
 .pf-section p, .pf-section li { font-size: 1.05rem; line-height: 1.65; color: #33494d; }
 /* experience as stacked index cards along the timeline */
 .pf-section .sf-timeline > li { padding: 1.4rem 1.6rem 1.2rem; margin-left: 0.4rem; border: 1px solid #d5e7e1; border-left: 4px solid #9fcfc5; border-radius: 0 12px 12px 0; background: #fff; box-shadow: 0 6px 18px rgba(17, 63, 76, 0.06); }
-.pf-section .sf-timeline > li::before { left: -11px; top: 1.6rem; }
+.pf-section .sf-timeline > li::before { content: none; }
 /* skills as stickers, one colour per group */
 .pf-section .sf-skills { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.8rem 2rem; }
-.pf-section .sf-chips li { border-width: 1.5px; box-shadow: 0 2px 0 rgba(17, 63, 76, 0.12); }
+.pf-section .sf-chips li { display: inline-flex; align-items: center; justify-content: center; text-align: center; padding: 0.55rem 0.9rem; line-height: 1.2; border-width: 1.5px; box-shadow: 0 2px 0 rgba(17, 63, 76, 0.18); font-weight: 600; }
 .pf-section .sf-chips li:nth-child(odd) { rotate: -1.2deg; }
 .pf-section .sf-chips li:nth-child(even) { rotate: 1deg; }
-.sf-skills > div:nth-child(1) li { background: #d9f5ec; border-color: #8fd9c4; }
-.sf-skills > div:nth-child(2) li { background: #ffe9f8; border-color: #f3b4e3; }
-.sf-skills > div:nth-child(3) li { background: #fff0d6; border-color: #f3c97d; }
-.sf-skills > div:nth-child(4) li { background: #e3eefb; border-color: #a9c6ea; }
-.sf-skills > div:nth-child(5) li { background: #efe7fb; border-color: #c4b1ea; }
+/* saturated enough to stand out from the mint section background; dark text stays readable */
+.sf-skills > div:nth-child(1) li { background: #8fe3c9; border-color: #3fae8e; }
+.sf-skills > div:nth-child(2) li { background: #ffb8e6; border-color: #e06bb8; }
+.sf-skills > div:nth-child(3) li { background: #ffd27a; border-color: #d9a12e; }
+.sf-skills > div:nth-child(4) li { background: #a9ccf7; border-color: #5f93d6; }
+.sf-skills > div:nth-child(5) li { background: #cdb8f5; border-color: #9474db; }
 /* contact: the closing page */
 .pf-contact { background: #0a303b; }
 .pf-contact .pf-head h2, .pf-contact h3 { color: #eaf9f3; }
@@ -1420,3 +1420,7 @@ button {
   .pf-head { position: static; }
 }
 @media (prefers-reduced-motion: reduce) { .pf-card, .pf-note, .pf-section .sf-chips li { rotate: none; } }
+
+/* the jellyfish, docked beside "Cui" */
+.hero-jelly.is-docked { position: relative; z-index: auto; left: auto; top: auto; transform: none; align-self: center; height: 0.62em; margin: 0.12em 0 0 0.12em; font: inherit; }
+@media (prefers-reduced-motion: reduce) { .hero-jelly.is-docked .jelly-body { animation: none; } }

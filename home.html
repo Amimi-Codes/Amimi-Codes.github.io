@@ -10,8 +10,8 @@
     />
     <title>Amy Cui, UX/UI Designer</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" />
-    <link rel="stylesheet" href="styles.css?v=56" />
-    <script src="script.js?v=49" defer></script>
+    <link rel="stylesheet" href="styles.css?v=57" />
+    <script src="script.js?v=50" defer></script>
     <script src="bubbles.js" defer></script>
     <script src="wet-lens.js" defer></script>
     <script>
@@ -46,27 +46,28 @@
       <section class="hero" id="top" aria-labelledby="hero-title">
         <canvas id="particles" aria-hidden="true"></canvas>
         <div class="hero-glow" aria-hidden="true"></div>
-        <div class="hero-jelly" aria-hidden="true">
-          <div class="jelly-body">
-            <img src="assets/jellyfish.svg" alt="" /><svg
+        <div class="hero-inner wrap pf-hero">
+          <div class="pf-hero-main">
+            <p class="eyebrow">UX/UI DESIGNER AND FRONT-END DEVELOPER</p>
+            <h1 id="hero-title">
+              <span>Amy</span><span><em>Cui</em>
+              <span class="hero-jelly is-docked" aria-hidden="true">
+              <span class="jelly-body">
+              <img src="assets/jellyfish.svg" alt="" /><svg
               class="jelly-bolts"
               viewBox="0 0 46.5 63.75"
               fill="none"
               stroke="#fff59a"
               stroke-width="1.2"
-            >
+              >
               <path d="M2 6l4 3-3 3 4 3" />
               <path d="M44 4l-4 4 3 2-4 4" />
               <path d="M4 30l-4 4 3 2-3 4" />
               <path d="M40 32l4 4-3 2 4 4" />
-            </svg>
-          </div>
-        </div>
-        <div class="hero-inner wrap pf-hero">
-          <div class="pf-hero-main">
-            <p class="eyebrow">UX/UI DESIGNER AND FRONT-END DEVELOPER</p>
-            <h1 id="hero-title">
-              <span>Amy</span><span><em>Cui</em></span>
+              </svg>
+              </span>
+              </span>
+              </span>
             </h1>
             <p class="pf-value">I shape the experience <em>and</em> build it too.</p>
             <div class="hero-ctas">
@@ -81,8 +82,7 @@
             <h2 id="about-title" class="pf-card-title">Hi, I’m Amy!</h2>
             <p>
               I’m finishing my Master of Information in UX Design at the University of
-              Toronto, with a computer science degree from Queen’s behind me. I know the
-              technical side of digital products as well as the design side.
+              Toronto, with a computer science degree from Queen’s behind me.
             </p>
             <h3 class="pf-label">Education</h3>
             <ul class="pf-edu">
@@ -106,7 +106,6 @@
       >
        <div class="wrap">
         <div class="story-heading reveal">
-          <p class="pf-folio"><span>01</span> Featured work</p>
           <h2 id="work-title">Featured <em>work</em></h2>
           <p>Three case studies: the problem, my role, how I solved it and what changed. Use the arrows to turn the page.</p>
         </div>
@@ -200,7 +199,6 @@
       <section class="pf-section" id="experience" aria-labelledby="experience-title">
         <div class="wrap pf-grid">
           <div class="pf-head">
-            <p class="pf-folio"><span>02</span> Experience</p>
             <h2 id="experience-title">Where I’ve <em>worked</em></h2>
             <p class="pf-note" aria-hidden="true">design + code, in real teams</p>
           </div>
@@ -240,7 +238,6 @@
       <section class="pf-section pf-tint" id="skills" aria-labelledby="skills-title">
         <div class="wrap pf-grid">
           <div class="pf-head">
-            <p class="pf-folio"><span>03</span> Skills</p>
             <h2 id="skills-title">My <em>toolkit</em></h2>
             <p class="pf-note" aria-hidden="true">a two for one deal!</p>
           </div>
@@ -258,12 +255,11 @@
       <section class="pf-section pf-contact" id="contact" aria-labelledby="cta-title">
         <div class="wrap pf-grid">
           <div class="pf-head">
-            <p class="pf-folio"><span>04</span> Contact</p>
             <h2 id="cta-title">Let’s <em>talk</em></h2>
             <p class="pf-note" aria-hidden="true">I reply to every bottle</p>
           </div>
           <div class="pf-body">
-            <p>Hiring for a UI/UX or junior product design role starting in 2027? I’d love to hear about it.</p>
+            <p>Hiring for a UI/UX or junior product design role starting in 2027 or looking to collab on a project? I’d love to hear about it.</p>
             <ul class="sf-contact">
               <li><a href="mailto:amy.cui4197@gmail.com">amy.cui4197@gmail.com</a></li>
               <li><a href="https://www.linkedin.com/in/amy-cui-linked/" target="_blank" rel="noopener">LinkedIn profile <span class="sr-only">(opens in a new tab)</span></a></li>
@@ -276,7 +272,6 @@
     </main>
     <footer class="footer wrap">
       <span>© <span id="year">2026</span> AMY CUI</span
-      ><span>MADE WITH A LITTLE SALT WATER</span
       ><a href="#top">BACK TO SURFACE ↑</a>
     </footer>
   </body>

@@ -143,7 +143,19 @@ if (story) {
 }
 
 const heroJelly = document.querySelector(".hero-jelly");
-if (heroJelly) {
+if (heroJelly && heroJelly.classList.contains("is-docked")) {
+  // docked beside the name: it stays put (bobbing gently) and shocks when the header is clicked
+  const hero = heroJelly.closest(".hero");
+  let shockTimer;
+  if (!reducedMotion) hero.addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
+    heroJelly.classList.remove("is-shocked");
+    void heroJelly.offsetWidth;
+    heroJelly.classList.add("is-shocked");
+    clearTimeout(shockTimer);
+    shockTimer = setTimeout(() => heroJelly.classList.remove("is-shocked"), 1000);
+  });
+} else if (heroJelly) {
   const hero = heroJelly.parentElement;
   let x = hero.clientWidth * 0.7, y = hero.clientHeight * 0.3, angle = 0, last = 0;
   const SPEED = 70; // px per second, same whether drifting or following the cursor
