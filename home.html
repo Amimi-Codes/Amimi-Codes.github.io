@@ -9,7 +9,8 @@
       content="Amy Cui, UX/UI designer and front-end developer. Experience, featured case studies, skills and contact details in a three minute read."
     />
     <title>Amy Cui, UX/UI Designer</title>
-    <link rel="stylesheet" href="styles.css?v=55" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" />
+    <link rel="stylesheet" href="styles.css?v=56" />
     <script src="script.js?v=49" defer></script>
     <script src="bubbles.js" defer></script>
     <script src="wet-lens.js" defer></script>
@@ -32,12 +33,12 @@
     </style>
   </head>
   <body class="home-page">
-    <a class="skip-link" href="#about">Skip to summary</a>
+    <a class="skip-link" href="#featured">Skip to featured work</a>
     <header class="site-nav">
       <div class="wrap nav-inner">
         <a class="logo" href="./#crossroads" aria-label="Designs By Amy, back to the crossroads">Designs By Amy</a>
         <nav aria-label="Main navigation">
-          <a href="projects/">Projects</a><a href="about">About Me</a><a href="contact">Contact</a>
+          <a href="home" aria-current="page">Home</a><a href="projects/">Projects</a><a href="about">About Me</a><a href="contact">Contact</a>
         </nav>
       </div>
     </header>
@@ -61,53 +62,53 @@
             </svg>
           </div>
         </div>
-        <div class="hero-inner wrap">
-          <p class="eyebrow">
-            UX/UI DESIGNER AND FRONT-END DEVELOPER
-          </p>
-          <h1 id="hero-title">
-            <span>Amy</span><span><em>Cui</em></span>
-          </h1>
-          <div class="hero-bottom">
-            <p>Designing and developing innovative digital products</p>
+        <div class="hero-inner wrap pf-hero">
+          <div class="pf-hero-main">
+            <p class="eyebrow">UX/UI DESIGNER AND FRONT-END DEVELOPER</p>
+            <h1 id="hero-title">
+              <span>Amy</span><span><em>Cui</em></span>
+            </h1>
+            <p class="pf-value">I shape the experience <em>and</em> build it too.</p>
             <div class="hero-ctas">
               <a class="primary-cta" href="#featured">View case studies</a>
               <a class="primary-cta ghost-cta" href="assets/resume.pdf" download>Download resume (PDF)</a>
               <a class="primary-cta ghost-cta" href="contact">Contact me</a>
             </div>
           </div>
-        </div>
-      </section>
-      <section class="sf-section" id="about" aria-labelledby="about-title">
-        <div class="sf-wrap sf-about">
-          <h2 id="about-title">About</h2>
-          <div>
+          <!-- about, as a note pinned to the cover page -->
+          <aside class="pf-card" id="about" aria-labelledby="about-title">
+            <span class="pf-tape" aria-hidden="true"></span>
+            <h2 id="about-title" class="pf-card-title">Hi, I’m Amy!</h2>
             <p>
-              I’m a UX/UI designer and front-end developer finishing my Master of
-              Information in UX Design at the University of Toronto.
-            </p>
-            <p>
-              With a computer science degree from Queen’s behind me, I know the
+              I’m finishing my Master of Information in UX Design at the University of
+              Toronto, with a computer science degree from Queen’s behind me. I know the
               technical side of digital products as well as the design side.
-              Think of it as a two for one deal: I can shape the experience and
-              build it too.
             </p>
-            <h3 class="sf-mini">Education</h3>
-            <ul class="sf-edu">
-              <li>Master of Information, User Experience Design, University of Toronto, April 2027</li>
-              <li>Bachelor of Computer Science, Dean’s Honour List, Queen’s University, 2020 to 2025</li>
+            <h3 class="pf-label">Education</h3>
+            <ul class="pf-edu">
+              <li><b>MI, User Experience Design</b><span>University of Toronto · April 2027</span></li>
+              <li><b>BCompSc, Dean’s Honour List</b><span>Queen’s University · 2020 to 2025</span></li>
             </ul>
-          </div>
+            <h3 class="pf-label">Open to</h3>
+            <p class="pf-open">UI/UX and junior product design roles starting in 2027</p>
+            <p class="pf-links">
+              <a href="https://www.linkedin.com/in/amy-cui-linked/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+              <a href="mailto:amy.cui4197@gmail.com">Email</a>
+              <a href="about">More about me</a>
+            </p>
+          </aside>
         </div>
       </section>
       <section
-        class="book-stories wrap"
+        class="book-stories"
         id="featured"
         aria-labelledby="work-title"
       >
+       <div class="wrap">
         <div class="story-heading reveal">
+          <p class="pf-folio"><span>01</span> Featured work</p>
           <h2 id="work-title">Featured <em>work</em></h2>
-          <p>Three projects, one per spread. Use the arrows to turn the page.</p>
+          <p>Three case studies: the problem, my role, how I solved it and what changed. Use the arrows to turn the page.</p>
         </div>
         <div class="storybook reveal" data-storybook>
           <div class="pixel-book">
@@ -129,6 +130,7 @@
                       <div><dt>Timeline</dt><dd>2023 to present</dd></div>
                     </dl>
                     <p><b>Problem:</b> New D&amp;D players stall at character creation. In my survey, 2 of 4 gave up or put it off.</p>
+                    <p><b>Approach:</b> Surveyed 10 players, then modelled the flow on Baldur’s Gate 3: options shown visually, rules explained only when they matter.</p>
                     <p><b>Outcome:</b> A builder that turns a complex series of rulebooks into a beginner friendly process that can be completed in under 10 minutes.</p>
                     <span class="book-tags"
                       ><b>Front-end</b><b>Interaction design</b><b>Accessibility</b></span
@@ -148,6 +150,7 @@
                       <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
                     </dl>
                     <p><b>Problem:</b> Friends want to go out, but the plan dies in the group chat. Timing and cost stalled plans most in our study.</p>
+                    <p><b>Approach:</b> My competitor teardown and interview synthesis pushed the pivot from finding events to getting the crew to decide.</p>
                     <p><b>Outcome:</b> Sidekick, an AI planner that does the legwork while the crew decides. 13 of 17 testers were comfortable sharing their budget with it.</p>
                     <span class="book-tags"
                       ><b>UX research</b><b>Front-end</b><b>AI product</b></span
@@ -176,6 +179,7 @@
                       <div><dt>Timeline</dt><dd>Fall 2025</dd></div>
                     </dl>
                     <p><b>Problem:</b> Students quit habit trackers when one busy week turns a missed day into failure.</p>
+                    <p><b>Approach:</b> Survey, competitor review and interviews, then sketches to a Figma prototype that never treats a missed day as failure.</p>
                     <p><b>Outcome:</b> 5 of 5 students completed the core tasks in moderated usability testing, which shaped the final Figma prototype.</p>
                     <span class="book-tags"
                       ><b>UX research</b><b>Product design</b><b>Prototyping</b></span
@@ -191,10 +195,16 @@
           </nav>
           <p class="sf-reef-link"><a href="projects/">View all projects in The Reef</a></p>
         </div>
+       </div>
       </section>
-      <section class="sf-section" id="experience" aria-labelledby="experience-title">
-        <div class="sf-wrap">
-          <h2 id="experience-title">Experience</h2>
+      <section class="pf-section" id="experience" aria-labelledby="experience-title">
+        <div class="wrap pf-grid">
+          <div class="pf-head">
+            <p class="pf-folio"><span>02</span> Experience</p>
+            <h2 id="experience-title">Where I’ve <em>worked</em></h2>
+            <p class="pf-note" aria-hidden="true">design + code, in real teams</p>
+          </div>
+          <div class="pf-body">
           <ol class="sf-timeline">
             <li>
               <h3>Marketing Coordinator and Web Developer</h3>
@@ -224,11 +234,17 @@
               </ul>
             </li>
           </ol>
+          </div>
         </div>
       </section>
-      <section class="sf-section sf-tint" id="skills" aria-labelledby="skills-title">
-        <div class="sf-wrap">
-          <h2 id="skills-title">Skills</h2>
+      <section class="pf-section pf-tint" id="skills" aria-labelledby="skills-title">
+        <div class="wrap pf-grid">
+          <div class="pf-head">
+            <p class="pf-folio"><span>03</span> Skills</p>
+            <h2 id="skills-title">My <em>toolkit</em></h2>
+            <p class="pf-note" aria-hidden="true">a two for one deal!</p>
+          </div>
+          <div class="pf-body">
           <div class="sf-skills">
             <div><h3>Design</h3><ul class="sf-chips"><li>UI design</li><li>Interaction design</li><li>Prototyping</li><li>Design systems</li><li>Accessibility</li><li>Responsive design</li></ul></div>
             <div><h3>Research</h3><ul class="sf-chips"><li>Interviews</li><li>Usability testing</li><li>Surveys</li><li>Heuristic evaluation</li><li>Synthesis</li></ul></div>
@@ -236,28 +252,25 @@
             <div><h3>Tools</h3><ul class="sf-chips"><li>Figma</li><li>Adobe XD</li><li>Qualtrics</li><li>Canva</li><li>Inkscape</li></ul></div>
             <div><h3>Code</h3><ul class="sf-chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>PHP</li><li>SQL</li></ul></div>
           </div>
+          </div>
         </div>
       </section>
-      <section class="sf-section" id="how-i-work" aria-labelledby="how-title">
-        <div class="sf-wrap">
-          <h2 id="how-title">How I work</h2>
-          <ul class="sf-principles">
-            <li><h3>Find the signal in messy data</h3><p>I separate what people say from what they do, and design for the pattern, not the loudest quote.</p></li>
-            <li><h3>Design within real constraints</h3><p>Legacy code, regulations and deadlines are part of the brief, not obstacles to it.</p></li>
-            <li><h3>Show the reasoning, not just the result</h3><p>Every decision should trace back to a user, a goal or a test.</p></li>
-          </ul>
-        </div>
-      </section>
-      <section class="sf-cta" id="contact" aria-labelledby="cta-title">
-        <div class="sf-wrap">
-          <h2 id="cta-title">Let’s talk</h2>
-          <p>Hiring for a UI/UX or junior product design role starting in 2027? I’d love to hear about it.</p>
-          <ul class="sf-contact">
-            <li><a href="mailto:amy.cui4197@gmail.com">amy.cui4197@gmail.com</a></li>
-            <li><a href="https://www.linkedin.com/in/amy-cui-linked/" target="_blank" rel="noopener">LinkedIn profile <span class="sr-only">(opens in a new tab)</span></a></li>
-            <li><a href="assets/resume.pdf" download>Resume (PDF)</a></li>
-          </ul>
-          <a class="primary-cta" href="contact">Contact me</a>
+      <section class="pf-section pf-contact" id="contact" aria-labelledby="cta-title">
+        <div class="wrap pf-grid">
+          <div class="pf-head">
+            <p class="pf-folio"><span>04</span> Contact</p>
+            <h2 id="cta-title">Let’s <em>talk</em></h2>
+            <p class="pf-note" aria-hidden="true">I reply to every bottle</p>
+          </div>
+          <div class="pf-body">
+            <p>Hiring for a UI/UX or junior product design role starting in 2027? I’d love to hear about it.</p>
+            <ul class="sf-contact">
+              <li><a href="mailto:amy.cui4197@gmail.com">amy.cui4197@gmail.com</a></li>
+              <li><a href="https://www.linkedin.com/in/amy-cui-linked/" target="_blank" rel="noopener">LinkedIn profile <span class="sr-only">(opens in a new tab)</span></a></li>
+              <li><a href="assets/resume.pdf" download>Resume (PDF)</a></li>
+            </ul>
+            <a class="primary-cta" href="contact">Send me a message in a bottle</a>
+          </div>
         </div>
       </section>
     </main>

@@ -1343,3 +1343,80 @@ button {
   .book-phone{height:100%}
   .book-carousel{grid:auto / auto-flow 100%}
 }
+
+/* ---------- Home as a playful PDF portfolio ----------
+   One width for every section (.wrap), each read like a printed page: a numbered page tab, a
+   big title, a handwritten margin note, then the content in a second column. */
+.home-page { --pf-ink: #113f4c; --pf-teal: #2c7375; --pf-note: #b4532a; }
+.pf-hero { z-index: auto; /* no layer of its own, so the note below can sit above the jellyfish */ display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.pf-hero-main h1 { margin: 1.6rem 0 1.8rem; }
+.pf-value { margin: 0; max-width: 30ch; font: 500 clamp(1.35rem, 2.3vw, 1.9rem)/1.35 Manrope, sans-serif; letter-spacing: -0.02em; color: #d4eae5; }
+.pf-value em { font-style: normal; color: var(--aqua); }
+/* the about note, taped to the cover */
+.pf-card {
+  position: relative;
+  padding: 2.2rem 2rem 1.8rem;
+  border-radius: 4px;
+  background: linear-gradient(#fffdf6, #f7f0de);
+  color: #2b3f44;
+  box-shadow: 0 1px 0 #fff inset, 0 24px 50px rgba(0, 0, 0, 0.35), 0 4px 10px rgba(0, 0, 0, 0.2);
+  rotate: 1.6deg;
+  z-index: 4; /* above the roaming jellyfish */
+}
+.pf-tape { position: absolute; top: -14px; left: 50%; width: 120px; height: 30px; translate: -50% 0; rotate: -4deg; background: rgba(168, 232, 214, 0.75); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15); }
+.pf-card-title { margin: 0 0 0.7rem; font: 600 2.1rem/1 Caveat, cursive; color: var(--pf-ink); }
+.pf-card p { margin: 0 0 1rem; font-size: 1rem; line-height: 1.6; }
+.pf-label { margin: 1.1rem 0 0.4rem; font: 800 0.7rem/1 Manrope, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pf-teal); }
+.pf-edu { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.55rem; }
+.pf-edu b { display: block; font-size: 0.98rem; color: var(--pf-ink); }
+.pf-edu span { font-size: 0.88rem; color: #51686c; }
+.pf-open { margin: 0 !important; }
+.pf-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 1.3rem 0 0 !important; padding-top: 1rem; border-top: 1px dashed #c9bfa5; }
+.pf-links a { font-weight: 700; color: var(--pf-ink); border-bottom: 2px solid #a8e8d6; }
+.pf-links a:hover, .pf-links a:focus-visible { border-bottom-color: var(--pf-teal); }
+
+/* page tabs and margin notes */
+.pf-folio { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0 0 1rem; font: 800 0.72rem/1 Manrope, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pf-teal); }
+.pf-folio span { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--pf-ink); color: #eaf9f3; letter-spacing: 0; }
+.story-heading .pf-folio { margin: 0; }
+.pf-note { margin: 0.9rem 0 0; font: 600 1.5rem/1.1 Caveat, cursive; color: var(--pf-note); rotate: -3deg; transform-origin: left; }
+.pf-note::before { content: "↳ "; }
+
+/* the shared section layout */
+.pf-section { position: relative; padding: clamp(4rem, 8vw, 6rem) 0; background: var(--paper); }
+.pf-tint { background: #e6f3ee; }
+.pf-grid { display: grid; grid-template-columns: minmax(220px, 0.8fr) minmax(0, 2.2fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.pf-head { position: sticky; top: 100px; }
+.pf-head h2 { margin: 0; font: 600 clamp(2.2rem, 4.5vw, 3.6rem)/1 Manrope, sans-serif; letter-spacing: -0.06em; color: var(--pf-ink); }
+.pf-head h2 em { font-style: normal; color: #5c9d9b; }
+.pf-section h3 { font: 600 1.15rem/1.3 Manrope, sans-serif; margin: 0; color: var(--pf-ink); }
+.pf-section p, .pf-section li { font-size: 1.05rem; line-height: 1.65; color: #33494d; }
+/* experience as stacked index cards along the timeline */
+.pf-section .sf-timeline > li { padding: 1.4rem 1.6rem 1.2rem; margin-left: 0.4rem; border: 1px solid #d5e7e1; border-left: 4px solid #9fcfc5; border-radius: 0 12px 12px 0; background: #fff; box-shadow: 0 6px 18px rgba(17, 63, 76, 0.06); }
+.pf-section .sf-timeline > li::before { left: -11px; top: 1.6rem; }
+/* skills as stickers, one colour per group */
+.pf-section .sf-skills { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.8rem 2rem; }
+.pf-section .sf-chips li { border-width: 1.5px; box-shadow: 0 2px 0 rgba(17, 63, 76, 0.12); }
+.pf-section .sf-chips li:nth-child(odd) { rotate: -1.2deg; }
+.pf-section .sf-chips li:nth-child(even) { rotate: 1deg; }
+.sf-skills > div:nth-child(1) li { background: #d9f5ec; border-color: #8fd9c4; }
+.sf-skills > div:nth-child(2) li { background: #ffe9f8; border-color: #f3b4e3; }
+.sf-skills > div:nth-child(3) li { background: #fff0d6; border-color: #f3c97d; }
+.sf-skills > div:nth-child(4) li { background: #e3eefb; border-color: #a9c6ea; }
+.sf-skills > div:nth-child(5) li { background: #efe7fb; border-color: #c4b1ea; }
+/* contact: the closing page */
+.pf-contact { background: #0a303b; }
+.pf-contact .pf-head h2, .pf-contact h3 { color: #eaf9f3; }
+.pf-contact .pf-head h2 em { color: var(--aqua); }
+.pf-contact .pf-folio { color: #9fd9cc; }
+.pf-contact .pf-folio span { background: var(--aqua); color: #0a303b; }
+.pf-contact .pf-note { color: #ffbf5f; }
+.pf-contact p { font-size: 1.2rem; color: #cfe6e2; margin: 0 0 1.4rem; max-width: 52ch; }
+
+@media (max-width: 980px) {
+  .pf-hero { grid-template-columns: 1fr; padding-bottom: 3.5rem; }
+  .pf-card { max-width: 560px; rotate: 0.8deg; }
+  .pf-grid { grid-template-columns: 1fr; gap: 1.6rem; }
+  .pf-head { position: static; }
+}
+@media (prefers-reduced-motion: reduce) { .pf-card, .pf-note, .pf-section .sf-chips li { rotate: none; } }
