@@ -241,7 +241,7 @@ const storybook = document.querySelector("[data-storybook]");
 if (storybook) {
   const book = storybook.querySelector(".pixel-book"),
     carousel = storybook.querySelector(".book-carousel");
-  if (!reducedMotion) storybook.querySelectorAll(".book-video").forEach((v) => v.play().catch(() => {}));
+  if (!reducedMotion) storybook.querySelectorAll("video.book-video").forEach((v) => v.play().catch(() => {}));
   // book size: up to 560px / 50vw tall, the whole 1440x825 art inside the viewport height
   // and inside the width left over by the pixel arrows at its sides
   const fit = () => {
