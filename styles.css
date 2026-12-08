@@ -1109,6 +1109,8 @@ button {
   [data-story="1"] .book-left{aspect-ratio:auto;height:26rem}
   .book-page-mockup{margin:auto;width:100%}
   .book-right{padding:0 1rem 2.6rem}
+  .book-right .book-summary{display:block;text-align:left;hyphens:manual}
+  .book-right p:not(.book-summary,.book-keep){display:none}
   .book-carousel{position:relative;inset:auto}
   .storybook :is(.book-art,.book-carousel,.book-nav){opacity:1!important;animation:none!important;transition:none}
 }
@@ -1338,6 +1340,7 @@ button {
   .cover-phone-strip img { animation: none; }
 }
 .book-video{margin:auto;width:100%;height:auto;border-radius:.6em;box-shadow:0 1em 1.6em #173e4840}
+.book-summary{display:none}
 .book-video.is-phone{width:auto;height:100%;max-width:100%;border-radius:1.6em;background:#120d1e}
 .book-phone{margin:auto;height:30em}
 @media(max-width:700px){
@@ -1398,7 +1401,7 @@ button {
 .pf-section .sf-timeline > li::before { content: none; }
 /* skills as stickers, one colour per group */
 .pf-section .sf-skills { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.8rem 2rem; }
-.pf-section .sf-chips li { display: inline-flex; align-items: center; justify-content: center; text-align: center; padding: 0.55rem 0.9rem; line-height: 1.2; border-width: 1.5px; box-shadow: 0 2px 0 rgba(17, 63, 76, 0.18); font-weight: 600; }
+.pf-section .sf-chips li { display: inline-flex; align-items: center; justify-content: flex-start; text-align: left; padding: 0.55rem 0.9rem; line-height: 1.2; border-width: 1.5px; box-shadow: 0 2px 0 rgba(17, 63, 76, 0.18); font-weight: 600; }
 .pf-section .sf-chips li:nth-child(odd) { rotate: -1.2deg; }
 .pf-section .sf-chips li:nth-child(even) { rotate: 1deg; }
 /* saturated enough to stand out from the mint section background; dark text stays readable */

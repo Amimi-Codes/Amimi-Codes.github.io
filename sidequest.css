@@ -76,14 +76,19 @@
 .sq-when { font: 500 0.75rem "Geist Mono", ui-monospace, monospace; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lav); padding-top: 0.2rem; }
 
 /* my part: an interactive timeline (tabs along a line) */
-.sq-tl-track { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; margin-bottom: 1.5rem; }
-.sq-tl-line { position: absolute; left: 10%; right: 10%; top: 1.05rem; height: 2px; background: var(--line); border-radius: 2px; }
+.sq-tl-hint { margin: 0 0 0.8rem !important; font: 500 0.78rem/1.2 "Geist Mono", ui-monospace, monospace; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.sq-timeline:not(.is-live) .sq-tl-hint { display: none; }
+.sq-tl-track { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.5rem; margin-bottom: 1.5rem; }
+.sq-tl-line { position: absolute; left: calc(50% / var(--n, 5)); right: calc(50% / var(--n, 5)); top: 1.3rem; height: 2px; background: var(--line); border-radius: 2px; }
 .sq-tl-fill { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--lav), var(--pink)); border-radius: 2px; transition: width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.sq-tl-stop { position: relative; display: grid; justify-items: center; gap: 0.45rem; padding: 0.3rem 0.3rem 0.6rem; background: none; border: 0; border-radius: 12px; color: var(--muted); font: inherit; cursor: pointer; text-align: center; }
+.sq-tl-stop { position: relative; display: grid; justify-items: center; gap: 0.45rem; padding: 0.55rem 0.3rem 0.7rem; background: transparent; border: 1px solid transparent; border-radius: 14px; color: var(--muted); font: inherit; cursor: pointer; text-align: center; transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+.sq-tl-stop:hover { background: var(--card); border-color: var(--line); transform: translateY(-2px); }
+.sq-tl-stop[aria-selected="true"] { background: var(--card-2); border-color: var(--hi-line); }
 .sq-tl-dot { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--night); border: 2px solid #5b4a80; transition: background 0.3s, border-color 0.3s, box-shadow 0.3s, transform 0.3s; }
 .sq-tl-stop .sq-when { font-size: 0.68rem; }
 .sq-tl-name { font-size: 0.9rem; color: var(--muted); transition: color 0.3s; }
-.sq-tl-stop:hover .sq-tl-dot { border-color: var(--lav); }
+.sq-tl-stop:hover .sq-tl-dot { border-color: var(--lav); transform: scale(1.15); }
+.sq-tl-stop:hover .sq-tl-name { color: var(--ink); }
 .sq-tl-stop.is-past .sq-tl-dot { background: var(--lav); border-color: var(--lav); }
 .sq-tl-stop[aria-selected="true"] .sq-tl-dot { background: var(--pink); border-color: var(--pink); box-shadow: 0 0 0 6px rgba(245, 168, 214, 0.18), 0 0 18px rgba(245, 168, 214, 0.5); transform: scale(1.1); }
 .sq-tl-stop[aria-selected="true"] .sq-tl-name { color: var(--ink); font-weight: 500; }
@@ -106,9 +111,20 @@
 .sq-slides { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 0.5rem; }
 .sq-slides li { counter-increment: s; display: flex; gap: 0.9rem; align-items: center; padding: 0.75rem 1rem; background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; }
 .sq-slides li::before { content: counter(s, decimal-leading-zero); font: 500 0.75rem "Geist Mono", monospace; color: var(--lav); }
-.sq-tl-nav { display: flex; justify-content: space-between; margin-top: 1rem; }
+.sq-tl-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1rem; }
+.sq-tl-nav .sq-btn { padding: 0.7rem 1.2rem; gap: 0.8rem; text-align: left; border-color: var(--hi-line); }
+.sq-tl-nav .sq-tl-prev { color: var(--ink); }
+.sq-tl-nav .sq-tl-next { background: linear-gradient(90deg, #a77df0, #f19ccf); color: #1a0f2b; border: 0; text-align: right; }
+.sq-tl-nav .sq-tl-next:hover { filter: brightness(1.08); }
+.sq-tl-nav .sq-btn > span:not(.sq-tl-arrow) { display: grid; line-height: 1.25; }
+.sq-tl-nav small { font: 500 0.68rem/1.2 "Geist Mono", ui-monospace, monospace; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.75; }
+.sq-tl-nav b { font-weight: 600; }
+.sq-tl-arrow { font-size: 1.3rem; transition: transform 0.2s; }
+.sq-tl-prev:hover:not(:disabled) .sq-tl-arrow { transform: translateX(-3px); }
+.sq-tl-next:hover:not(:disabled) .sq-tl-arrow { transform: translateX(3px); }
+.sq-tl-count { font: 500 0.8rem/1 "Geist Mono", ui-monospace, monospace; color: var(--muted); }
 .sq-tl-nav[hidden] { display: none; }
-.sq-btn:disabled { opacity: 0.4; cursor: default; }
+.sq-btn:disabled { opacity: 0.35; cursor: default; }
 @media (prefers-reduced-motion: reduce) { .sq-tl-fill, .sq-tl-dot { transition: none; } .is-live .sq-tl-panel { animation: none; } }
 
 /* tables */
@@ -167,6 +183,14 @@
   .sq-banner { grid-template-columns: 1fr; }
   .sq-tl-name { display: none; }
   .sq-tl-stop .sq-when { font-size: 0.6rem; letter-spacing: 0.06em; }
+  .sq-tl-track { gap: 0.15rem; }
+  .sq-tl-count { display: none; }
+  .sq-tl-nav b { font-size: 0.85rem; }
   .sq-phone { width: 44vw; }
   .sq-phone:nth-child(3) { display: none; }
 }
+
+/* one section per scroll, like the home page: each section fills the screen below the navbar
+   (mouse and keyboard paging is in script.js; touch screens snap with CSS) */
+.sq-page main > section:not(.sq-end) { min-height: calc(100vh - 76px); min-height: calc(100svh - 76px); display: flex; flex-direction: column; justify-content: center; scroll-snap-align: start; box-sizing: border-box; }
+@media (hover: none), (pointer: coarse) { html:has(body.sq-page) { scroll-snap-type: y proximity; scroll-padding-top: 76px; } }

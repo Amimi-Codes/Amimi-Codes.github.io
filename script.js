@@ -510,9 +510,10 @@ if (toolbox) {
 
 // home: one section per scroll. A wheel notch or Page Down moves to the next section; a section
 // taller than the screen scrolls normally until its end. Touch screens use CSS snapping instead.
-if (document.body.classList.contains("home-page") && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+// (also the SideQuest case study)
+if (document.body.matches(".home-page, .sq-page") && matchMedia("(hover: hover) and (pointer: fine)").matches) {
   const sections = [...document.querySelectorAll("main > section")];
-  const NAV = 76;
+  const NAV = document.querySelector(".site-nav").offsetHeight;
   let busy = false;
   const top = (s) => s.getBoundingClientRect().top + scrollY - NAV;
   const current = () => {

@@ -12,9 +12,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" />
-    <link rel="stylesheet" href="../styles.css?v=55" />
-    <link rel="stylesheet" href="../sidequest.css?v=4" />
-    <script src="../script.js?v=49" defer></script>
+    <link rel="stylesheet" href="../styles.css?v=66" />
+    <link rel="stylesheet" href="../sidequest.css?v=5" />
+    <script src="../script.js?v=57" defer></script>
   </head>
   <body class="sq-page">
     <a class="skip-link" href="#problem">Skip to the story</a>
@@ -74,43 +74,28 @@
         </div>
       </section>
 
-      <!-- ---------- how it changed ---------- -->
-      <section class="sq-sec" aria-labelledby="pivots-title">
-        <div class="sq-wrap">
-          <div class="sq-intro">
-            <p class="sq-label">How we got here</p>
-            <h2 id="pivots-title">Every pivot came from something we learned.</h2>
-            <p>
-              SideQuest started as a way to find events. Interviews, a midterm demo and
-              platform limits kept pointing us somewhere else: the hard part of a night out
-              isn’t finding something to do, it’s getting your friends to agree on it.
-            </p>
+      <!-- ---------- north star ---------- -->
+      <section class="sq-sec" id="north-star" aria-labelledby="ns-title">
+        <div class="sq-wrap sq-split">
+          <div>
+            <div class="sq-intro">
+              <p class="sq-label">Our North Star</p>
+              <h2 id="ns-title">We count <em>Good Nights,</em> not app opens.</h2>
+              <p>
+                A Good Night is a night out the crew rated 4 or 5 in the next morning’s check-in.
+                Downloads and saves can double without anyone going anywhere, so we measure the
+                night itself.
+              </p>
+            </div>
+            <div class="sq-cards reveal" style="--cols: 2">
+              <div class="sq-card"><h3>Link response</h3><p>Friends who answer</p></div>
+              <div class="sq-card"><h3>Plan lock rate</h3><p>Plans locked in</p></div>
+              <div class="sq-card"><h3>Time to plan</h3><p>Link to locked plan</p></div>
+              <div class="sq-card"><h3>30-day repeat</h3><p>Crews meeting again</p></div>
+            </div>
           </div>
-          <div class="sq-cards reveal" style="--cols: 4">
-            <div class="sq-card">
-              <p class="sq-label">Week 1</p>
-              <h3>A Spotify for local events</h3>
-              <p>Tell it what you’re into, it finds you a show.</p>
-              <p class="sq-learned"><b>Learned:</b> finding events wasn’t the hard part.</p>
-            </div>
-            <div class="sq-card">
-              <p class="sq-label">Interviews</p>
-              <h3>The crew, not the event</h3>
-              <p>People wanted to get together, but one friend always ended up doing the planning.</p>
-              <p class="sq-learned"><b>Learned:</b> design for the group.</p>
-            </div>
-            <div class="sq-card">
-              <p class="sq-label">Killed</p>
-              <h3>Bots inside iMessage</h3>
-              <p>iMessage and Instagram don’t let outside bots join group chats.</p>
-              <p class="sq-learned"><b>Learned:</b> a no-login link works in any chat.</p>
-            </div>
-            <div class="sq-card is-hi">
-              <p class="sq-label">Now</p>
-              <h3>Sidekick decides with you</h3>
-              <p>Work around different budgets and suggest one plan that fits everyone.</p>
-              <p class="sq-learned"><b>Learned:</b> crews first, hosts later.</p>
-            </div>
+          <div class="sq-phones">
+            <figure class="sq-phone"><img src="../assets/sidequest/rate.webp" alt="Rate your sidequest check-in for Harbour Lights DJ Set, with an overall star rating, optional detail ratings, who you were with and photos" width="390" height="844" loading="lazy" /><figcaption>The morning check-in</figcaption></figure>
           </div>
         </div>
       </section>
@@ -128,16 +113,35 @@
             </p>
           </div>
           <div class="sq-timeline reveal" data-timeline>
-            <div class="sq-tl-track" role="tablist" aria-label="My work on SideQuest, week by week">
+            <p class="sq-tl-hint" aria-hidden="true">Pick a week, or use the buttons below</p>
+            <div class="sq-tl-track" role="tablist" aria-label="My work on SideQuest, week by week" style="--n: 7">
               <span class="sq-tl-line" aria-hidden="true"><span class="sq-tl-fill"></span></span>
-              <button class="sq-tl-stop" role="tab" id="tl-tab-1" aria-controls="tl-1" aria-selected="true" type="button"><span class="sq-tl-dot" aria-hidden="true"></span><span class="sq-when">Week 3</span><span class="sq-tl-name">Research</span></button>
-              <button class="sq-tl-stop" role="tab" id="tl-tab-2" aria-controls="tl-2" aria-selected="false" tabindex="-1" type="button"><span class="sq-tl-dot" aria-hidden="true"></span><span class="sq-when">Weeks 5–6</span><span class="sq-tl-name">Add event &amp; wallet</span></button>
-              <button class="sq-tl-stop" role="tab" id="tl-tab-3" aria-controls="tl-3" aria-selected="false" tabindex="-1" type="button"><span class="sq-tl-dot" aria-hidden="true"></span><span class="sq-when">Week 7</span><span class="sq-tl-name">Midterm demo</span></button>
-              <button class="sq-tl-stop" role="tab" id="tl-tab-4" aria-controls="tl-4" aria-selected="false" tabindex="-1" type="button"><span class="sq-tl-dot" aria-hidden="true"></span><span class="sq-when">Week 10</span><span class="sq-tl-name">Synthetic personas</span></button>
-              <button class="sq-tl-stop" role="tab" id="tl-tab-5" aria-controls="tl-5" aria-selected="false" tabindex="-1" type="button"><span class="sq-tl-dot" aria-hidden="true"></span><span class="sq-when">Demo day</span><span class="sq-tl-name">The pitch</span></button>
+              <button class="sq-tl-stop" role="tab" id="tl-tab-1" aria-controls="tl-1" aria-selected="true" type="button"><span class="sq-tl-dot" aria-hidden="true"></span><span class="sq-when">Week 2</span><span class="sq-tl-name">Joining late</span></button>
+              <button class="sq-tl-stop" role="tab" id="tl-tab-2" aria-controls="tl-2" aria-selected="false" tabindex="-1" type="button"><span class="sq-tl-dot" aria-hidden="true"></span><span class="sq-when">Week 3</span><span class="sq-tl-name">Research</span></button>
+              <button class="sq-tl-stop" role="tab" id="tl-tab-3" aria-controls="tl-3" aria-selected="false" tabindex="-1" type="button"><span class="sq-tl-dot" aria-hidden="true"></span><span class="sq-when">Weeks 5–6</span><span class="sq-tl-name">Add event &amp; wallet</span></button>
+              <button class="sq-tl-stop" role="tab" id="tl-tab-4" aria-controls="tl-4" aria-selected="false" tabindex="-1" type="button"><span class="sq-tl-dot" aria-hidden="true"></span><span class="sq-when">Week 7</span><span class="sq-tl-name">Midterm demo</span></button>
+              <button class="sq-tl-stop" role="tab" id="tl-tab-5" aria-controls="tl-5" aria-selected="false" tabindex="-1" type="button"><span class="sq-tl-dot" aria-hidden="true"></span><span class="sq-when">Week 8</span><span class="sq-tl-name">The Sidekick pivot</span></button>
+              <button class="sq-tl-stop" role="tab" id="tl-tab-6" aria-controls="tl-6" aria-selected="false" tabindex="-1" type="button"><span class="sq-tl-dot" aria-hidden="true"></span><span class="sq-when">Week 10</span><span class="sq-tl-name">Synthetic personas</span></button>
+              <button class="sq-tl-stop" role="tab" id="tl-tab-7" aria-controls="tl-7" aria-selected="false" tabindex="-1" type="button"><span class="sq-tl-dot" aria-hidden="true"></span><span class="sq-when">Demo day</span><span class="sq-tl-name">The pitch</span></button>
             </div>
 
             <div class="sq-tl-panel" role="tabpanel" id="tl-1" aria-labelledby="tl-tab-1" tabindex="0">
+              <div class="sq-tl-copy">
+                <p class="sq-when">Week 2</p>
+                <h3>Catching up, and finding the why</h3>
+                <p>
+                  I joined the team a week late, set up the shared repository and worked through
+                  everything already there. The North Star playbook gave us one metric to aim
+                  at, which helped the team narrow its scope early.
+                </p>
+                <p>My honest doubt: starting late, I understood the technical side less than the rest of the team.</p>
+              </div>
+              <div class="sq-tl-side">
+                <div class="sq-card is-hi"><p class="sq-label">Why it mattered to me</p><p>Most event apps sell a ticket and stop there. People are lonelier than ever, so I wanted SideQuest to help them find a community, not just a show.</p></div>
+              </div>
+            </div>
+
+            <div class="sq-tl-panel" role="tabpanel" id="tl-2" aria-labelledby="tl-tab-2" tabindex="0">
               <div class="sq-tl-copy">
                 <p class="sq-when">Week 3</p>
                 <h3>Competitor teardown and interview synthesis</h3>
@@ -154,7 +158,7 @@
               </div>
             </div>
 
-            <div class="sq-tl-panel" role="tabpanel" id="tl-2" aria-labelledby="tl-tab-2" tabindex="0">
+            <div class="sq-tl-panel" role="tabpanel" id="tl-3" aria-labelledby="tl-tab-3" tabindex="0">
               <div class="sq-tl-copy">
                 <p class="sq-when">Weeks 5–6</p>
                 <h3>Add an event, and a ticket wallet</h3>
@@ -176,7 +180,7 @@
               </div>
             </div>
 
-            <div class="sq-tl-panel" role="tabpanel" id="tl-3" aria-labelledby="tl-tab-3" tabindex="0">
+            <div class="sq-tl-panel" role="tabpanel" id="tl-4" aria-labelledby="tl-tab-4" tabindex="0">
               <div class="sq-tl-copy">
                 <p class="sq-when">Week 7</p>
                 <h3>The midterm demo</h3>
@@ -195,7 +199,24 @@
               </div>
             </div>
 
-            <div class="sq-tl-panel" role="tabpanel" id="tl-4" aria-labelledby="tl-tab-4" tabindex="0">
+            <div class="sq-tl-panel" role="tabpanel" id="tl-5" aria-labelledby="tl-tab-5" tabindex="0">
+              <div class="sq-tl-copy">
+                <p class="sq-when">Week 8</p>
+                <h3>The pivot to an AI planner</h3>
+                <p>
+                  Midterm feedback pushed us to pivot: Sidekick, an AI that finds events and plans
+                  the night around the crew’s budgets and preferences. That week’s reading showed
+                  an AI system can be highly automated and still leave people in control, which
+                  shaped how planning works.
+                </p>
+                <p>Sidekick does the legwork; the crew always makes the final call.</p>
+              </div>
+              <div class="sq-tl-side">
+                <div class="sq-card is-hi"><p class="sq-label">What I watched for</p><p>Suggestions have to stay neutral, and some people may find an AI planner intrusive. Both shaped where Sidekick stops.</p></div>
+              </div>
+            </div>
+
+            <div class="sq-tl-panel" role="tabpanel" id="tl-6" aria-labelledby="tl-tab-6" tabindex="0">
               <div class="sq-tl-copy">
                 <p class="sq-when">Week 10</p>
                 <h3>Synthetic personas to test Sidekick</h3>
@@ -214,7 +235,7 @@
               </div>
             </div>
 
-            <div class="sq-tl-panel" role="tabpanel" id="tl-5" aria-labelledby="tl-tab-5" tabindex="0">
+            <div class="sq-tl-panel" role="tabpanel" id="tl-7" aria-labelledby="tl-tab-7" tabindex="0">
               <div class="sq-tl-copy">
                 <p class="sq-when">Demo day</p>
                 <h3>The pitch</h3>
@@ -232,8 +253,9 @@
             </div>
 
             <div class="sq-tl-nav" hidden>
-              <button class="sq-btn" type="button" data-tl-step="-1">← Previous</button>
-              <button class="sq-btn" type="button" data-tl-step="1">Next →</button>
+              <button class="sq-btn sq-tl-prev" type="button" data-tl-step="-1"><span class="sq-tl-arrow" aria-hidden="true">←</span><span><small>Previous</small><b data-tl-label></b></span></button>
+              <span class="sq-tl-count" aria-live="polite"></span>
+              <button class="sq-btn sq-tl-next" type="button" data-tl-step="1"><span><small>Next</small><b data-tl-label></b></span><span class="sq-tl-arrow" aria-hidden="true">→</span></button>
             </div>
           </div>
         </div>
@@ -340,32 +362,6 @@
         </div>
       </section>
 
-      <!-- ---------- north star ---------- -->
-      <section class="sq-sec" id="north-star" aria-labelledby="ns-title">
-        <div class="sq-wrap sq-split">
-          <div>
-            <div class="sq-intro">
-              <p class="sq-label">Our North Star</p>
-              <h2 id="ns-title">We count <em>Good Nights,</em> not app opens.</h2>
-              <p>
-                A Good Night is a night out the crew rated 4 or 5 in the next morning’s check-in.
-                Downloads and saves can double without anyone going anywhere, so we measure the
-                night itself.
-              </p>
-            </div>
-            <div class="sq-cards reveal" style="--cols: 2">
-              <div class="sq-card"><h3>Link response</h3><p>Friends who answer</p></div>
-              <div class="sq-card"><h3>Plan lock rate</h3><p>Plans locked in</p></div>
-              <div class="sq-card"><h3>Time to plan</h3><p>Link to locked plan</p></div>
-              <div class="sq-card"><h3>30-day repeat</h3><p>Crews meeting again</p></div>
-            </div>
-          </div>
-          <div class="sq-phones">
-            <figure class="sq-phone"><img src="../assets/sidequest/rate.webp" alt="Rate your sidequest check-in for Harbour Lights DJ Set, with an overall star rating, optional detail ratings, who you were with and photos" width="390" height="844" loading="lazy" /><figcaption>The morning check-in</figcaption></figure>
-          </div>
-        </div>
-      </section>
-
       <!-- ---------- launch + money ---------- -->
       <section class="sq-sec" id="launch" aria-labelledby="launch-title">
         <div class="sq-wrap">
@@ -427,12 +423,12 @@
           </div>
           <div class="sq-cards reveal" style="--cols: 2">
             <div class="sq-card">
-              <h3>Personas carry my assumptions</h3>
-              <p>Only 5 of my 16 personas came from real interview quotes; the rest are our assumptions, and limits like how far each will travel were my guesses. They could make Sidekick look better or worse than it is. Synthetic personas are cheap enough that companies may use them to replace real testers, which would flatten the experiences of marginalized users.</p>
+              <h3>Our testing has blind spots</h3>
+              <p>Only 5 of my 16 personas came from real interview quotes; the rest, and limits like how far each will travel, were our guesses. Automated tests only check what we write them to check, and we could only recruit people we know, so whole groups may be missing from our data. Personas are cheap enough that companies may use them to replace real testers, flattening the experiences of marginalized users.</p>
             </div>
             <div class="sq-card">
               <h3>Will people trust an AI planner?</h3>
-              <p>Some testers loved handing off the legwork; others would rather ask a chatbot directly. Sidekick also has to stay neutral, because biased suggestions would quietly decide where people go and which hosts get seen.</p>
+              <p>Some testers loved handing off the legwork; others would rather ask a chatbot directly, and some may find it intrusive. Sidekick also has to stay neutral, because biased suggestions would quietly decide where people go and which hosts get seen.</p>
             </div>
             <div class="sq-card">
               <h3>A wallet holds people’s tickets</h3>
@@ -452,7 +448,6 @@
         <div class="sq-links">
           <a class="sq-btn is-main" href="https://www.figma.com/design/7EVuAdMhiXva0GgXMH7897/Sidequest-%E2%80%94-App-Screens?node-id=885-2" target="_blank" rel="noopener">Pitch deck in Figma <span aria-hidden="true">↗</span></a>
           <a class="sq-btn" href="https://github.com/SideQuest-Event-App/SideQuest" target="_blank" rel="noopener">Code on GitHub <span aria-hidden="true">↗</span></a>
-          <a class="sq-btn" href="./">Back to the Reef <span aria-hidden="true">→</span></a>
         </div>
       </section>
     </main>
@@ -482,7 +477,7 @@
         const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
         const fill = tl.querySelector(".sq-tl-fill");
         const nav = tl.querySelector(".sq-tl-nav");
-        const [prev, next] = nav.querySelectorAll("button");
+        const [prev, next] = nav.querySelectorAll("button"), count = nav.querySelector(".sq-tl-count");
         let at = 0;
         const show = (i, focus) => {
           at = (i + tabs.length) % tabs.length;
@@ -495,6 +490,10 @@
           fill.style.width = (at / (tabs.length - 1)) * 100 + "%";
           prev.disabled = at === 0;
           next.disabled = at === tabs.length - 1;
+          const name = (k) => (tabs[k] ? tabs[k].querySelector(".sq-when").textContent + " · " + tabs[k].querySelector(".sq-tl-name").textContent : "");
+          prev.querySelector("[data-tl-label]").textContent = name(at - 1) || "Start";
+          next.querySelector("[data-tl-label]").textContent = name(at + 1) || "The end";
+          count.textContent = at + 1 + " of " + tabs.length;
           if (focus) tabs[at].focus();
         };
         tl.classList.add("is-live"); // without this script every step stays visible, one after another
