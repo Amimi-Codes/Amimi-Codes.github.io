@@ -302,24 +302,8 @@ if (storybook) {
     }
     turning = false;
   };
-  // passive page turns: the progress bar fills over BOOK_MS, then the book turns itself.
-  // Hovering or focusing the book pauses it, and so does scrolling it off screen.
-  const BOOK_MS = 7000, bar = storybook.querySelector(".book-progress span");
-  const restart = () => {
-    if (!bar || reducedMotion) return;
-    storybook.classList.remove("is-auto");
-    void bar.offsetWidth;
-    storybook.classList.add("is-auto");
-  };
-  if (bar && !reducedMotion) {
-    storybook.style.setProperty("--book-ms", BOOK_MS + "ms");
-    bar.addEventListener("animationend", async () => { await turn(1); restart(); });
-    new IntersectionObserver(([e]) => storybook.classList.toggle("is-away", !e.isIntersecting), { threshold: 0.5 }).observe(book);
-    const begin = () => (storybook.classList.contains("is-ready") ? restart() : setTimeout(begin, 300));
-    begin();
-  }
-  storybook.querySelector(".book-arrow-next").addEventListener("click", async () => { await turn(1); restart(); });
-  storybook.querySelector(".book-arrow-prev").addEventListener("click", async () => { await turn(-1); restart(); });
+  storybook.querySelector(".book-arrow-next").addEventListener("click", () => turn(1));
+  storybook.querySelector(".book-arrow-prev").addEventListener("click", () => turn(-1));
 }
 
 const scrapbook=document.querySelector(".scrapbook");if(scrapbook&&!reducedMotion){const memories=[...scrapbook.querySelectorAll(".scrap-memory")];const tilt=()=>{const y=scrollY;memories.forEach((memory,index)=>memory.style.setProperty("--scrap-y",((y*.012+index*3)%8-4)+"px"));requestAnimationFrame(tilt)};tilt()}
@@ -605,4 +589,18 @@ if (counts.length && !reducedMotion && "IntersectionObserver" in window) {
     requestAnimationFrame(tick);
   }), { threshold: 0.6 });
   counts.forEach((c) => { c.textContent = "0"; io.observe(c); });
+}
+
+// home: the depth gauge's marker sinks from 0 to 40 m as the page scrolls
+const gauge = document.querySelector(".depth-gauge");
+if (gauge) {
+  const read = gauge.querySelector("b");
+  const sink = () => {
+    const k = Math.min(1, Math.max(0, scrollY / (document.documentElement.scrollHeight - innerHeight || 1)));
+    gauge.style.setProperty("--k", k);
+    read.textContent = Math.round(k * 40) + " m";
+  };
+  addEventListener("scroll", sink, { passive: true });
+  addEventListener("resize", sink, { passive: true });
+  sink();
 }
