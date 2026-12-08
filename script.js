@@ -490,3 +490,15 @@ if (tarot) {
   layout();
   requestAnimationFrame(frame);
 }
+
+// home: the sketched toolbox drops into the toolkit section the first time it comes into view
+const toolbox = document.querySelector(".pf-toolbox");
+if (toolbox) {
+  if (reducedMotion || !("IntersectionObserver" in window)) toolbox.classList.add("is-dropped");
+  else {
+    const io = new IntersectionObserver((items) => {
+      if (items.some((i) => i.isIntersecting)) { toolbox.classList.add("is-dropped"); io.disconnect(); }
+    }, { threshold: 0.35 });
+    io.observe(toolbox.closest(".pf-section"));
+  }
+}

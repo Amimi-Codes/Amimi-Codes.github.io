@@ -1379,13 +1379,14 @@ button {
 .pf-folio span { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--pf-ink); color: #eaf9f3; letter-spacing: 0; }
 .story-heading .pf-folio { margin: 0; }
 /* handwritten margin notes: start on the title's left edge, tilted about that edge */
-.pf-note { margin: 0.8rem 0 0; font: 600 clamp(1.9rem, 2.6vw, 2.3rem)/1.1 Caveat, cursive; color: var(--pf-note); rotate: -2.5deg; transform-origin: 0 50%; }
+.pf-note { margin: 0.8rem 0 0; font: 600 clamp(2.2rem, 3vw, 2.7rem)/1.1 Caveat, cursive; color: var(--pf-note); rotate: -2.5deg; transform-origin: 0 50%; }
+.pf-note::before { content: "↳ "; }
 
 /* the shared section layout */
 .pf-section { position: relative; padding: clamp(4rem, 8vw, 6rem) 0; background: var(--paper); }
 .pf-tint { background: #e6f3ee; }
 .pf-grid { display: grid; grid-template-columns: minmax(220px, 0.8fr) minmax(0, 2.2fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
-.pf-head { position: sticky; top: 100px; }
+.pf-head { position: relative; }
 .pf-head h2 { margin: 0; font: 600 clamp(2.2rem, 4.5vw, 3.6rem)/1 Manrope, sans-serif; letter-spacing: -0.06em; color: var(--pf-ink); }
 .pf-head h2 em { font-style: normal; color: #5c9d9b; }
 .pf-section h3 { font: 600 1.15rem/1.3 Manrope, sans-serif; margin: 0; color: var(--pf-ink); }
@@ -1417,10 +1418,92 @@ button {
   .pf-hero { grid-template-columns: 1fr; padding-bottom: 3.5rem; }
   .pf-card { max-width: 560px; rotate: 0.8deg; }
   .pf-grid { grid-template-columns: 1fr; gap: 1.6rem; }
-  .pf-head { position: static; }
 }
 @media (prefers-reduced-motion: reduce) { .pf-card, .pf-note, .pf-section .sf-chips li { rotate: none; } }
 
 /* the jellyfish, docked beside "Cui" */
 .hero-jelly.is-docked { position: relative; z-index: auto; left: auto; top: auto; transform: none; align-self: center; height: 0.62em; margin: 0.12em 0 0 0.12em; font: inherit; }
 @media (prefers-reduced-motion: reduce) { .hero-jelly.is-docked .jelly-body { animation: none; } }
+
+/* the docked jellyfish bobs softly in place */
+.hero-jelly.is-docked .jelly-body { animation: jelly-soft-bob 4.2s ease-in-out infinite; }
+@keyframes jelly-soft-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-0.09em) rotate(2deg); } }
+
+/* ---------- sketchbook theme: pencil and ink on drafting paper ----------
+   Construction lines run past every corner, cards are outlined twice like a quick sketch,
+   titles get a scribbled underline, and the contact page is a blueprint. */
+.home-page {
+  --sk-paper: #f7f5ef;
+  --sk-grid: rgba(70, 110, 140, 0.09);
+  --sk-ink: #24323a;
+  --sk-pencil: rgba(36, 50, 58, 0.28);
+}
+.home-page .book-stories,
+.home-page .pf-section {
+  background:
+    linear-gradient(var(--sk-grid) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--sk-grid) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--sk-paper);
+}
+.home-page .pf-tint { background-color: #eef1ec; }
+.home-page .pf-head h2, .home-page .story-heading h2 { color: var(--sk-ink); }
+/* scribbled underline under each title */
+.home-page .pf-head h2, .home-page .story-heading h2 { position: relative; padding-bottom: 0.18em; }
+.home-page .pf-head h2::after, .home-page .story-heading h2::after {
+  content: ""; position: absolute; left: 0; bottom: -0.05em; width: min(100%, 6.5em); height: 0.32em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' fill='none' stroke='%2324323a' stroke-linecap='round'%3E%3Cpath d='M3 10 C 50 4, 120 13, 197 6' stroke-width='2.4'/%3E%3Cpath d='M12 13 C 70 8, 140 15, 190 10' stroke-width='1.2' opacity='.5'/%3E%3C/svg%3E") left center / 100% 100% no-repeat;
+}
+.home-page .story-heading h2::after { left: 50%; translate: -50% 0; }
+/* sketched cards: double outline, construction lines past the corners */
+.home-page .pf-section .sf-timeline > li,
+.pf-card {
+  position: relative;
+  border: 1.6px solid var(--sk-ink);
+  border-radius: 2px;
+  box-shadow: 3px 4px 0 -1px var(--sk-paper), 3px 4px 0 0.4px var(--sk-pencil);
+}
+.home-page .pf-section .sf-timeline > li { background: #fffefa; rotate: -0.25deg; }
+.home-page .pf-section .sf-timeline > li:nth-child(even) { rotate: 0.3deg; }
+.home-page .pf-section .sf-timeline > li::before,
+.home-page .pf-section .sf-timeline > li::after,
+.pf-card::after {
+  content: ""; position: absolute; pointer-events: none;
+}
+.home-page .pf-section .sf-timeline > li::before { inset: -1px -18px; border-block: 1px solid var(--sk-pencil); background: none; width: auto; height: auto; left: -18px; top: -1px; border-radius: 0; }
+.home-page .pf-section .sf-timeline > li::after { inset: -16px -1px; border-inline: 1px solid var(--sk-pencil); }
+.pf-card::after { inset: -14px -16px; border: 1px solid transparent; background:
+  linear-gradient(var(--sk-pencil), var(--sk-pencil)) 0 14px / 100% 1px no-repeat,
+  linear-gradient(var(--sk-pencil), var(--sk-pencil)) 0 calc(100% - 14px) / 100% 1px no-repeat,
+  linear-gradient(var(--sk-pencil), var(--sk-pencil)) 16px 0 / 1px 100% no-repeat,
+  linear-gradient(var(--sk-pencil), var(--sk-pencil)) calc(100% - 16px) 0 / 1px 100% no-repeat; }
+.pf-card { --sk-pencil: rgba(255, 255, 255, 0.35); background: #fbfaf5; }
+/* skill tags: marker colour inside an inked outline */
+.home-page .pf-section .sf-chips li { border-color: var(--sk-ink); border-radius: 999px 900px 999px 850px / 850px 999px 900px 999px; }
+/* the toolbox sketch, dropped in from above */
+.pf-toolbox { display: block; width: min(100%, 340px); height: auto; margin: 2.2rem 0 0 -0.6rem; opacity: 0; transform: translateY(-140px) rotate(-8deg); }
+.pf-toolbox.is-dropped { animation: toolbox-drop 1.1s cubic-bezier(0.3, 0, 0.6, 1) forwards; }
+@keyframes toolbox-drop {
+  0% { opacity: 0; transform: translateY(-140px) rotate(-8deg); }
+  15% { opacity: 1; }
+  55% { transform: translateY(0) rotate(0); }
+  68% { transform: translateY(-16px) rotate(1.5deg); }
+  80% { transform: translateY(0) rotate(-0.5deg); }
+  90% { transform: translateY(-4px) rotate(0); }
+  100% { opacity: 1; transform: none; }
+}
+/* contact: a blueprint */
+.home-page .pf-contact {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 120px 120px,
+    #0d3a55;
+}
+.home-page .pf-contact .pf-head h2 { color: #f2f8fb; }
+.home-page .pf-contact .pf-head h2::after { filter: invert(1); }
+@media (max-width: 980px) { .pf-toolbox { width: min(70%, 300px); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-jelly.is-docked .jelly-body { animation: none; }
+  .pf-toolbox { animation: none !important; opacity: 1; transform: none; }
+  .home-page .pf-section .sf-timeline > li { rotate: none; }
+}
