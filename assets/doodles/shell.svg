@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 120" fill="none" stroke="#24323a" stroke-linecap="round" stroke-linejoin="round">
-<path d="M60 78 L16.9 49.0 Q16.9 48.0 20.2 45.2 24.3 36.9 29.1 35.2 34.6 28.3 40.5 28.1 46.8 22.9 53.3 24.5 60.0 21.0 66.7 24.5 73.2 22.9 79.5 28.1 85.4 28.3 90.9 35.2 95.7 36.9 99.8 45.2 103.1 48.0 M103.1 49.0 L60 78" stroke-width="1.8"/>
-<g stroke-width=".9"><path d="M60 78 Q34.0 56.0 20.2 47.0"/><path d="M60 78 Q38.8 50.2 27.5 37.5"/><path d="M60 78 Q45.0 45.8 37.0 30.2"/><path d="M60 78 Q52.2 43.0 48.1 25.6"/><path d="M60 78 Q60.0 42.0 60.0 24.0"/><path d="M60 78 Q67.8 43.0 71.9 25.6"/><path d="M60 78 Q75.0 45.8 83.0 30.2"/><path d="M60 78 Q81.2 50.2 92.5 37.5"/><path d="M60 78 Q86.0 56.0 99.8 47.0"/></g>
-<path d="M50 74 L43 88 H77 L70 74 M54 88 V82 M66 88 V82" stroke-width="1.6"/>
-<path d="M150.0 58.0 L156.5 75.1 L174.7 76.0 L160.5 87.4 L165.3 105.0 L150.0 95.0 L134.7 105.0 L139.5 87.4 L125.3 76.0 L143.5 75.1Z" stroke-width="1.6" transform="rotate(14 150 84)"/>
-<g fill="#24323a" stroke="none" transform="rotate(14 150 84)"><circle cx="150" cy="70" r="1"/><circle cx="162" cy="80" r="1"/><circle cx="157" cy="94" r="1"/><circle cx="143" cy="94" r="1"/><circle cx="138" cy="80" r="1"/><circle cx="150" cy="84" r="1.4"/></g>
-<path d="M4 112 Q30 106 56 112 T108 112 T160 112 T186 112" stroke-width="1" stroke-dasharray="5 4"/>
-</svg>
