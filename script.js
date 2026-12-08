@@ -545,10 +545,3 @@ if (document.body.classList.contains("home-page") && matchMedia("(hover: hover) 
   });
 }
 
-// home: the hand-drawn name squiggles (a line-boil) only while it is being traced
-const nameSketch = document.querySelector(".name-sketch");
-if (nameSketch && !reducedMotion) {
-  nameSketch.classList.add("is-squiggly");
-  const last = nameSketch.querySelector(".nm-lines path:last-child");
-  last.addEventListener("animationend", () => nameSketch.classList.remove("is-squiggly"), { once: true });
-}
