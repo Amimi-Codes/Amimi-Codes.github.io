@@ -1479,17 +1479,22 @@ button {
 .pf-card { --sk-pencil: rgba(255, 255, 255, 0.35); background: #fbfaf5; }
 /* skill tags: marker colour inside an inked outline */
 .home-page .pf-section .sf-chips li { border-color: var(--sk-ink); border-radius: 999px 900px 999px 850px / 850px 999px 900px 999px; }
-/* the toolbox sketch, dropped in from above */
-.pf-toolbox { display: block; width: min(100%, 340px); height: auto; margin: 2.2rem 0 0 -0.6rem; opacity: 0; transform: translateY(-140px) rotate(-8deg); }
-.pf-toolbox.is-dropped { animation: toolbox-drop 1.1s cubic-bezier(0.3, 0, 0.6, 1) forwards; }
-@keyframes toolbox-drop {
-  0% { opacity: 0; transform: translateY(-140px) rotate(-8deg); }
-  15% { opacity: 1; }
-  55% { transform: translateY(0) rotate(0); }
-  68% { transform: translateY(-16px) rotate(1.5deg); }
-  80% { transform: translateY(0) rotate(-0.5deg); }
-  90% { transform: translateY(-4px) rotate(0); }
-  100% { opacity: 1; transform: none; }
+/* the toolbox sketch: falls in, and on impact the dropped version (with dust clouds) takes over
+   for a moment before the dust settles */
+.pf-toolbox { position: relative; width: min(100%, 360px); aspect-ratio: 660 / 490; margin: 2rem 0 0 -0.8rem; }
+.pf-toolbox img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pf-toolbox-box { opacity: 0; transform: translateY(-160px) rotate(-6deg); }
+.pf-toolbox-dust { opacity: 0; }
+.pf-toolbox.is-dropped .pf-toolbox-box { animation: toolbox-fall 0.7s cubic-bezier(0.55, 0, 1, 0.45) forwards, toolbox-hide 1.6s 0.7s steps(1) forwards; }
+.pf-toolbox.is-dropped .pf-toolbox-dust { animation: toolbox-dust 1.6s 0.7s ease-out forwards; }
+@keyframes toolbox-fall { 0% { opacity: 0; } 20% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes toolbox-hide { 0% { opacity: 0; } 100% { opacity: 1; transform: none; } }
+@keyframes toolbox-dust {
+  0% { opacity: 1; transform: translateY(6px) scaleY(0.96); }
+  12% { transform: translateY(-3px) scaleY(1.01); }
+  24% { transform: none; }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: none; }
 }
 /* contact: a blueprint */
 .home-page .pf-contact {
@@ -1504,6 +1509,33 @@ button {
 @media (max-width: 980px) { .pf-toolbox { width: min(70%, 300px); } }
 @media (prefers-reduced-motion: reduce) {
   .hero-jelly.is-docked .jelly-body { animation: none; }
-  .pf-toolbox { animation: none !important; opacity: 1; transform: none; }
+  .pf-toolbox-box { animation: none !important; opacity: 1; transform: none; }
+  .pf-toolbox-dust { display: none; }
   .home-page .pf-section .sf-timeline > li { rotate: none; }
+}
+
+.hero-jelly.is-docked { display: block; }
+.hero-jelly.is-docked .jelly-body { display: block; }
+
+/* home: one section per scroll. Each section fills the screen below the navbar and snaps into
+   place; a section taller than the screen (small laptops, phones) still scrolls freely inside. */
+/* mouse and keyboard paging is in script.js; touch screens snap with CSS */
+@media (hover: none), (pointer: coarse) { html:has(body.home-page) { scroll-snap-type: y proximity; scroll-padding-top: 76px; } }
+.home-page main > section { scroll-snap-align: start; min-height: calc(100vh - 76px); min-height: calc(100svh - 76px); display: flex; flex-direction: column; justify-content: center; }
+.home-page .footer { scroll-snap-align: end; }
+
+.home-page .book-stories { padding-block: 2.5rem; }
+.home-page .story-heading { margin-bottom: 1.2rem; }
+.home-page .story-heading h2 { font-size: clamp(2.6rem, 5vw, 5rem); }
+/* keep each section within one screen where possible */
+.home-page .pf-section { padding-block: clamp(2rem, 5vh, 4rem); }
+@media (max-height: 1000px) and (min-width: 981px) {
+  .home-page .pf-section .sf-timeline { gap: 1rem; }
+  .home-page .pf-section .sf-timeline > li { padding: 0.9rem 1.3rem 0.8rem; }
+  .home-page .pf-section .sf-timeline li, .home-page .pf-section .sf-where { font-size: 0.95rem; line-height: 1.5; }
+  .home-page .pf-section .sf-timeline ul li { margin-bottom: 0.15rem; }
+}
+@media (max-height: 780px) and (min-width: 981px) {
+  .home-page .pf-section .sf-timeline li { font-size: 0.88rem; line-height: 1.42; }
+  .home-page .pf-section .sf-timeline h3 { font-size: 1.02rem; }
 }

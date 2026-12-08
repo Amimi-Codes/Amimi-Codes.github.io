@@ -246,7 +246,12 @@ if (storybook) {
   // and inside the width left over by the pixel arrows at its sides
   const fit = () => {
     const side = 2 * (storybook.querySelector(".book-arrow").offsetWidth + 8);
-    const s = Math.min(560 / 654, innerWidth * 0.5 / 654, (innerHeight - 64) / 825, (storybook.clientWidth - side) / 1440);
+    // on the home page the whole section (heading, book, link) fits one screen below the navbar
+    const section = storybook.closest(".book-stories"), heading = section && section.querySelector(".story-heading");
+    const room = section && document.body.classList.contains("home-page")
+      ? innerHeight - 76 - heading.offsetHeight - 175 // navbar, heading, the reef link and breathing room
+      : innerHeight - 64;
+    const s = Math.min(560 / 654, innerWidth * 0.5 / 654, Math.max(220, room) / 825, (storybook.clientWidth - side) / 1440);
     storybook.style.setProperty("--s", s);
   };
   fit();
@@ -501,4 +506,41 @@ if (toolbox) {
     }, { threshold: 0.35 });
     io.observe(toolbox.closest(".pf-section"));
   }
+}
+
+// home: one section per scroll. A wheel notch or Page Down moves to the next section; a section
+// taller than the screen scrolls normally until its end. Touch screens use CSS snapping instead.
+if (document.body.classList.contains("home-page") && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const sections = [...document.querySelectorAll("main > section")];
+  const NAV = 76;
+  let busy = false;
+  const top = (s) => s.getBoundingClientRect().top + scrollY - NAV;
+  const current = () => {
+    const y = scrollY + NAV + 4;
+    let i = 0;
+    sections.forEach((s, k) => { if (s.offsetTop <= y) i = k; });
+    return i;
+  };
+  const go = (k) => {
+    const last = document.documentElement.scrollHeight - innerHeight;
+    const y = k >= sections.length ? last : Math.min(last, Math.max(0, top(sections[Math.max(0, k)])));
+    busy = true;
+    scrollTo({ top: y, behavior: reducedMotion ? "auto" : "smooth" });
+    setTimeout(() => (busy = false), reducedMotion ? 50 : 750);
+  };
+  const step = (dir, e) => {
+    const i = current(), s = sections[i], r = s.getBoundingClientRect();
+    // inside a tall section: scroll normally until its edge is reached
+    if (dir > 0 && r.bottom > innerHeight + 2) return;
+    if (dir < 0 && r.top < NAV - 2) return;
+    e.preventDefault();
+    if (busy) return;
+    go(dir > 0 ? i + 1 : i - (r.top < NAV - 2 ? 0 : 1));
+  };
+  addEventListener("wheel", (e) => { if (!e.ctrlKey && Math.abs(e.deltaY) > Math.abs(e.deltaX)) step(Math.sign(e.deltaY), e); }, { passive: false });
+  addEventListener("keydown", (e) => {
+    if (e.target.closest("input, textarea, select, [contenteditable], .book-carousel")) return;
+    const dir = { PageDown: 1, ArrowDown: 1, " ": e.shiftKey ? -1 : 1, PageUp: -1, ArrowUp: -1 }[e.key];
+    if (dir) step(dir, e);
+  });
 }
