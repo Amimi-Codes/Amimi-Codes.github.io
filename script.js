@@ -249,9 +249,13 @@ if (storybook) {
     // on the home page the whole section (heading, book, link) fits one screen below the navbar
     const section = storybook.closest(".book-stories"), heading = section && section.querySelector(".story-heading");
     const room = section && document.body.classList.contains("home-page")
-      ? innerHeight - 76 - heading.offsetHeight - 70 // navbar, heading and breathing room
+      ? innerHeight - 76 - heading.offsetHeight - 50 // navbar, heading, progress bar
       : innerHeight - 64;
-    const s = Math.min(560 / 654, innerWidth * 0.5 / 654, Math.max(220, room) / 825, (storybook.clientWidth - side) / 1440);
+    // the art's shadow margins may run into the padding, so the home page sizes the book by its cover
+    const home = document.body.classList.contains("home-page");
+    const s = home
+      ? Math.min(720 / 654, Math.max(220, room) / 790, (storybook.clientWidth - side) / 1440)
+      : Math.min(560 / 654, innerWidth * 0.5 / 654, Math.max(220, room) / 825, (storybook.clientWidth - side) / 1440);
     storybook.style.setProperty("--s", s);
   };
   fit();
@@ -298,8 +302,24 @@ if (storybook) {
     }
     turning = false;
   };
-  storybook.querySelector(".book-arrow-next").addEventListener("click", () => turn(1));
-  storybook.querySelector(".book-arrow-prev").addEventListener("click", () => turn(-1));
+  // passive page turns: the progress bar fills over BOOK_MS, then the book turns itself.
+  // Hovering or focusing the book pauses it, and so does scrolling it off screen.
+  const BOOK_MS = 7000, bar = storybook.querySelector(".book-progress span");
+  const restart = () => {
+    if (!bar || reducedMotion) return;
+    storybook.classList.remove("is-auto");
+    void bar.offsetWidth;
+    storybook.classList.add("is-auto");
+  };
+  if (bar && !reducedMotion) {
+    storybook.style.setProperty("--book-ms", BOOK_MS + "ms");
+    bar.addEventListener("animationend", async () => { await turn(1); restart(); });
+    new IntersectionObserver(([e]) => storybook.classList.toggle("is-away", !e.isIntersecting), { threshold: 0.5 }).observe(book);
+    const begin = () => (storybook.classList.contains("is-ready") ? restart() : setTimeout(begin, 300));
+    begin();
+  }
+  storybook.querySelector(".book-arrow-next").addEventListener("click", async () => { await turn(1); restart(); });
+  storybook.querySelector(".book-arrow-prev").addEventListener("click", async () => { await turn(-1); restart(); });
 }
 
 const scrapbook=document.querySelector(".scrapbook");if(scrapbook&&!reducedMotion){const memories=[...scrapbook.querySelectorAll(".scrap-memory")];const tilt=()=>{const y=scrollY;memories.forEach((memory,index)=>memory.style.setProperty("--scrap-y",((y*.012+index*3)%8-4)+"px"));requestAnimationFrame(tilt)};tilt()}
@@ -569,3 +589,20 @@ if (document.body.matches(".home-page, .sq-page") && matchMedia("(hover: hover) 
   });
 }
 
+
+// home: experience numbers count up the first time they come into view
+const counts = document.querySelectorAll(".pf-count");
+if (counts.length && !reducedMotion && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver((items) => items.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    io.unobserve(target);
+    const to = +target.dataset.to, t0 = performance.now(), MS = 1200;
+    const tick = (t) => {
+      const k = Math.min(1, (t - t0) / MS);
+      target.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }), { threshold: 0.6 });
+  counts.forEach((c) => { c.textContent = "0"; io.observe(c); });
+}
