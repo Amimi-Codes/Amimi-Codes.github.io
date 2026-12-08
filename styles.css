@@ -1593,7 +1593,7 @@ button {
 .dd-shell { width: 150px; bottom: 12%; left: 5%; rotate: -8deg; }
 .dd-seaweed { width: 190px; bottom: 4%; right: 4%; transform-origin: 50% 100%; animation: dd-sway 6s ease-in-out infinite; }
 .dd-bubbles-b { width: 34px; bottom: 44%; right: 13%; animation: dd-rise 6s -1s ease-in-out infinite; }
-.pf-contact .dd { opacity: 0.8; }
+.pf-contact .dd { opacity: 1; }
 .dd-bottle { width: 210px; top: 58%; right: 5%; translate: 0 -50%; animation: dd-bob 4.5s ease-in-out infinite; }
 @keyframes dd-swim { 50% { translate: -14px 5px; } }
 @keyframes dd-rise { 50% { translate: 0 -12px; opacity: 0.3; } }
