@@ -590,17 +590,3 @@ if (counts.length && !reducedMotion && "IntersectionObserver" in window) {
   }), { threshold: 0.6 });
   counts.forEach((c) => { c.textContent = "0"; io.observe(c); });
 }
-
-// home: the depth gauge's marker sinks from 0 to 40 m as the page scrolls
-const gauge = document.querySelector(".depth-gauge");
-if (gauge) {
-  const read = gauge.querySelector("b");
-  const sink = () => {
-    const k = Math.min(1, Math.max(0, scrollY / (document.documentElement.scrollHeight - innerHeight || 1)));
-    gauge.style.setProperty("--k", k);
-    read.textContent = Math.round(k * 40) + " m";
-  };
-  addEventListener("scroll", sink, { passive: true });
-  addEventListener("resize", sink, { passive: true });
-  sink();
-}
