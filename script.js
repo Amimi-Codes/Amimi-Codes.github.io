@@ -249,7 +249,7 @@ if (storybook) {
     // on the home page the whole section (heading, book, link) fits one screen below the navbar
     const section = storybook.closest(".book-stories"), heading = section && section.querySelector(".story-heading");
     const room = section && document.body.classList.contains("home-page")
-      ? innerHeight - 76 - heading.offsetHeight - 175 // navbar, heading, the reef link and breathing room
+      ? innerHeight - 76 - heading.offsetHeight - 120 // navbar, heading, the reef link and breathing room
       : innerHeight - 64;
     const s = Math.min(560 / 654, innerWidth * 0.5 / 654, Math.max(220, room) / 825, (storybook.clientWidth - side) / 1440);
     storybook.style.setProperty("--s", s);
@@ -543,4 +543,14 @@ if (document.body.classList.contains("home-page") && matchMedia("(hover: hover) 
     const dir = { PageDown: 1, ArrowDown: 1, " ": e.shiftKey ? -1 : 1, PageUp: -1, ArrowUp: -1 }[e.key];
     if (dir) step(dir, e);
   });
+}
+
+// home: the hand-drawn name squiggles (a line-boil, like hand animation) once it has been traced,
+// only while the header is on screen, so the filter costs nothing elsewhere
+const nameSketch = document.querySelector(".name-sketch");
+if (nameSketch && !reducedMotion) {
+  let traced = false, visible = true;
+  const sync = () => nameSketch.classList.toggle("is-squiggly", traced && visible);
+  setTimeout(() => { traced = true; sync(); }, 2600);
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(nameSketch);
 }
