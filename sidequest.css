@@ -116,7 +116,7 @@
 .sq-tl-nav .sq-tl-prev { color: var(--ink); }
 .sq-tl-nav .sq-tl-next { background: linear-gradient(90deg, #a77df0, #f19ccf); color: #1a0f2b; border: 0; text-align: right; }
 .sq-tl-nav .sq-tl-next:hover { filter: brightness(1.08); }
-.sq-tl-nav .sq-btn > span:not(.sq-tl-arrow) { display: grid; line-height: 1.25; }
+
 .sq-tl-nav small { font: 500 0.68rem/1.2 "Geist Mono", ui-monospace, monospace; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.75; }
 .sq-tl-nav b { font-weight: 600; }
 .sq-tl-arrow { font-size: 1.3rem; transition: transform 0.2s; }
@@ -194,3 +194,9 @@
    (mouse and keyboard paging is in script.js; touch screens snap with CSS) */
 .sq-page main > section:not(.sq-end) { min-height: calc(100vh - 76px); min-height: calc(100svh - 76px); display: flex; flex-direction: column; justify-content: center; scroll-snap-align: start; box-sizing: border-box; }
 @media (hover: none), (pointer: coarse) { html:has(body.sq-page) { scroll-snap-type: y proximity; scroll-padding-top: 76px; } }
+.sq-hero-links { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.5rem; }
+/* launch: tighter, so the whole plan fits one screen and sits centred in it */
+.sq-page #launch { padding: 1.5rem 0; }
+#launch .sq-intro { margin-bottom: 1.2rem; }
+#launch .sq-sub { margin-top: 1.6rem; margin-bottom: 1rem; }
+#launch .sq-split { align-items: center !important; }
