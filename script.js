@@ -538,7 +538,30 @@ if (document.body.matches(".home-page, .sq-page") && matchMedia("(hover: hover) 
     if (busy) return;
     go(dir > 0 ? i + 1 : i - (r.top < NAV - 2 ? 0 : 1));
   };
-  addEventListener("wheel", (e) => { if (!e.ctrlKey && Math.abs(e.deltaY) > Math.abs(e.deltaX)) step(Math.sign(e.deltaY), e); }, { passive: false });
+  // Wheel and trackpad sensitivity. A trackpad swipe keeps sending wheel events (momentum) for a
+  // second or more, so one gesture turns one page: the wheel must travel WHEEL_DISTANCE px to turn,
+  // then rest for WHEEL_REST_MS before it can turn again. Raise either to make paging less eager.
+  const WHEEL_DISTANCE = 50, WHEEL_REST_MS = 250;
+  let wheelSum = 0, wheelLocked = false, restTimer;
+  const pages = (dir) => {
+    const r = sections[current()].getBoundingClientRect();
+    return dir > 0 ? r.bottom <= innerHeight + 2 : r.top >= NAV - 2;
+  };
+  addEventListener("wheel", (e) => {
+    if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    clearTimeout(restTimer);
+    restTimer = setTimeout(() => { wheelLocked = false; wheelSum = 0; }, WHEEL_REST_MS);
+    const dir = Math.sign(e.deltaY);
+    if (!wheelLocked && !busy && !pages(dir)) { wheelSum = 0; return; } // inside a tall section: scroll normally
+    e.preventDefault();
+    if (wheelLocked || busy) return;
+    const dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1); // lines or pages to px
+    wheelSum = Math.sign(wheelSum) === dir ? wheelSum + dy : dy;
+    if (Math.abs(wheelSum) < WHEEL_DISTANCE) return;
+    wheelLocked = true;
+    wheelSum = 0;
+    step(dir, e);
+  }, { passive: false });
   addEventListener("keydown", (e) => {
     if (e.target.closest("input, textarea, select, [contenteditable], .book-carousel")) return;
     const dir = { PageDown: 1, ArrowDown: 1, " ": e.shiftKey ? -1 : 1, PageUp: -1, ArrowUp: -1 }[e.key];
