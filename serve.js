@@ -9,6 +9,8 @@ const mime = {
   ".avif": "image/avif",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".webp": "image/webp",
+  ".mp4": "video/mp4",
 };
 http
   .createServer((req, res) => {
