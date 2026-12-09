@@ -2,15 +2,16 @@ const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 document
   .querySelectorAll("#year")
   .forEach((el) => (el.textContent = new Date().getFullYear()));
-const reveals = document.querySelectorAll(".reveal");
+const reveals = document.querySelectorAll(".reveal"),
+  replay = document.body.classList.contains("home-page");
 if ("IntersectionObserver" in window) {
   const observer = new IntersectionObserver(
     (items) =>
       items.forEach((item) => {
         if (item.isIntersecting) {
           item.target.classList.add("visible");
-          observer.unobserve(item.target);
-        }
+          if (!replay) observer.unobserve(item.target);
+        } else if (replay) item.target.classList.remove("visible"); // home: replay on the next visit
       }),
     { threshold: 0.12 },
   );
@@ -142,67 +143,6 @@ if (story) {
   update();
 }
 
-const heroJelly = document.querySelector(".hero-jelly");
-if (heroJelly && heroJelly.classList.contains("is-docked")) {
-  // docked beside the name: it stays put (bobbing gently) and shocks when the header is clicked
-  const hero = heroJelly.closest(".hero");
-  let shockTimer;
-  if (!reducedMotion) hero.addEventListener("click", (e) => {
-    if (e.target.closest("a")) return;
-    heroJelly.classList.remove("is-shocked");
-    void heroJelly.offsetWidth;
-    heroJelly.classList.add("is-shocked");
-    clearTimeout(shockTimer);
-    shockTimer = setTimeout(() => heroJelly.classList.remove("is-shocked"), 1000);
-  });
-} else if (heroJelly) {
-  const hero = heroJelly.parentElement;
-  let x = hero.clientWidth * 0.7, y = hero.clientHeight * 0.3, angle = 0, last = 0;
-  const SPEED = 70; // px per second, same whether drifting or following the cursor
-  const pointer = { x: 0, y: 0, inside: false };
-  const place = () => (heroJelly.style.transform = `translate(${x}px,${y}px) rotate(${angle}deg)`);
-  place();
-  if (!reducedMotion) {
-    hero.addEventListener("pointermove", (e) => {
-      const r = hero.getBoundingClientRect();
-      pointer.x = e.clientX - r.left;
-      pointer.y = e.clientY - r.top;
-      pointer.inside = true;
-    });
-    hero.addEventListener("pointerleave", () => (pointer.inside = false));
-    let shockTimer, caught = false;
-    const shock = () => {
-      heroJelly.classList.remove("is-shocked");
-      void heroJelly.offsetWidth;
-      heroJelly.classList.add("is-shocked");
-      clearTimeout(shockTimer);
-      shockTimer = setTimeout(() => heroJelly.classList.remove("is-shocked"), 1000);
-    };
-    hero.addEventListener("click", (e) => {
-      if (!e.target.closest("a")) shock();
-    });
-    (function swim(t) {
-      const w = hero.clientWidth, h = hero.clientHeight, size = heroJelly.offsetWidth;
-      // follow the cursor (bell centred just behind it), otherwise wander a slow loop around the banner
-      const tx = pointer.inside ? pointer.x - size / 2 : w * (0.5 + 0.38 * Math.sin(t / 7000)) - size / 2;
-      const ty = pointer.inside ? pointer.y - size * 0.3 : h * (0.45 + 0.3 * Math.sin(t / 4300 + 1)) - size;
-      const dx = tx - x, dy = ty - y, dist = Math.hypot(dx, dy);
-      const step = Math.min(dist, (SPEED * Math.min(t - last, 50)) / 1000);
-      last = t;
-      if (dist > 0) {
-        x += (dx / dist) * step;
-        y += (dy / dist) * step;
-      }
-      // shock once on reaching the cursor; re-arm after the cursor moves away
-      if (pointer.inside && dist < 3 && !caught) { caught = true; shock(); }
-      else if (!pointer.inside || dist > size * 0.35) caught = false;
-      // lean into the direction of travel
-      angle += ((dist > 2 ? (dx / dist) * 15 : 0) - angle) * 0.05;
-      place();
-      requestAnimationFrame(swim);
-    })(0);
-  }
-}
 const wordCycle = document.querySelector(".word-cycle");
 if (wordCycle) {
   const words = [...wordCycle.querySelectorAll("em")],
@@ -220,19 +160,6 @@ if (wordCycle) {
 }
 // home: the featured work videos loop on their own (still posters with reduced motion)
 if (!reducedMotion) document.querySelectorAll(".work video").forEach((v) => v.play().catch(() => {}));
-
-// home: going deeper. The first time each water section is reached, the surface light slides up
-// out of it (.is-under in CSS) and a burst of bubbles rises past, more the deeper it is.
-const water = document.querySelectorAll(".home-page main > .pf-section");
-if (water.length && !reducedMotion && "IntersectionObserver" in window) {
-  const io = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target, boundingClientRect }) => {
-    if (!isIntersecting || boundingClientRect.top < 0) return; // only on the way down
-    io.unobserve(target);
-    target.classList.add("is-under");
-    if (window.riseBubbles) window.riseBubbles({ spawnMs: 500, totalMs: 1600, rate: 20 + 25 * [...water].indexOf(target) });
-  }), { threshold: 0.4 });
-  water.forEach((s) => io.observe(s));
-}
 
 // About: the "Draw a sidequest" book starts closed and plays Amy's opening frames
 // (assets/book-open/0..10.svg) when it scrolls into view, then the sidequest spread and the
@@ -455,18 +382,6 @@ if (tarot) {
   requestAnimationFrame(frame);
 }
 
-// home: the sketched toolbox drops into the toolkit section the first time it comes into view
-const toolbox = document.querySelector(".pf-toolbox");
-if (toolbox) {
-  if (reducedMotion || !("IntersectionObserver" in window)) toolbox.classList.add("is-dropped");
-  else {
-    const io = new IntersectionObserver((items) => {
-      if (items.some((i) => i.isIntersecting)) { toolbox.classList.add("is-dropped"); io.disconnect(); }
-    }, { threshold: 0.35 });
-    io.observe(toolbox.closest(".pf-section"));
-  }
-}
-
 // home: one section per scroll. A wheel notch or Page Down moves to the next section; a section
 // taller than the screen scrolls normally until its end. Touch screens use CSS snapping instead.
 // (also the SideQuest case study)
@@ -528,20 +443,39 @@ if (document.body.matches(".home-page, .sq-page") && matchMedia("(hover: hover) 
   });
 }
 
-
-// home: experience numbers count up the first time they come into view
-const counts = document.querySelectorAll(".pf-count");
-if (counts.length && !reducedMotion && "IntersectionObserver" in window) {
-  const io = new IntersectionObserver((items) => items.forEach(({ isIntersecting, target }) => {
-    if (!isIntersecting) return;
-    io.unobserve(target);
-    const to = +target.dataset.to, t0 = performance.now(), MS = 1200;
+// home: every section plays its animations each time it comes into view, and resets once it has
+// fully left, so they play again on the next visit. CSS keys the hero's name sketch and note off
+// .is-live; the toolbox drops (.is-dropped), the numbers count up, and each water section lets the
+// surface light slide away (.is-under) with a burst of bubbles, more the deeper it is.
+if (replay && "IntersectionObserver" in window) {
+  const water = [...document.querySelectorAll("main > .pf-section")];
+  const count = (el) => {
+    const to = +el.dataset.to, t0 = performance.now(), MS = 1200;
     const tick = (t) => {
       const k = Math.min(1, (t - t0) / MS);
-      target.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) requestAnimationFrame(tick);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+      if (k < 1 && el.closest(".is-live")) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
-  }), { threshold: 0.6 });
-  counts.forEach((c) => { c.textContent = "0"; io.observe(c); });
-}
+  };
+  const enter = (sec, down) => {
+    sec.classList.add("is-live");
+    sec.querySelector(".pf-toolbox")?.classList.add("is-dropped");
+    if (reducedMotion) return;
+    sec.querySelectorAll(".pf-count").forEach(count);
+    if (water.includes(sec) && down) {
+      sec.classList.add("is-under");
+      window.riseBubbles?.({ spawnMs: 500, totalMs: 1600, rate: 20 + 25 * water.indexOf(sec) });
+    }
+  };
+  const leave = (sec) => {
+    sec.classList.remove("is-live", "is-under");
+    sec.querySelector(".pf-toolbox")?.classList.remove("is-dropped");
+    if (!reducedMotion) sec.querySelectorAll(".pf-count").forEach((c) => (c.textContent = "0"));
+  };
+  const io = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting, intersectionRatio, boundingClientRect }) => {
+    if (isIntersecting && intersectionRatio >= 0.35 && !target.classList.contains("is-live")) enter(target, boundingClientRect.top > 0);
+    else if (!isIntersecting) leave(target);
+  }), { threshold: [0, 0.35] });
+  document.querySelectorAll("main > section").forEach((sec) => { leave(sec); io.observe(sec); });
+} else document.querySelectorAll("main > section").forEach((sec) => sec.classList.add("is-live"));
