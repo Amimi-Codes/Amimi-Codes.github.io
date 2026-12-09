@@ -1603,3 +1603,52 @@ button {
   .home-page .hero .pf-card { opacity: 1 !important; animation: none !important; }
   .home-page .hero .pf-tape { animation: none !important; }
 }
+
+/* ---------- one screen per section ----------
+   Every home section is exactly one screen tall below the navbar and never scrolls inside;
+   script.js zooms a section's content down when it would not fit, and the wheel, keys and
+   touch swipes move a whole section at a time. Very short screens (phones held sideways)
+   go back to normal scrolling, where shrinking everything onto one screen would be unreadable. */
+.home-page main > section { height: calc(100vh - 76px); height: calc(100svh - 76px); overflow: hidden; }
+@media (hover: none), (pointer: coarse) { html:has(body.home-page) { scroll-snap-type: y mandatory; } }
+@media (max-height: 499px) {
+  .home-page main > section { height: auto; overflow: visible; }
+  html:has(body.home-page) { scroll-snap-type: none !important; }
+}
+/* the hero starts close under the navbar */
+.home-page .hero-inner { padding-block: clamp(1rem, 4vh, 3rem); }
+.home-page .hero h1.has-name-sketch { margin-top: 0; }
+/* hero buttons: white, so they stand out on the sand */
+.home-page .hero .primary-cta.ghost-cta { background: #fff; color: #3b2d17; box-shadow: 0 2px 0 #5a3d1733, 0 8px 18px #5a3d171f; }
+.home-page .hero .primary-cta.ghost-cta:hover,
+.home-page .hero .primary-cta.ghost-cta:focus-visible { background: #fffaf0; color: #3b2d17; box-shadow: 0 3px 0 #5a3d1740, 0 12px 24px #5a3d172e; transform: translateY(-2px); }
+/* the note drops once the name has finished tracing (its last stroke ends at about 4.4s) */
+.home-page .hero.is-live .pf-card { animation-delay: 4.3s; }
+.home-page .hero.is-live .pf-tape { animation-delay: 5.15s; }
+/* phones: a smaller name and buttons side by side, so the hero fits one screen */
+@media (max-width: 700px) {
+  .home-page .name-sketch { height: min(28svh, 62vw); }
+  .home-page .pf-hero { gap: 1.4rem; padding-bottom: 0; }
+  .home-page .pf-hero-main h1 { margin-bottom: 1rem; }
+  .home-page .pf-value { font-size: 1.15rem; }
+  .home-page .hero-ctas { margin-top: 1.1rem; gap: 0.5rem; }
+  .home-page .hero-ctas .primary-cta { flex: 0 1 auto; padding: 0.7rem 0.95rem; font-size: 0.9rem; }
+  .home-page .pf-card { padding: 1.5rem 1.3rem 1.2rem; }
+  .home-page .pf-card p, .home-page .pf-edu b { font-size: 0.92rem; }
+}
+@media (max-width: 700px) {
+  .home-page .work-media .book-video.is-phone, .home-page .work-media .cover-phone { height: 42svh; }
+  .home-page .work { gap: 1.1rem; }
+  .home-page .work-copy h3 { font-size: 2.2rem; }
+  .home-page .pf-section .sf-timeline { gap: 0.8rem; }
+  .home-page .pf-section .sf-timeline > li { padding: 0.9rem 1rem 0.8rem; }
+  .home-page .pf-section .sf-timeline h3 { font-size: 1rem; }
+  .home-page .pf-section .sf-where { font-size: 0.85rem; line-height: 1.4; }
+  .home-page .pf-stats { flex-wrap: nowrap; gap: 0.9rem; margin-top: 0.5rem; }
+  .home-page .pf-stats b { font-size: 1.5rem; }
+  .home-page .pf-section .pf-stats span:not(.pf-count) { font-size: 0.75rem; }
+  .home-page .pf-toolbox { display: none; }
+  .home-page .pf-section .sf-skills { grid-template-columns: 1fr 1fr; gap: 1rem 1.2rem; }
+  .home-page .pf-section .sf-skills h3 { font-size: 0.95rem; }
+  .home-page .pf-section .sf-chips li { padding: 0.35rem 0.6rem; font-size: 0.8rem; }
+}

@@ -382,6 +382,30 @@ if (tarot) {
   requestAnimationFrame(frame);
 }
 
+// home: each section is one screen tall (CSS) and never scrolls inside, so content that would not
+// fit is zoomed down to fit. Screens under 500px tall scroll normally instead (see styles.css).
+if (replay) {
+  const fitSections = () => {
+    const short = innerHeight < 500;
+    document.querySelectorAll("main > section").forEach((sec) => {
+      const box = sec.querySelector(":scope > .hero-inner, :scope > .wrap");
+      if (!box) return;
+      box.style.zoom = "";
+      if (short) return;
+      const target = sec.clientHeight, cs = getComputedStyle(sec),
+        pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+      sec.style.height = "auto"; sec.style.minHeight = "0";
+      const natural = sec.offsetHeight;
+      sec.style.height = sec.style.minHeight = "";
+      if (natural > target + 1) box.style.zoom = Math.max(0.4, (target - pad) / (natural - pad)).toFixed(3);
+    });
+  };
+  fitSections();
+  document.fonts?.ready.then(fitSections);
+  addEventListener("load", fitSections);
+  addEventListener("resize", fitSections, { passive: true });
+}
+
 // home: one section per scroll. A wheel notch or Page Down moves to the next section; a section
 // taller than the screen scrolls normally until its end. Touch screens use CSS snapping instead.
 // (also the SideQuest case study)
