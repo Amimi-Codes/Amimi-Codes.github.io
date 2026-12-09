@@ -218,92 +218,47 @@ if (wordCycle) {
   addEventListener("resize", show, { passive: true });
   if (!reducedMotion) setInterval(() => ((i = (i + 1) % words.length), show()), 2600);
 }
-const scrollBook=document.querySelector("[data-storybook]");
-if(scrollBook){
-  if(reducedMotion){
-    scrollBook.classList.add("is-opened","is-ready");
-  }else if("IntersectionObserver" in window){
-    const bookObserver=new IntersectionObserver((entries)=>{
-      if(entries.some(entry=>entry.isIntersecting)){
-        bookObserver.unobserve(scrollBook);
-        requestAnimationFrame(()=>{
-          requestAnimationFrame(()=>{scrollBook.classList.add("is-opened");scrollBook.dispatchEvent(new Event("bookopen"));});
-        });
-      }
-    },{threshold:.12,rootMargin:"0px 0px -12% 0px"});
-    bookObserver.observe(scrollBook);
-  }else{
-    scrollBook.classList.add("is-opened","is-ready");
-  }
+// home: the featured work videos loop on their own (still posters with reduced motion)
+if (!reducedMotion) document.querySelectorAll(".work video").forEach((v) => v.play().catch(() => {}));
+
+// home: going deeper. The first time each water section is reached, the surface light slides up
+// out of it (.is-under in CSS) and a burst of bubbles rises past, more the deeper it is.
+const water = document.querySelectorAll(".home-page main > .pf-section");
+if (water.length && !reducedMotion && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target, boundingClientRect }) => {
+    if (!isIntersecting || boundingClientRect.top < 0) return; // only on the way down
+    io.unobserve(target);
+    target.classList.add("is-under");
+    if (window.riseBubbles) window.riseBubbles({ spawnMs: 500, totalMs: 1600, rate: 20 + 25 * [...water].indexOf(target) });
+  }), { threshold: 0.4 });
+  water.forEach((s) => io.observe(s));
 }
 
-const storybook = document.querySelector("[data-storybook]");
-if (storybook) {
-  const book = storybook.querySelector(".pixel-book"),
-    carousel = storybook.querySelector(".book-carousel");
-  if (!reducedMotion) storybook.querySelectorAll("video.book-video").forEach((v) => v.play().catch(() => {}));
-  // book size: up to 560px / 50vw tall, the whole 1440x825 art inside the viewport height
-  // and inside the width left over by the pixel arrows at its sides
-  const fit = () => {
-    const side = 2 * (storybook.querySelector(".book-arrow").offsetWidth + 8);
-    // on the home page the whole section (heading, book, link) fits one screen below the navbar
-    const section = storybook.closest(".book-stories"), heading = section && section.querySelector(".story-heading");
-    const room = section && document.body.classList.contains("home-page")
-      ? innerHeight - 76 - heading.offsetHeight - 50 // navbar, heading, progress bar
-      : innerHeight - 64;
-    // the art's shadow margins may run into the padding, so the home page sizes the book by its cover
-    const home = document.body.classList.contains("home-page");
-    const s = home
-      ? Math.min(720 / 654, Math.max(220, room) / 790, (storybook.clientWidth - side) / 1440)
-      : Math.min(560 / 654, innerWidth * 0.5 / 654, Math.max(220, room) / 825, (storybook.clientWidth - side) / 1440);
-    storybook.style.setProperty("--s", s);
-  };
-  fit();
-  addEventListener("resize", fit, { passive: true });
-  // Page turn: Amy's frames of the right page lifting over (book-turn-1..4), then the same frames
-  // mirrored as it lands on the left. Previous plays the mirror image. The deck loops both ways.
-  const art = book.querySelector(".book-art"), rest = "assets/book-home.svg",
-    frames = [rest, 1, 2, 3, 4].map((f) => (f === rest ? f : `assets/book-turn-${f}.svg`)),
-    spreads = carousel.children.length, FRAME_MS = 65;
-  frames.forEach((f) => (new Image().src = f));
-  const show = (f, mirror) => { art.src = frames[f]; art.classList.toggle("is-mirrored", mirror); };
-  const pause = () => new Promise((r) => setTimeout(r, FRAME_MS));
-  // Opening: Amy's frames (assets/book-open/0..10.svg, aligned to the open book) from the closed
-  // cover to the open spread, then the first case study fades in (.is-ready)
-  const OPEN_FRAMES = 11, OPEN_MS = 95;
-  for (let f = 1; f < OPEN_FRAMES; f++) new Image().src = `assets/book-open/${f}.svg`;
-  let turning = false;
-  const opened = () => { art.src = rest; storybook.classList.add("is-ready"); };
-  if (reducedMotion || storybook.classList.contains("is-ready")) opened();
-  storybook.addEventListener("bookopen", async () => {
-    turning = true;
-    await new Promise((r) => setTimeout(r, 250)); // a beat on the closed cover
-    for (let f = 1; f < OPEN_FRAMES; f++) {
-      art.src = `assets/book-open/${f}.svg`;
-      await new Promise((r) => setTimeout(r, OPEN_MS));
-    }
-    opened();
-    turning = false;
-  });
-  const turn = async (dir) => {
-    if (turning) return;
-    turning = true;
-    const target = (Math.round(carousel.scrollLeft / carousel.clientWidth) + dir + spreads) % spreads;
-    const jump = () => carousel.scrollTo({ left: target * carousel.clientWidth, behavior: "instant" });
-    if (reducedMotion) { jump(); turning = false; return; }
-    const m = dir < 0; // previous turns the other way
-    const seq = [[1, m], [2, m], [3, m], [4, m], [3, !m], [2, !m], [1, !m], [0, false]];
-    storybook.classList.add("is-turning");
-    for (const [i, [f, mir]] of seq.entries()) {
-      show(f, mir);
-      if (i === 4) jump(); // swap spreads while the page is upright
-      if (i === 7) storybook.classList.remove("is-turning"); // new spread fades in once the page has landed
-      await pause();
-    }
-    turning = false;
-  };
-  storybook.querySelector(".book-arrow-next").addEventListener("click", () => turn(1));
-  storybook.querySelector(".book-arrow-prev").addEventListener("click", () => turn(-1));
+// About: the "Draw a sidequest" book starts closed and plays Amy's opening frames
+// (assets/book-open/0..10.svg) when it scrolls into view, then the sidequest spread and the
+// cards fade in (.is-open). Phones hide the book art, so they skip straight to the cards.
+const tarotBook = document.querySelector(".tarot-book");
+if (tarotBook) {
+  const stage = tarotBook.closest(".tarot-stage"), spread = tarotBook.getAttribute("src"),
+    OPEN_FRAMES = 11, OPEN_MS = 95;
+  const open = () => { tarotBook.src = spread; stage.classList.add("is-open"); };
+  if (reducedMotion || !tarotBook.offsetParent || !("IntersectionObserver" in window)) open();
+  else {
+    tarotBook.src = "assets/book-open/0.svg";
+    for (let f = 1; f < OPEN_FRAMES; f++) new Image().src = `assets/book-open/${f}.svg`;
+    new Image().src = spread;
+    const io = new IntersectionObserver(async (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      await new Promise((r) => setTimeout(r, 300)); // a beat on the closed cover
+      for (let f = 1; f < OPEN_FRAMES; f++) {
+        tarotBook.src = `assets/book-open/${f}.svg`;
+        await new Promise((r) => setTimeout(r, OPEN_MS));
+      }
+      open();
+    }, { threshold: 0.35 });
+    io.observe(stage);
+  }
 }
 
 const scrapbook=document.querySelector(".scrapbook");if(scrapbook&&!reducedMotion){const memories=[...scrapbook.querySelectorAll(".scrap-memory")];const tilt=()=>{const y=scrollY;memories.forEach((memory,index)=>memory.style.setProperty("--scrap-y",((y*.012+index*3)%8-4)+"px"));requestAnimationFrame(tilt)};tilt()}
@@ -567,7 +522,7 @@ if (document.body.matches(".home-page, .sq-page") && matchMedia("(hover: hover) 
     step(dir, e);
   }, { passive: false });
   addEventListener("keydown", (e) => {
-    if (e.target.closest("input, textarea, select, [contenteditable], .book-carousel")) return;
+    if (e.target.closest("input, textarea, select, [contenteditable]")) return;
     const dir = { PageDown: 1, ArrowDown: 1, " ": e.shiftKey ? -1 : 1, PageUp: -1, ArrowUp: -1 }[e.key];
     if (dir) step(dir, e);
   });

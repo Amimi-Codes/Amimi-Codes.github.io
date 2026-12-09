@@ -85,7 +85,7 @@ button {
   font-weight: 700;
 }
 .site-nav nav a {
-  opacity: 0.9;
+  color: #fff;
 }
 .site-nav nav a:hover {
   color: var(--aqua);
@@ -984,8 +984,8 @@ button {
   }
 }
 
-/* Pixel jellyfish and pop-up storybook */
-.hero .jellyfish{display:none}.book-stories{padding-block:8rem;background:linear-gradient(180deg,#eaf8f3 0%,#f6f3e9 100%)}.story-heading{display:grid;gap:1.4rem;justify-items:center;text-align:center;margin-bottom:3.5rem}.story-heading h2{font:600 clamp(3.4rem,7vw,7.6rem)/.95 Manrope,sans-serif;letter-spacing:-.09em;margin:0;color:#113f4c}.story-heading h2 em{font-style:normal;color:#5c9d9b}.story-heading>p:last-child{margin:0;max-width:620px;font-size:1.15rem;line-height:1.7;color:#526b6e}.storybook{position:relative;padding:1.25rem 0 3.6rem}.book-nav{display:flex;align-items:center;justify-content:center;gap:1.4rem;margin-top:1.6rem}.book-arrow{position:absolute;z-index:3;top:calc(1rem + 327px * var(--s));translate:0 -50%;width:3.25rem;padding:.3rem;border:0;background:none;cursor:pointer;transition:transform .15s steps(2)}.book-arrow-prev{right:calc(50% + 720px * var(--s) + .4rem)}.book-arrow-next{left:calc(50% + 720px * var(--s) + .4rem)}.book-arrow svg{display:block;width:100%;filter:drop-shadow(3px 3px 0 #5a3a1740)}.book-arrow-next svg{scale:-1 1}.book-arrow-prev:hover,.book-arrow-prev:focus-visible{transform:translateX(-4px)}.book-arrow-next:hover,.book-arrow-next:focus-visible{transform:translateX(4px)}.book-arrow:active{transform:scale(.92)}.book-arrow:focus-visible{outline:2px solid #8a6230;outline-offset:2px}@media(max-width:850px){.story-heading{display:block}.story-heading h2{margin:1rem 0}.book-stories{padding-block:5rem}}
+/* Pixel jellyfish and the featured work heading */
+.hero .jellyfish{display:none}.book-stories{padding-block:8rem;background:linear-gradient(180deg,#eaf8f3 0%,#f6f3e9 100%)}.story-heading{display:grid;gap:1.4rem;justify-items:center;text-align:center;margin-bottom:3.5rem}.story-heading h2{font:600 clamp(3.4rem,7vw,7.6rem)/.95 Manrope,sans-serif;letter-spacing:-.09em;margin:0;color:#113f4c}.story-heading h2 em{font-style:normal;color:#5c9d9b}.story-heading>p:last-child{margin:0;max-width:620px;font-size:1.15rem;line-height:1.7;color:#526b6e}@media(max-width:850px){.story-heading{display:block}.story-heading h2{margin:1rem 0}.book-stories{padding-block:5rem}}
 
 
 /* Scrollable scrapbook journey */
@@ -1036,86 +1036,11 @@ button {
 }
 @keyframes jelly-bolts{0%{opacity:1}100%{opacity:.15;transform:scale(1.08)}}
 
-/* Storybook: Amy's open-book art (assets/book-home.svg) with the project spreads scrolling over its pages,
-   plus a cover-and-pages opening */
-.storybook{--s:.8;padding:1rem 0 3.6rem}
-.pixel-book{
-  /* The element is the book's cover box: 1236x654 at (102,86) in the 1440x825 art.
-     --s (px per art unit) is set by script.js. */
-  position:relative;isolation:isolate;margin:0 auto;
-  width:calc(1236px * var(--s));height:calc(654px * var(--s));
-  font:calc(var(--s) * 15.6px)/1.6 "DM Sans",sans-serif;
-  color:#333;
-}
-.book-art{position:absolute;z-index:0;left:-8.252%;top:-13.15%;width:116.5%;height:126.15%;max-width:none;pointer-events:none}
-.book-carousel{
-  position:absolute;z-index:1;inset:1.2% 2.4% 7.8% 2.4%;display:grid;grid:minmax(0,1fr) / auto-flow 100%;
-  overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
-  scroll-behavior:smooth;scrollbar-width:none;outline:none
-}
-.book-carousel::-webkit-scrollbar{display:none}
-.book-carousel{transition:opacity .22s}
-.storybook.is-turning .book-carousel{opacity:0}
-.book-art.is-mirrored{transform:scaleX(-1)}
-.book-scene{position:relative;scroll-snap-align:start;scroll-snap-stop:always}
-.page-container{display:flex;gap:3em;height:100%}
-.book-left,.book-right{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:1.4em 0 2.6em 1.4em}
-.book-right{padding:1.8em 2.2em 4em 1.4em}
-.book-page-placeholder{flex:1;width:100%}
-.book-posters{position:relative;flex:1;width:100%}
-.book-posters img{position:absolute;top:50%;left:50%;width:46%;height:auto;border-radius:4px;box-shadow:0 14px 22px #173e4840;translate:-50% -50%}
-.book-posters img:nth-child(1){rotate:-9deg;margin-left:-22%}
-.book-posters img:nth-child(2){z-index:1;margin-top:-2%}
-.book-posters img:nth-child(3){rotate:8deg;margin-left:22%}
-.book-page-mockup{margin:auto -10% auto -2.5%;width:112%;max-width:none;height:auto;filter:drop-shadow(0 18px 16px #173e4840)}
-.book-index{font-size:.7em;font-weight:800;letter-spacing:.16em;color:#4c8c8a}
-.book-right h3{font:700 3.2em/.92 Manrope,sans-serif;letter-spacing:-.09em;margin:.35em 0 .4em;color:#184a55}
-.book-right p{margin:0;font-size:1.3em;line-height:1.45;text-align:justify;hyphens:auto}
+/* featured work tags and buttons */
 .book-tags{display:flex;flex-wrap:wrap;gap:.4em;margin:1em 0}
 .book-tags b{font-size:.95em;padding:.45em .8em;border-radius:99px;background:rgb(21,78,88);color:#e6faf3}
 .book-cta{margin-top:auto;display:inline-flex;align-items:center;gap:1.4em;padding:.85em 1.5em;border-radius:99px;background:#a5f1df;color:#062630;font-size:1.15em;font-weight:800;box-shadow:0 .35em 0 #2c7375,0 .8em 1.2em #154e5833;transition:transform .2s,box-shadow .2s}
 .book-cta:hover{transform:translateY(-2px);box-shadow:0 .45em 0 #2c7375,0 1em 1.4em #154e5844}
-@supports (animation-timeline:scroll()){
-  .page-container{animation:stay-centered linear both;animation-timeline:view(x)}
-}
-/* keep the spread still while the page turns, fading the old spread out and the new one in.
-   Faded-out spreads overlap the visible one, so they are hidden too, or they would catch its clicks. */
-@keyframes stay-centered{
-  entry 0%{opacity:0;translate:-100%;visibility:hidden}
-  entry 75%{opacity:0;translate:-25%;visibility:hidden}
-  entry 100%{opacity:1;translate:0%;visibility:visible}
-  exit 0%{opacity:1;translate:0%;visibility:visible}
-  exit 50%{opacity:0;translate:50%;visibility:hidden}
-  exit 100%{opacity:0;translate:100%;visibility:hidden}
-}
-
-/* Opening: script.js plays Amy's book-open frames on .book-art, then adds .is-ready */
-@keyframes book-fade-out{to{opacity:0;visibility:hidden}}
-@keyframes book-fade-in{from{opacity:0}}
-.storybook:not(.is-ready) :is(.book-carousel,.book-nav){opacity:0}
-.storybook.is-ready :is(.book-carousel,.book-nav){animation:book-fade-in .5s both}
-
-/* Phones: one page per card instead of the open-book spread */
-@media(max-width:700px){
-  .storybook{padding:0 0 5rem}
-  .book-arrow{position:static;translate:none;width:2.75rem}
-  .pixel-book{width:100%;height:auto;font-size:15px}
-  .book-art{display:none}
-  .book-carousel{height:auto}
-  .page-container{flex-direction:column;gap:0;height:100%;background:#fff9e9;border:8px solid #b88742;border-radius:8px;animation:none!important}
-  .book-left{flex:none;min-height:0;aspect-ratio:1.3;padding:1rem}
-  [data-story="2"] .book-left{aspect-ratio:1.12}
-  [data-story="0"] .book-left{aspect-ratio:1}
-  [data-story="1"] .book-left{aspect-ratio:auto;height:26rem}
-  .book-page-mockup{margin:auto;width:100%}
-  .book-right{padding:0 1rem 2.6rem}
-  .book-carousel{position:relative;inset:auto}
-  .storybook :is(.book-art,.book-carousel,.book-nav){opacity:1!important;animation:none!important;transition:none}
-}
-@media(prefers-reduced-motion:reduce){
-  .storybook :is(.book-art,.book-carousel,.book-nav){opacity:1!important;transition:none}
-  .storybook :is(.book-carousel,.book-nav){animation:none!important}
-}
 
 /* Resume popup on the contact page */
 
@@ -1288,12 +1213,6 @@ button {
 .sf-contact{list-style:none;margin:0 0 2rem;padding:0;display:flex;flex-wrap:wrap;gap:.6rem 1.6rem}
 .sf-contact a{font-weight:700;color:var(--aqua);border-bottom:1px solid #9aefe280;padding-bottom:.15rem}
 .sf-contact a:hover,.sf-reef-link a:hover{border-bottom-width:2px}
-.book-meta{margin:0 0 .7em;display:grid;gap:.15em;font-size:.92em}
-.book-meta div{display:flex;gap:.5em}
-.book-meta dt{font-weight:700;color:#184a55}
-.book-meta dd{margin:0}
-.book-right p+p{margin-top:.5em}
-.book-tbd{margin:auto;font:600 12em/1 Manrope,sans-serif;color:#d9c49d}
 @media(max-width:700px){
   .sf-section,.sf-cta{padding:3.5rem 0}
   .hero-ctas .primary-cta{flex:1 1 100%;justify-content:space-between}
@@ -1339,12 +1258,6 @@ button {
 }
 .book-video{margin:auto;width:100%;height:auto;border-radius:.6em;box-shadow:0 1em 1.6em #173e4840}
 .book-video.is-phone{width:auto;height:100%;max-width:100%;border-radius:1.6em;background:#120d1e}
-.book-phone{margin:auto;height:30em}
-@media(max-width:700px){
-  [data-story="0"] .book-left,[data-story="1"] .book-left{aspect-ratio:auto}
-  .book-phone{height:100%}
-  .book-carousel{grid:auto / auto-flow 100%}
-}
 
 /* ---------- Home as a playful PDF portfolio ----------
    One width for every section (.wrap), each read like a printed page: a numbered page tab, a
@@ -1520,7 +1433,6 @@ button {
 .home-page .footer { scroll-snap-align: end; }
 
 .home-page .book-stories { padding-block: 1.2rem; }
-.home-page .storybook { padding-bottom: .4rem; }
 .home-page .story-heading { margin-bottom: 1.2rem; }
 .home-page .story-heading h2 { font-size: clamp(2.6rem, 5vw, 5rem); }
 /* keep each section within one screen where possible */
@@ -1566,11 +1478,11 @@ button {
 .home-page .pf-tint { --sk-paper: #ecdfc4; background-color: var(--sk-paper); } /* wet sand */
 
 /* book: a one-line summary and one big number instead of paragraphs */
-.book-right .book-summary{font-size:1.55em;line-height:1.35;text-align:left;hyphens:manual;color:#26383c;max-width:24ch}
+.book-summary{font-size:1.55em;line-height:1.35;text-align:left;hyphens:manual;color:#26383c;max-width:24ch}
 .book-stat{display:grid;gap:.1em;margin-top:.9em!important}
 .book-stat b{font:800 3.6em/1 Manrope,sans-serif;letter-spacing:-.05em;color:#2c7375}
 .book-stat span{font-size:1.05em;color:#4f6669}
-@media(max-width:700px){.book-right .book-summary{font-size:1.2rem}.book-stat b{font-size:2.6rem}}
+@media(max-width:700px){.book-summary{font-size:1.2rem}.book-stat b{font-size:2.6rem}}
 /* experience: big numbers that count up, instead of bullet paragraphs */
 .pf-stats{list-style:none;margin:.9rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.8rem 2.2rem}
 .pf-stats li{display:grid;gap:.15rem}
@@ -1596,12 +1508,13 @@ button {
 .pf-contact .pf-body { position: relative; }
 .pf-contact .dd { opacity: 0.85; }
 /* the bottle floats beside the "message in a bottle" button */
-.dd-bottle { width: 150px; left: 26rem; bottom: -5rem; animation: dd-bob 4.5s ease-in-out infinite; }
+.sf-resume { position: relative; }
+.dd-bottle { width: 150px; right: 0; top: 6.5rem; animation: dd-bob 4.5s ease-in-out infinite; }
 @keyframes dd-swim { 50% { translate: -14px 5px; } }
 @keyframes dd-rise { 50% { translate: 0 -12px; opacity: 0.3; } }
 @keyframes dd-sway { 50% { rotate: 3deg; } }
 @keyframes dd-bob { 50% { transform: translateY(6px) rotate(3deg); } }
-@media (max-width: 980px) { .dd { display: none; } .dd-bottle { display: block; width: 90px; left: auto; right: 0; bottom: -1rem; } }
+@media (max-width: 980px) { .dd { display: none; } .dd-bottle { display: block; width: 90px; top: 8.5rem; } }
 @media (prefers-reduced-motion: reduce) { .dd { animation: none !important; } }
 
 /* beach: sand grains stippled over the drafting grid on the paper sections */
@@ -1614,3 +1527,90 @@ button {
   background-size: 13px 11px, 7px 9px, 24px 24px, 24px 24px;
   background-position: 0 0, 4px 5px, 0 0, 0 0;
 }
+
+/* ---------- beach to water ----------
+   The home page reads as one walk into the sea: the hero is dry sand, Featured work sits on the
+   wet sand at the shoreline, then the water gets deeper section by section down to the contact
+   page. Each section's top edge is a wave in its own colour with a line of foam, so the colours
+   meet as a shoreline instead of a hard edge. */
+.home-page {
+  --sand-1: #f7e8c6; --sand-2: #efd7a6; --wet-1: #e3c48c; --wet-2: #e4d6b0;
+  --shallow-1: #c6ede5; --shallow-2: #9fdcd5; --mid-1: #86d0cd; --mid-2: #58aebb;
+  --deep-1: #135670; --deep-2: #0b3149; --abyss: #071f30;
+  --sand-grain: radial-gradient(rgba(150, 110, 50, 0.22) 0.8px, transparent 1.2px) 0 0 / 13px 11px, radial-gradient(rgba(150, 110, 50, 0.14) 0.7px, transparent 1.1px) 4px 5px / 7px 9px;
+  background: var(--abyss);
+}
+/* dry sand, warmed by the sun in the top corner */
+.home-page .hero {
+  background: radial-gradient(circle at 86% 4%, #fff8df 0, #fff3cf00 38%), var(--sand-grain), linear-gradient(var(--sand-1), var(--sand-2));
+  color: #3b2d17;
+}
+.home-page .hero::after { content: none; }
+.home-page .hero-glow { background: radial-gradient(circle, #fff4cc99, transparent 67%); left: 58%; top: -30%; }
+.home-page .hero canvas { opacity: 0.8; } /* the drifting specks read as sun glints on the sand */
+.home-page .hero .eyebrow { color: #8a6230; }
+.home-page .pf-value { color: #4a3a22; }
+.home-page .nm-guides { stroke: rgba(74, 52, 22, 0.45); }
+.home-page .nm-lines { stroke: #3b2d17; filter: none; }
+.home-page .hero .primary-cta.ghost-cta { color: #5a3d17; box-shadow: inset 0 0 0 1.5px #5a3d1780; }
+.home-page .hero .primary-cta.ghost-cta:hover,
+.home-page .hero .primary-cta.ghost-cta:focus-visible { background: #5a3d17; color: #fdf3dc; box-shadow: 0 10px 24px #5a3d1733; }
+.home-page .pf-card { --sk-pencil: rgba(90, 61, 23, 0.25); box-shadow: 3px 4px 0 -1px #fbfaf5, 3px 4px 0 0.4px var(--sk-pencil), 0 22px 40px rgba(90, 61, 23, 0.18); }
+
+/* section colours: one continuous gradient, each section starting where the one above ends,
+   from wet sand through the foam into shallow, mid and deep water */
+.home-page .work-section:nth-of-type(2) { background: var(--sand-grain), linear-gradient(var(--sand-2), #e8cc98); }
+.home-page .work-section:nth-of-type(3) { background: var(--sand-grain), linear-gradient(#e8cc98, #e2cfa6); }
+.home-page .work-section:nth-of-type(4) { background: linear-gradient(#e2cfa6, #d3e6d6); }
+.home-page #experience { background: linear-gradient(#d3e6d6, var(--shallow-1) 18%, var(--shallow-2)); }
+.home-page #skills { background: linear-gradient(var(--shallow-2), var(--mid-1) 20%, var(--mid-2)); }
+.home-page .pf-contact { background: linear-gradient(var(--mid-2), var(--deep-1) 22%, var(--deep-2)); }
+.home-page .book-stories::after, .home-page .pf-section:not(.pf-contact)::after { content: none; }
+.home-page #skills .pf-note { color: #7a3315; }
+.home-page :is(#experience, #skills) .pf-head h2 em { color: #11636b; }
+.home-page .footer { color: #8fb9c4; }
+/* going deeper: as each water section scrolls in, the light from the surface slides up and away
+   (script.js adds .is-under the first time it is reached) */
+.home-page main > .pf-section::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0;
+  background: linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 55%);
+}
+.home-page main > .pf-section.is-under::before { animation: sink 1.6s ease-out; }
+.home-page main > .pf-section > .wrap { position: relative; z-index: 1; }
+@keyframes sink { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-35%); } }
+@media (prefers-reduced-motion: reduce) { .home-page main > .pf-section.is-under::before { animation: none; } }
+
+/* Featured work: one project per section, the product large on one side and the story on the
+   other, swapping sides each project */
+.home-page .book-stories { padding-block: clamp(3rem, 6vh, 5rem); }
+.home-page .story-heading { margin-bottom: clamp(1.2rem, 3vh, 2.2rem); gap: 0.4rem; }
+.work { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4.5rem); align-items: center; }
+.work.is-reversed .work-media { order: 2; }
+.work-media { display: grid; place-items: center; }
+.work-media .book-video { width: 100%; border-radius: 14px; box-shadow: 0 28px 50px -14px rgba(90, 61, 23, 0.45); }
+#featured .work-media .book-video { max-height: calc(100svh - 76px - 22rem); width: auto; max-width: 100%; }
+/* phones: no frame around them, so the phone and its story sit side by side in the middle */
+.work.is-phone-work { grid-template-columns: auto minmax(0, 30rem); justify-content: center; gap: clamp(2.5rem, 6vw, 6rem); }
+.work.is-phone-work.is-reversed { grid-template-columns: minmax(0, 30rem) auto; }
+.work-media .book-video.is-phone, .work-media .cover-phone { width: auto; height: min(calc(100svh - 76px - 7rem), 680px); }
+.work-media .book-video.is-phone { border-radius: 2.2rem; }
+.work-media .cover-phone { box-shadow: 0 0 0 1px #ffffff26, 0 28px 50px -14px rgba(60, 40, 15, 0.55); }
+.work-copy { display: flex; flex-direction: column; align-items: flex-start; font-size: clamp(0.9rem, 1.05vw, 1rem); }
+.work-copy h3 { margin: 0 0 0.45em; font: 700 clamp(2.4rem, 4.2vw, 3.8rem)/0.95 Manrope, sans-serif; letter-spacing: -0.07em; color: #184a55; }
+.work-copy .book-summary { margin: 0; }
+.work-copy .book-cta { margin-top: 1.2em; }
+.works-more { margin: clamp(1.5rem, 4vh, 3rem) 0 0; text-align: center; font-weight: 800; }
+.works-more a { color: #184a55; border-bottom: 2px solid #2c7375; padding-bottom: 2px; }
+.works-more a::after { content: " →"; }
+.works-more a:hover, .works-more a:focus-visible { color: #2c7375; }
+@media (max-width: 850px) {
+  .work, .work.is-phone-work, .work.is-phone-work.is-reversed { grid-template-columns: 1fr; gap: 1.6rem; }
+  .work.is-reversed .work-media { order: 0; }
+  .work-media .book-video.is-phone, .work-media .cover-phone { height: min(70svh, 520px); }
+  #featured .work-media .book-video { max-height: none; width: 100%; }
+}
+
+/* About: the sidequest book stays shut until script.js has played its opening frames */
+@keyframes tarot-open { from { opacity: 0; } }
+.tarot-stage:not(.is-open) :is(.tarot-deck, .tarot-dots) { opacity: 0; pointer-events: none; }
+.tarot-stage.is-open :is(.tarot-deck, .tarot-dots) { animation: tarot-open 0.6s both; }
