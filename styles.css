@@ -1587,8 +1587,8 @@ button {
 .tarot-stage:not(.is-open) :is(.tarot-deck, .tarot-dots) { opacity: 0; pointer-events: none; }
 .tarot-stage.is-open :is(.tarot-deck, .tarot-dots) { animation: tarot-open 0.6s both; }
 
-/* hero: the name sketch and the note play each time the hero comes into view (script.js toggles
-   .is-live), so they start over on every visit. The construction sketch stays readable on sand. */
+/* hero: the name sketch and the note play once the hero is in view (script.js adds .is-live).
+   The construction sketch stays readable on sand. */
 .hero:not(.is-live) .name-sketch, .hero:not(.is-live) .name-sketch * { animation: none !important; }
 .home-page .nm-guides { stroke: rgba(74, 52, 22, 0.7); animation-name: nm-fade-sand; }
 @keyframes nm-fade-sand { to { opacity: 0.45; } }

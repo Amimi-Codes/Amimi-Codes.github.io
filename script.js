@@ -3,15 +3,15 @@ document
   .querySelectorAll("#year")
   .forEach((el) => (el.textContent = new Date().getFullYear()));
 const reveals = document.querySelectorAll(".reveal"),
-  replay = document.body.classList.contains("home-page");
+  replay = document.body.classList.contains("home-page"); // home: the featured works replay
 if ("IntersectionObserver" in window) {
   const observer = new IntersectionObserver(
     (items) =>
       items.forEach((item) => {
         if (item.isIntersecting) {
           item.target.classList.add("visible");
-          if (!replay) observer.unobserve(item.target);
-        } else if (replay) item.target.classList.remove("visible"); // home: replay on the next visit
+          if (!replay || !item.target.closest(".work-section")) observer.unobserve(item.target);
+        } else item.target.classList.remove("visible"); // featured works fade in again on the next visit
       }),
     { threshold: 0.12 },
   );
@@ -443,10 +443,10 @@ if (document.body.matches(".home-page, .sq-page") && matchMedia("(hover: hover) 
   });
 }
 
-// home: every section plays its animations each time it comes into view, and resets once it has
-// fully left, so they play again on the next visit. CSS keys the hero's name sketch and note off
-// .is-live; the toolbox drops (.is-dropped), the numbers count up, and each water section lets the
-// surface light slide away (.is-under) with a burst of bubbles, more the deeper it is.
+// home: each section plays its animations the first time it comes into view. CSS keys the hero's
+// name sketch and note off .is-live; the toolbox drops (.is-dropped), the numbers count up, and each
+// water section lets the surface light slide away (.is-under) with a burst of bubbles, more the
+// deeper it is. (Only the featured works replay, through the .reveal observer above.)
 if (replay && "IntersectionObserver" in window) {
   const water = [...document.querySelectorAll("main > .pf-section")];
   const count = (el) => {
@@ -454,7 +454,7 @@ if (replay && "IntersectionObserver" in window) {
     const tick = (t) => {
       const k = Math.min(1, (t - t0) / MS);
       el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
-      if (k < 1 && el.closest(".is-live")) requestAnimationFrame(tick);
+      if (k < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   };
@@ -468,14 +468,11 @@ if (replay && "IntersectionObserver" in window) {
       window.riseBubbles?.({ spawnMs: 500, totalMs: 1600, rate: 20 + 25 * water.indexOf(sec) });
     }
   };
-  const leave = (sec) => {
-    sec.classList.remove("is-live", "is-under");
-    sec.querySelector(".pf-toolbox")?.classList.remove("is-dropped");
-    if (!reducedMotion) sec.querySelectorAll(".pf-count").forEach((c) => (c.textContent = "0"));
-  };
-  const io = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting, intersectionRatio, boundingClientRect }) => {
-    if (isIntersecting && intersectionRatio >= 0.35 && !target.classList.contains("is-live")) enter(target, boundingClientRect.top > 0);
-    else if (!isIntersecting) leave(target);
-  }), { threshold: [0, 0.35] });
-  document.querySelectorAll("main > section").forEach((sec) => { leave(sec); io.observe(sec); });
+  const io = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting, boundingClientRect }) => {
+    if (!isIntersecting) return;
+    io.unobserve(target);
+    enter(target, boundingClientRect.top > 0);
+  }), { threshold: 0.35 });
+  if (!reducedMotion) document.querySelectorAll(".pf-count").forEach((c) => (c.textContent = "0"));
+  document.querySelectorAll("main > section").forEach((sec) => io.observe(sec));
 } else document.querySelectorAll("main > section").forEach((sec) => sec.classList.add("is-live"));
