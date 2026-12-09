@@ -85,7 +85,7 @@ button {
   font-weight: 700;
 }
 .site-nav nav a {
-  opacity: 0.9;
+  color: #fff;
 }
 .site-nav nav a:hover {
   color: var(--aqua);
@@ -1508,7 +1508,7 @@ button {
 .pf-contact .pf-body { position: relative; }
 .pf-contact .dd { opacity: 0.85; }
 /* the bottle floats beside the "message in a bottle" button */
-.dd-bottle { width: 150px; left: 26rem; bottom: -5rem; animation: dd-bob 4.5s ease-in-out infinite; }
+.dd-bottle { width: 150px; left: 26rem; bottom: -9rem; animation: dd-bob 4.5s ease-in-out infinite; }
 @keyframes dd-swim { 50% { translate: -14px 5px; } }
 @keyframes dd-rise { 50% { translate: 0 -12px; opacity: 0.3; } }
 @keyframes dd-sway { 50% { rotate: 3deg; } }
@@ -1537,7 +1537,6 @@ button {
   --shallow-1: #c6ede5; --shallow-2: #9fdcd5; --mid-1: #86d0cd; --mid-2: #58aebb;
   --deep-1: #135670; --deep-2: #0b3149; --abyss: #071f30;
   --sand-grain: radial-gradient(rgba(150, 110, 50, 0.22) 0.8px, transparent 1.2px) 0 0 / 13px 11px, radial-gradient(rgba(150, 110, 50, 0.14) 0.7px, transparent 1.1px) 4px 5px / 7px 9px;
-  --caustics: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='200' fill='none' stroke='white' stroke-linecap='round'%3E%3Cpath d='M10 40c30-18 60 12 90-4s50-22 80 2 50 10 70-6' stroke-width='1.6' stroke-opacity='.2'/%3E%3Cpath d='M-10 120c40-14 70 16 100 0s60-20 90 4 50 8 90-8' stroke-width='1.2' stroke-opacity='.15'/%3E%3Cpath d='M40 175c25-10 45 8 70-2s40-14 65 2' stroke-width='1' stroke-opacity='.12'/%3E%3C/svg%3E") 0 0 / 260px 200px;
   background: var(--abyss);
 }
 /* dry sand, warmed by the sun in the top corner */
@@ -1557,56 +1556,58 @@ button {
 .home-page .hero .primary-cta.ghost-cta:focus-visible { background: #5a3d17; color: #fdf3dc; box-shadow: 0 10px 24px #5a3d1733; }
 .home-page .pf-card { --sk-pencil: rgba(90, 61, 23, 0.25); box-shadow: 3px 4px 0 -1px #fbfaf5, 3px 4px 0 0.4px var(--sk-pencil), 0 22px 40px rgba(90, 61, 23, 0.18); }
 
-/* section colours: the drafting grid and pencil contours give way to sand, then water */
-.home-page .book-stories { background: var(--sand-grain), linear-gradient(var(--wet-1), var(--wet-2)); }
-.home-page #experience { background: var(--caustics), linear-gradient(var(--shallow-1), var(--shallow-2)); }
-.home-page #skills { background: var(--caustics), linear-gradient(var(--mid-1), var(--mid-2)); }
-.home-page .pf-contact { background: var(--caustics), linear-gradient(var(--deep-1), var(--deep-2)); }
+/* section colours: one continuous gradient, each section starting where the one above ends,
+   from wet sand through the foam into shallow, mid and deep water */
+.home-page .work-section:nth-of-type(2) { background: var(--sand-grain), linear-gradient(var(--sand-2), #e8cc98); }
+.home-page .work-section:nth-of-type(3) { background: var(--sand-grain), linear-gradient(#e8cc98, #e2cfa6); }
+.home-page .work-section:nth-of-type(4) { background: linear-gradient(#e2cfa6, #d3e6d6); }
+.home-page #experience { background: linear-gradient(#d3e6d6, var(--shallow-1) 18%, var(--shallow-2)); }
+.home-page #skills { background: linear-gradient(var(--shallow-2), var(--mid-1) 20%, var(--mid-2)); }
+.home-page .pf-contact { background: linear-gradient(var(--mid-2), var(--deep-1) 22%, var(--deep-2)); }
 .home-page .book-stories::after, .home-page .pf-section:not(.pf-contact)::after { content: none; }
 .home-page #skills .pf-note { color: #7a3315; }
 .home-page :is(#experience, #skills) .pf-head h2 em { color: #11636b; }
 .home-page .footer { color: #8fb9c4; }
-
-/* the shoreline waves */
-.home-page main > section:not(.hero)::before {
-  content: ""; position: absolute; z-index: 2; left: 0; right: 0; top: -44px; height: 46px; pointer-events: none;
-  background-repeat: repeat-x; background-size: 1440px 100%;
+/* going deeper: as each water section scrolls in, the light from the surface slides up and away
+   (script.js adds .is-under the first time it is reached) */
+.home-page main > .pf-section::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0;
+  background: linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 55%);
 }
-.home-page .book-stories::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 34 C 180 10 300 10 480 30 S 780 52 960 30 S 1260 8 1440 34 V60 H0 Z' fill='%23e3c48c'/%3E%3Cpath d='M0 34 C 180 10 300 10 480 30 S 780 52 960 30 S 1260 8 1440 34' fill='none' stroke='white' stroke-opacity='.75' stroke-width='3'/%3E%3Cpath d='M0 44 C 200 26 320 28 500 40 S 800 56 980 42 S 1260 26 1440 44' fill='none' stroke='white' stroke-opacity='.35' stroke-width='1.5' stroke-dasharray='14 10'/%3E%3C/svg%3E"); animation: tide 40s linear infinite; }
-.home-page #experience::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 34 C 180 10 300 10 480 30 S 780 52 960 30 S 1260 8 1440 34 V60 H0 Z' fill='%23c6ede5'/%3E%3Cpath d='M0 34 C 180 10 300 10 480 30 S 780 52 960 30 S 1260 8 1440 34' fill='none' stroke='white' stroke-opacity='.75' stroke-width='3'/%3E%3Cpath d='M0 44 C 200 26 320 28 500 40 S 800 56 980 42 S 1260 26 1440 44' fill='none' stroke='white' stroke-opacity='.35' stroke-width='1.5' stroke-dasharray='14 10'/%3E%3C/svg%3E"); animation: tide 60s linear infinite reverse; }
-.home-page #skills::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 34 C 180 10 300 10 480 30 S 780 52 960 30 S 1260 8 1440 34 V60 H0 Z' fill='%2386d0cd'/%3E%3Cpath d='M0 34 C 180 10 300 10 480 30 S 780 52 960 30 S 1260 8 1440 34' fill='none' stroke='white' stroke-opacity='.75' stroke-width='3'/%3E%3Cpath d='M0 44 C 200 26 320 28 500 40 S 800 56 980 42 S 1260 26 1440 44' fill='none' stroke='white' stroke-opacity='.35' stroke-width='1.5' stroke-dasharray='14 10'/%3E%3C/svg%3E"); }
-.home-page .pf-contact::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 34 C 180 10 300 10 480 30 S 780 52 960 30 S 1260 8 1440 34 V60 H0 Z' fill='%23135670'/%3E%3Cpath d='M0 34 C 180 10 300 10 480 30 S 780 52 960 30 S 1260 8 1440 34' fill='none' stroke='white' stroke-opacity='.75' stroke-width='3'/%3E%3Cpath d='M0 44 C 200 26 320 28 500 40 S 800 56 980 42 S 1260 26 1440 44' fill='none' stroke='white' stroke-opacity='.35' stroke-width='1.5' stroke-dasharray='14 10'/%3E%3C/svg%3E"); }
-@keyframes tide { to { background-position-x: 1440px; } }
-@media (prefers-reduced-motion: reduce) { .home-page main > section::before { animation: none !important; } }
+.home-page main > .pf-section.is-under::before { animation: sink 1.6s ease-out; }
+.home-page main > .pf-section > .wrap { position: relative; z-index: 1; }
+@keyframes sink { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-35%); } }
+@media (prefers-reduced-motion: reduce) { .home-page main > .pf-section.is-under::before { animation: none; } }
 
-/* Featured work: one project per row, the product large on one side and the story on the other,
-   swapping sides each row */
-.home-page .book-stories { padding-block: clamp(4rem, 8vw, 7rem); }
-.works { display: grid; gap: clamp(3.5rem, 8vw, 7rem); margin-top: clamp(1.5rem, 4vw, 3rem); }
+/* Featured work: one project per section, the product large on one side and the story on the
+   other, swapping sides each project */
+.home-page .book-stories { padding-block: clamp(3rem, 6vh, 5rem); }
+.home-page .story-heading { margin-bottom: clamp(1.2rem, 3vh, 2.2rem); gap: 0.4rem; }
+.works-sub { margin: 0.7rem 0 0; font: 600 clamp(1.7rem, 2.4vw, 2.2rem)/1.1 Caveat, cursive; color: #8a4a22; rotate: -1.5deg; }
 .work { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4.5rem); align-items: center; }
-.work:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); }
-.work:nth-child(even) .work-media { order: 2; }
-.work-media {
-  display: grid; place-items: center; min-height: clamp(320px, 58vh, 620px); padding: clamp(1rem, 2.5vw, 2.2rem);
-  border-radius: 28px; background: rgba(255, 251, 238, 0.55);
-  box-shadow: inset 0 0 0 1.5px rgba(90, 61, 23, 0.16), 0 24px 48px -12px rgba(90, 61, 23, 0.28);
-}
-.work-media .book-video { width: 100%; border-radius: 14px; }
-.work-media .book-video.is-phone, .work-media .cover-phone { width: auto; height: clamp(300px, 54vh, 570px); }
-.work-media .book-video.is-phone { border-radius: 2rem; }
+.work.is-reversed .work-media { order: 2; }
+.work-media { display: grid; place-items: center; }
+.work-media .book-video { width: 100%; border-radius: 14px; box-shadow: 0 28px 50px -14px rgba(90, 61, 23, 0.45); }
+#featured .work-media .book-video { max-height: calc(100svh - 76px - 22rem); width: auto; max-width: 100%; }
+/* phones: no frame around them, so the phone and its story sit side by side in the middle */
+.work.is-phone-work { grid-template-columns: auto minmax(0, 30rem); justify-content: center; gap: clamp(2.5rem, 6vw, 6rem); }
+.work.is-phone-work.is-reversed { grid-template-columns: minmax(0, 30rem) auto; }
+.work-media .book-video.is-phone, .work-media .cover-phone { width: auto; height: min(calc(100svh - 76px - 7rem), 680px); }
+.work-media .book-video.is-phone { border-radius: 2.2rem; }
+.work-media .cover-phone { box-shadow: 0 0 0 1px #ffffff26, 0 28px 50px -14px rgba(60, 40, 15, 0.55); }
 .work-copy { display: flex; flex-direction: column; align-items: flex-start; font-size: clamp(0.9rem, 1.05vw, 1rem); }
 .work-copy h3 { margin: 0 0 0.45em; font: 700 clamp(2.4rem, 4.2vw, 3.8rem)/0.95 Manrope, sans-serif; letter-spacing: -0.07em; color: #184a55; }
 .work-copy .book-summary { margin: 0; }
 .work-copy .book-cta { margin-top: 1.2em; }
-.works-more { margin: clamp(3rem, 6vw, 5rem) 0 0; text-align: center; font-weight: 800; }
+.works-more { margin: clamp(1.5rem, 4vh, 3rem) 0 0; text-align: center; font-weight: 800; }
 .works-more a { color: #184a55; border-bottom: 2px solid #2c7375; padding-bottom: 2px; }
 .works-more a::after { content: " →"; }
 .works-more a:hover, .works-more a:focus-visible { color: #2c7375; }
 @media (max-width: 850px) {
-  .work, .work:nth-child(even) { grid-template-columns: 1fr; gap: 1.6rem; }
-  .work:nth-child(even) .work-media { order: 0; }
-  .work-media { min-height: 0; }
+  .work, .work.is-phone-work, .work.is-phone-work.is-reversed { grid-template-columns: 1fr; gap: 1.6rem; }
+  .work.is-reversed .work-media { order: 0; }
   .work-media .book-video.is-phone, .work-media .cover-phone { height: min(70svh, 520px); }
+  #featured .work-media .book-video { max-height: none; width: 100%; }
 }
 
 /* About: the sidequest book stays shut until script.js has played its opening frames */

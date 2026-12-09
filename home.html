@@ -10,8 +10,8 @@
     />
     <title>Amy Cui, UX/UI Designer</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" />
-    <link rel="stylesheet" href="styles.css?v=74" />
-    <script src="script.js?v=62" defer></script>
+    <link rel="stylesheet" href="styles.css?v=75" />
+    <script src="script.js?v=63" defer></script>
     <script src="bubbles.js" defer></script>
     <script src="wet-lens.js" defer></script>
     <script>
@@ -99,66 +99,68 @@
           </aside>
         </div>
       </section>
-      <section
-        class="book-stories"
-        id="featured"
-        aria-labelledby="work-title"
-      >
+      <section class="book-stories work-section" id="featured" aria-labelledby="work-title">
         <div class="doodles" aria-hidden="true"><img class="dd dd-compass" src="assets/doodles/compass.webp" alt="" /><img class="dd dd-ship" src="assets/doodles/ship-chalk.webp" alt="" /></div>
-       <div class="wrap">
+        <div class="wrap">
         <div class="story-heading reveal">
           <h2 id="work-title">Featured <em>work</em></h2>
+          <p class="works-sub">My most recent 3 projects!</p>
         </div>
-        <!-- each featured work: big product media on one side, the summary on the other, alternating -->
-        <div class="works">
-          <article class="work reveal">
-            <div class="work-media">
-              <video class="book-video" src="assets/reef/origin-demo.mp4" poster="assets/reef/origin-demo-poster.webp" width="800" height="500" muted loop playsinline preload="metadata" aria-label="Origin: picking the Bardic Inspiration portal, answering its nine questions, and getting a level 3 High Elf Ranger"></video>
-            </div>
-            <div class="work-copy">
-              <h3>Origin</h3>
-              <p class="book-summary">A D&amp;D character builder that turns a stack of rulebooks into a beginner friendly flow.</p>
-              <p class="book-stat"><b>&lt;10</b><span>min to build a first character</span></p>
-              <span class="book-tags"><b>Front-end</b><b>Interaction design</b><b>Accessibility</b></span>
-              <a class="book-cta" href="projects/Origin">View Story<span class="sr-only"> about Origin</span></a>
-            </div>
-          </article>
-          <article class="work reveal">
-            <div class="work-media">
-              <video class="book-video is-phone" src="assets/sidequest/demo-phone.mp4" poster="assets/sidequest/demo-phone-poster.webp" width="436" height="944" muted loop playsinline preload="metadata" aria-label="SideQuest prototype demo"></video>
-            </div>
-            <div class="work-copy">
-              <h3>SideQuest</h3>
-              <p class="book-summary">A Toronto app where Sidekick, an AI planner, does the legwork of a night out and the crew makes the calls.</p>
-              <p class="book-stat"><b>13/17</b><span>testers happy to share their budget</span></p>
-              <span class="book-tags"><b>UX research</b><b>Front-end</b><b>AI product</b></span>
-              <a class="book-cta" href="projects/SideQuest">View Story<span class="sr-only"> about SideQuest</span></a>
-            </div>
-          </article>
-          <article class="work reveal">
-            <div class="work-media">
-              <div class="cover-phone" role="img" aria-label="HabitU prototype moving through its home, goal, history and shop screens">
-                <div class="cover-phone-strip">
-                  <img src="assets/HabitU%20Assets/preview-homepage.svg" alt="" width="393" height="853" />
-                  <img src="assets/HabitU%20Assets/preview-goal1.svg" alt="" width="393" height="853" />
-                  <img src="assets/HabitU%20Assets/preview-goal2.svg" alt="" width="393" height="853" />
-                  <img src="assets/HabitU%20Assets/preview-history.svg" alt="" width="393" height="853" />
-                  <img src="assets/HabitU%20Assets/preview-shop.svg" alt="" width="393" height="853" />
-                  <img src="assets/HabitU%20Assets/preview-homepage.svg" alt="" width="393" height="853" />
-                </div>
+        <article class="work reveal">
+          <div class="work-media">
+            <video class="book-video" src="assets/reef/origin-demo.mp4" poster="assets/reef/origin-demo-poster.webp" width="800" height="500" muted loop playsinline preload="metadata" aria-label="Origin: picking the Bardic Inspiration portal, answering its nine questions, and getting a level 3 High Elf Ranger"></video>
+          </div>
+          <div class="work-copy">
+            <h3>Origin</h3>
+            <p class="book-summary">A D&amp;D character builder that turns a stack of rulebooks into a beginner friendly flow.</p>
+            <p class="book-stat"><b>&lt;10</b><span>min to build a first character</span></p>
+            <span class="book-tags"><b>Front-end</b><b>Interaction design</b><b>Accessibility</b></span>
+            <a class="book-cta" href="projects/Origin">View Case Study<span class="sr-only"> about Origin</span></a>
+          </div>
+        </article>
+        </div>
+      </section>
+      <section class="book-stories work-section" aria-label="Featured work: SideQuest">
+        <div class="wrap">
+        <article class="work is-phone-work is-reversed reveal">
+          <div class="work-media">
+            <video class="book-video is-phone" src="assets/sidequest/demo-phone.mp4" poster="assets/sidequest/demo-phone-poster.webp" width="436" height="944" muted loop playsinline preload="metadata" aria-label="SideQuest prototype demo"></video>
+          </div>
+          <div class="work-copy">
+            <h3>SideQuest</h3>
+            <p class="book-summary">A Toronto app where Sidekick, an AI planner, does the legwork of a night out and the crew makes the calls.</p>
+            <p class="book-stat"><b>78%</b><span>of first-call picks accepted with the friend voice</span></p>
+            <span class="book-tags"><b>UX research</b><b>Front-end</b><b>AI product</b></span>
+            <a class="book-cta" href="projects/SideQuest">View Case Study<span class="sr-only"> about SideQuest</span></a>
+          </div>
+        </article>
+        </div>
+      </section>
+      <section class="book-stories work-section" aria-label="Featured work: HabitU">
+        <div class="wrap">
+        <article class="work is-phone-work reveal">
+          <div class="work-media">
+            <div class="cover-phone" role="img" aria-label="HabitU prototype moving through its home, goal, history and shop screens">
+              <div class="cover-phone-strip">
+                <img src="assets/HabitU%20Assets/preview-homepage.svg" alt="" width="393" height="853" />
+                <img src="assets/HabitU%20Assets/preview-goal1.svg" alt="" width="393" height="853" />
+                <img src="assets/HabitU%20Assets/preview-goal2.svg" alt="" width="393" height="853" />
+                <img src="assets/HabitU%20Assets/preview-history.svg" alt="" width="393" height="853" />
+                <img src="assets/HabitU%20Assets/preview-shop.svg" alt="" width="393" height="853" />
+                <img src="assets/HabitU%20Assets/preview-homepage.svg" alt="" width="393" height="853" />
               </div>
             </div>
-            <div class="work-copy">
-              <h3>HabitU</h3>
-              <p class="book-summary">A habit tracker for students that never treats a missed day as failure.</p>
-              <p class="book-stat"><b>5/5</b><span>students finished the core tasks</span></p>
-              <span class="book-tags"><b>UX research</b><b>Product design</b><b>Prototyping</b></span>
-              <a class="book-cta" href="projects/HabitU">View Story<span class="sr-only"> about HabitU</span></a>
-            </div>
-          </article>
-        </div>
+          </div>
+          <div class="work-copy">
+            <h3>HabitU</h3>
+            <p class="book-summary">A habit tracker for students that never treats a missed day as failure.</p>
+            <p class="book-stat"><b>100%</b><span>task completion across 5 usability sessions</span></p>
+            <span class="book-tags"><b>UX research</b><b>Product design</b><b>Prototyping</b></span>
+            <a class="book-cta" href="projects/HabitU">View Case Study<span class="sr-only"> about HabitU</span></a>
+          </div>
+        </article>
         <p class="works-more"><a href="projects/">See every project in The Reef</a></p>
-       </div>
+        </div>
       </section>
       <section class="pf-section" id="experience" aria-labelledby="experience-title">
         <div class="doodles" aria-hidden="true"><img class="dd dd-shell" src="assets/doodles/shell.webp" alt="" /></div>

@@ -221,6 +221,19 @@ if (wordCycle) {
 // home: the featured work videos loop on their own (still posters with reduced motion)
 if (!reducedMotion) document.querySelectorAll(".work video").forEach((v) => v.play().catch(() => {}));
 
+// home: going deeper. The first time each water section is reached, the surface light slides up
+// out of it (.is-under in CSS) and a burst of bubbles rises past, more the deeper it is.
+const water = document.querySelectorAll(".home-page main > .pf-section");
+if (water.length && !reducedMotion && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target, boundingClientRect }) => {
+    if (!isIntersecting || boundingClientRect.top < 0) return; // only on the way down
+    io.unobserve(target);
+    target.classList.add("is-under");
+    if (window.riseBubbles) window.riseBubbles({ spawnMs: 500, totalMs: 1600, rate: 20 + 25 * [...water].indexOf(target) });
+  }), { threshold: 0.4 });
+  water.forEach((s) => io.observe(s));
+}
+
 // About: the "Draw a sidequest" book starts closed and plays Amy's opening frames
 // (assets/book-open/0..10.svg) when it scrolls into view, then the sidequest spread and the
 // cards fade in (.is-open). Phones hide the book art, so they skip straight to the cards.
