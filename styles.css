@@ -1508,12 +1508,13 @@ button {
 .pf-contact .pf-body { position: relative; }
 .pf-contact .dd { opacity: 0.85; }
 /* the bottle floats beside the "message in a bottle" button */
-.dd-bottle { width: 150px; left: 26rem; bottom: -9rem; animation: dd-bob 4.5s ease-in-out infinite; }
+.sf-resume { position: relative; }
+.dd-bottle { width: 150px; right: 0; top: 6.5rem; animation: dd-bob 4.5s ease-in-out infinite; }
 @keyframes dd-swim { 50% { translate: -14px 5px; } }
 @keyframes dd-rise { 50% { translate: 0 -12px; opacity: 0.3; } }
 @keyframes dd-sway { 50% { rotate: 3deg; } }
 @keyframes dd-bob { 50% { transform: translateY(6px) rotate(3deg); } }
-@media (max-width: 980px) { .dd { display: none; } .dd-bottle { display: block; width: 90px; left: auto; right: 0; bottom: -1rem; } }
+@media (max-width: 980px) { .dd { display: none; } .dd-bottle { display: block; width: 90px; top: 8.5rem; } }
 @media (prefers-reduced-motion: reduce) { .dd { animation: none !important; } }
 
 /* beach: sand grains stippled over the drafting grid on the paper sections */
@@ -1583,7 +1584,6 @@ button {
    other, swapping sides each project */
 .home-page .book-stories { padding-block: clamp(3rem, 6vh, 5rem); }
 .home-page .story-heading { margin-bottom: clamp(1.2rem, 3vh, 2.2rem); gap: 0.4rem; }
-.works-sub { margin: 0.7rem 0 0; font: 600 clamp(1.7rem, 2.4vw, 2.2rem)/1.1 Caveat, cursive; color: #8a4a22; rotate: -1.5deg; }
 .work { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4.5rem); align-items: center; }
 .work.is-reversed .work-media { order: 2; }
 .work-media { display: grid; place-items: center; }
